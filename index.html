@@ -1323,7 +1323,7 @@ SECTIONS:
  §SEASON-ROLLOVER — quarter maths, seasonSnapshot, performRollover, ensureSeason, persist, stateSave, logAction, touchItem
      groupRangeLabel, mangaRangeLabel, splitSimple, splitEpisodicForRollover, splitMangaForRollover, seasonSnapshot, performRollover, ensureSeason, persist, verCmp, stateWarned, stateSave, adoptStored, touchItem, seedLastActive, byActive, logAction, closeModal, daysLeft, seasonLengthDays
  §MINUTES — per-category minute helpers, totals, scrub of finished meta
-     gameMin, dlcMin, movieMin, episodicMin, mangaMin, MIN_FN, isSeasonItemDone, scrubFinishedMeta, scrubFinishedSeasonItems, categoryTotals, combinedTotals, toast
+     gameMin, dlcMin, movieExtraMin, goalsSync, movieMin, episodicMin, mangaMin, MIN_FN, isSeasonItemDone, scrubFinishedMeta, scrubFinishedSeasonItems, categoryTotals, combinedTotals, toast
  §ABANDON-MOVE — abandon/restore, moveItem + partial moves (split/merge of seasons, arcs, volumes)
      describeAbandon, abandonItem, restoreItem, moveItem, moveModalCtx, openMoveModal, confirmMove, mergeIntoSibling, splitAndMoveEpisodic, splitAndMoveManga, removeGeneric, abandonedCard
  §TABS-MODES — switchTab/switchMode/switchLibTab, tab bar
@@ -1415,7 +1415,7 @@ SECTIONS:
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.0.5"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.0.6"; // single source of truth for the version tag in the header
 const LIB_CATS = ["games","movies","tv","anime","manga"]; // categories available inside the Library book
 // line-icons for Series (replacing the emoji so they match the rest)
 const SERIES_ICON_SVG = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4c-1.4-1.1-3.2-1.6-5.8-1.6v10.8c2.6 0 4.4.5 5.8 1.6 1.4-1.1 3.2-1.6 5.8-1.6V3.8c-2.6 0-4.4.5-5.8 1.6z"/><path d="M10 5.4v10.8"/></svg>`;
@@ -1792,6 +1792,7 @@ function normalizeState(raw){
     updatedAt: raw.updatedAt || 0,
   });
   try{ showsReconcile(out0, raw); }catch(e){ console.error("showsReconcile", e); }   // v3.0.5 — one record per show, for old and new data
+  try{ goalsSync(out0); }catch(e){ console.error("goalsSync", e); }   // v3.0.6 — repairs old data the moment it loads
   return out0;
 }
 function load(){
@@ -1995,6 +1996,7 @@ function persist(){
   foldReplays();
   ensureSeason();
   try{ showsReconcile(S); }catch(e){ console.error("showsReconcile", e); }   // v3.0.5
+  try{ goalsSync(S); }catch(e){ console.error("goalsSync", e); }   // v3.0.6
   yearSync();   // v3.0.2 — a date edited to this year in the Archive brings the title into Season
   scrubFinishedSeasonItems();
   arcStampLast(); libStampAdded(); lpMaterialize();
@@ -2061,7 +2063,13 @@ function seasonLengthDays(){
 
 // §MINUTES — per-category minute helpers, totals, scrub of finished meta
 /* ---------- minute helpers per category ---------- */
-function gameMin(g){ const pl = Math.max(0, (g.played || 0) - (g.replayBase || 0)); return { goal:g.goal*60, played:(g.finished ? Math.max(pl, g.goal||0) : pl)*60 }; }   // a replay copy counts only this play-through
+function gameMin(g){   // a replay copy counts only this play-through
+  const pl = Math.max(0, (g.played || 0) - (g.replayBase || 0));
+  // v3.0.6 — a finished or abandoned game is worth exactly the time you spent on it: its target IS its playtime
+  if(g.abandoned) return { goal:pl*60, played:pl*60 };
+  if(g.finished && pl > 0) return { goal:pl*60, played:pl*60 };
+  return { goal:(g.goal||0)*60, played:(g.finished ? Math.max(pl, g.goal||0) : pl)*60 };
+}
 // v1.6.0 — timed-DLC minutes only (checklist DLCs have no length), used to fold
 // DLC time into the season-wide games totals/stat-bar without touching the
 // per-card gauge, which stays main-game-only so the existing "main cleared,
@@ -2069,7 +2077,8 @@ function gameMin(g){ const pl = Math.max(0, (g.played || 0) - (g.replayBase || 0
 function dlcMin(g){
   let goal=0, played=0;
   if(g.hasDlc && g.dlcs && g.dlcs.length){
-    g.dlcs.forEach(d=>{ goal += (d.goal||0)*60; played += (d.finished ? Math.max(d.played||0, d.goal||0) : (d.played||0))*60; });
+    g.dlcs.forEach(d=>{ const gl = (d.finished && (d.played||0) > 0) ? d.played : (d.goal||0);   // v3.0.6 — a finished DLC is worth its playtime
+      goal += gl*60; played += (d.finished ? Math.max(d.played||0, gl) : (d.played||0))*60; });
   }
   return { goal, played };
 }
@@ -2125,14 +2134,43 @@ function categoryTotals(cat){
 function categoryTotalsBase(cat){
   const list = (S[cat] || []);
   const fn = MIN_FN[cat];
-  return list.reduce((a,item)=>{
+  const out = list.reduce((a,item)=>{
     const {goal,played}=fn(item);
     if(item.abandoned){ const pl = played + (cat==="games" ? dlcMin(item).played : 0); a.goal+=pl; a.played+=pl; a.count++; a.done++; return a; }
     a.goal+=goal; a.played+=played;
     if(cat==="games"){ const dt=dlcMin(item); a.goal+=dt.goal; a.played+=dt.played; }
-    a.count++; if(played>=goal && goal>0) a.done++;
+    a.count++;
+    // v3.0.6 — one rule for "cleared", the same one the Season page uses: finished games, titles that came back from the Archive, or played through
+    if((played>=goal && goal>0) || item.arcDone || (cat==="games" && item.finished)) a.done++;
     return a;
   }, {goal:0,played:0,count:0,done:0});
+  if(cat==="movies") list.forEach(m=>{ const x = movieExtraMin(m); out.goal += x; out.played += x; });   // v3.0.6 — every extra watch this season counts too
+  return out;
+}
+// v3.0.6 — extra watches of a finished movie in the running season (the first watch is already in watched/length)
+function movieExtraMin(m){
+  if(!m || m.abandoned || !(m.length > 0) || !((m.watched || 0) >= m.length)) return 0;
+  const y = S && S.seasonStart ? new Date(S.seasonStart + "T00:00:00").getFullYear() : new Date().getFullYear();
+  const n = (m.runs || []).filter(r => r && +r.y === y).length;
+  return Math.max(0, n - 1) * m.length;
+}
+// v3.0.6 — self-repair, runs on every load and every save: a finished or abandoned game's target (and a finished DLC's) always equals its playtime.
+// Idempotent. Abandoned games keep their old target in abandonGoal so Restore can bring it back. A tiny undo map is kept once in localStorage "expedition-pre306".
+function goalsSync(st){
+  let n = 0; const old = {}, r2 = x => Math.ceil(x * 100 - 1e-9) / 100;
+  [st.games, st.library && st.library.games, st.vault && st.vault.games].forEach(l => (l || []).forEach(g => {
+    if(!g) return;
+    const pl = Math.max(0, (g.played || 0) - (g.replayBase || 0));
+    const rec = () => { if(!old[g.id]) old[g.id] = { goal: g.goal, dlcs: (g.dlcs || []).map(d => [d.id, d.goal]) }; };
+    if(g.abandoned){
+      if(pl > 0){ const t = r2(pl); if(Math.abs((g.goal || 0) - t) > 1e-6){ rec(); if(!(g.abandonGoal > 0) && g.goal > 0) g.abandonGoal = g.goal; g.goal = t; n++; } }
+    }else if(g.finished && pl > 0){
+      const t = r2(pl); if(Math.abs((g.goal || 0) - t) > 1e-6){ rec(); g.goal = t; n++; }
+    }
+    if(g.finished || g.abandoned) (g.dlcs || []).forEach(d => { if(d.finished && (d.played || 0) > 0){ const t = r2(d.played); if(Math.abs((d.goal || 0) - t) > 1e-6){ rec(); d.goal = t; n++; } } });
+  }));
+  if(n){ try{ if(!localStorage.getItem("expedition-pre306")) localStorage.setItem("expedition-pre306", JSON.stringify(old)); }catch(e){} }
+  return n;
 }
 function combinedTotals(){
   return ALL_CATS.reduce((a,c)=>{ const t=categoryTotals(c); a.goal+=t.goal; a.played+=t.played; return a; }, {goal:0,played:0});
@@ -2169,13 +2207,24 @@ function abandonItem(category, id){
   item.abandonedAt = Date.now();   // v2.1.0 — when, for all five categories (the Archive book will list abandoned media)
   item.abandonNote = describeAbandon(category, item, goal, played);
   item.abandonLogIndex = (S.sessionLog||[]).length; // marks "when" for the reco cooldown factor
-  if(category==="games") item.lastPlayed = false;
+  if(category==="games"){   // v3.0.6 — an abandoned game's target becomes the time you spent (the old target waits in abandonGoal for Restore)
+    item.lastPlayed = false; item.finished = false;
+    const pl = Math.max(0, (item.played||0) - (item.replayBase||0));
+    if(item.goal > 0) item.abandonGoal = item.goal;
+    if(pl > 0) item.goal = Math.ceil(pl*100 - 1e-9)/100;
+  }
   persist(); toast("Set aside.");
 }
 function restoreItem(category, id){
   const item = S[category].find(x=>x.id===id);
   item.abandoned = false; item.abandonNote = "";
   delete item.abandonLogIndex; delete item.abandonedAt;
+  if(category==="games"){   // v3.0.6 — back in the mix as an unfinished game with its old target
+    item.finished = false;
+    const pl = Math.max(0, (item.played||0) - (item.replayBase||0));
+    item.goal = item.abandonGoal > 0 ? item.abandonGoal : (item.igdbHours > 0 ? item.igdbHours : Math.max(item.goal || 0, Math.ceil(pl) + 2));
+    delete item.abandonGoal;
+  }
   persist(); toast("Restored — back in the mix.");
 }
 // v1.3.0 — move an item between the Season book and the Library book. Same
@@ -3882,10 +3931,11 @@ function pickGameHero(open){
 }
 function seasonGamesHeader(){
   const t = categoryTotals("games"), remain = Math.max(0, t.goal - t.played), pct = t.goal > 0 ? t.played / t.goal * 100 : 100, dl = activeDlcCount();
+  const abN = S.games.filter(g => g.abandoned).length;   // v3.0.6 — abandoned games are not "cleared": counted apart
   const segs = S.games.filter(g => !g.abandoned).map(g => { const m = gameMin(g); return { g, p: m.goal > 0 ? Math.min(1, m.played / m.goal) : 0 }; })
     .sort((a, b) => (b.p - a.p) || (a.g.name || "").localeCompare(b.g.name || ""));
   return `<div class="sf-head">
-    <div class="sf-line"><b>${t.done}</b> of ${t.count} cleared <span class="dot">·</span> <b>${fmtHM(Math.round(remain))}</b> left <span class="dot">·</span> <b>${pct.toFixed(0)}%</b>${dl ? ` <span class="dot">·</span> <b>${dl}</b> DLC` : ""}</div>
+    <div class="sf-line"><b>${t.done - abN}</b> of ${t.count - abN} cleared <span class="dot">·</span> <b>${fmtHM(Math.round(remain))}</b> left <span class="dot">·</span> <b>${pct.toFixed(0)}%</b>${dl ? ` <span class="dot">·</span> <b>${dl}</b> DLC` : ""}${abN ? ` <span class="dot">·</span> <b>${abN}</b> dropped` : ""}</div>
     <div class="sf-segs">${segs.map(x => `<div class="sf-seg"><i style="width:${(x.p * 100).toFixed(0)}%"></i></div>`).join("")}</div>
   </div>`;
 }
@@ -7523,7 +7573,7 @@ function detRender(){
   } else {
     const bd = igdbImg(it.backdropId, "screenshot_big"), cv = igdbImg(it.coverId, "cover_big"), dlcs = it.dlcs || [], date = gmFmtDate(it.releaseDate);
     src = bd || cv; ph = !bd; by = it.backdropY;
-    meta = [it.releaseDate && it.releaseDate.y, it.igdbHours ? fmtN(it.igdbHours) + "h average" : "", myS100(it) != null ? "★ " + myS100(it) : ""].filter(Boolean).join(" · ");
+    meta = [it.releaseDate && it.releaseDate.y, it.played > 0 ? fmtHM(Math.round(it.played * 60)) + " played" : "", myS100(it) != null ? "★ " + myS100(it) : ""].filter(Boolean).join(" · ");
     const who = [it.developer ? `<b>${esc(it.developer)}</b>` : "", it.publisher && it.publisher !== it.developer ? `published by ${esc(it.publisher)}` : ""].filter(Boolean).join(" · ");
     body = (who || date ? `<div class="gm-meta" style="margin-top:12px">${who}${who && date ? "<br>" : ""}${date}</div>` : "") +
       ((it.genres || []).length ? `<div class="gm-chips">${it.genres.slice(0, 6).map(x => `<span class="gm-chipx">${esc(x)}</span>`).join("")}</div>` : "") +
