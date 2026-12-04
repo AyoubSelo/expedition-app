@@ -411,6 +411,13 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .pv img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;will-change:transform;pointer-events:none;-webkit-user-drag:none}
 
 /* v1.8.5 — rating source chips */
+.rm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.rm-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:inherit;cursor:pointer;text-align:left}
+.rm-btn span{font-size:12.5px;font-weight:600}
+.rm-btn b{font:600 17px "IBM Plex Mono",monospace;color:var(--muted)}
+.rm-btn.on{border-color:#4f9e8f;background:rgba(79,158,143,.16)}.rm-btn.on b{color:#4f9e8f}
+.rm-btn[disabled]{opacity:.45;cursor:default}
+.rm-in{width:100%;margin-top:10px;box-sizing:border-box}
 .rate-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .rate-chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:12px;cursor:pointer;font-family:inherit}
 .rate-chip b{font-family:"IBM Plex Mono",monospace;color:var(--brass);margin-left:6px;font-weight:600}
@@ -595,20 +602,18 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 
 /* v1.9.0 — Season Movies page */
 .sf-head{margin-bottom:16px}
-.sf-line{font-size:13px;color:var(--muted)}
-.sf-line b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
-.sf-line .dot{margin:0 6px;color:var(--muted-dim)}
-.sf-segs{display:flex;gap:3px;margin-top:10px}
-.sf-seg{flex:1 1 0;min-width:4px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.sf-seg i{display:block;height:100%;border-radius:3px;background:var(--brass)}
-/* v3.1.1 — Season games / movies: one progress bar = all time spent / all target time (replaces the pill strip) */
-.sf-meter{margin-top:12px}
-.sf-mtrack{position:relative;height:22px;border-radius:11px;background:var(--bg);border:1px solid var(--line-soft);box-shadow:inset 0 2px 5px rgba(0,0,0,.45);overflow:hidden}
-.sf-mfill{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;padding:0 9px;min-width:0;border-radius:11px;background:linear-gradient(90deg,color-mix(in srgb,var(--brass) 62%,#000),var(--brass));box-shadow:0 0 12px color-mix(in srgb,var(--brass) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.3);transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.sf-mfill span{font:700 11px "IBM Plex Mono",monospace;color:#1a1305;letter-spacing:.2px}
-.sf-mfill.full{background:linear-gradient(90deg,color-mix(in srgb,var(--brass) 75%,#fff),var(--brass))}
-.sf-mrow{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:11.5px;color:var(--muted)}
-.sf-mrow b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
+/* v3.1.2 — Season games / movies / shows: one progress bar in the page's own colour, three numbers above it, three below */
+.sf-meter{margin-top:6px}
+.sf-mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sf-mstats>div{min-width:0;display:flex;flex-direction:column}
+.sf-mstats>div:nth-child(2){text-align:center}.sf-mstats>div:nth-child(3){text-align:right}
+.sf-mstats.top>div{flex-direction:column-reverse}
+.sf-mstats b{display:block;font:600 17px/1.15 "IBM Plex Mono",monospace;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sf-mstats span{display:block;font-size:9.5px;line-height:1.2;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.sf-mstats.top span{margin-bottom:3px}.sf-mstats.bot span{margin-top:3px}
+.sf-mstats .hl b{color:var(--mc)}
+.sf-mtrack{height:14px;border-radius:7px;margin:11px 0;background:var(--bg);border:1px solid var(--line-soft);box-shadow:inset 0 2px 5px rgba(0,0,0,.5);overflow:hidden}
+.sf-mfill{height:100%;border-radius:7px;background:linear-gradient(90deg,color-mix(in srgb,var(--mc) 62%,#fff),var(--mc) 85%);box-shadow:0 0 12px color-mix(in srgb,var(--mc) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.4);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .sf-hero{background:var(--panel2);border:1px solid var(--brass);border-radius:16px;overflow:hidden;margin-bottom:22px;box-shadow:0 0 0 1px rgba(217,162,86,.22),0 0 30px -4px rgba(217,162,86,.4),0 10px 34px -14px rgba(217,162,86,.35)}
 .sf-band{position:relative;height:150px;background:#0e1411;overflow:hidden}
 .sf-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
@@ -1015,7 +1020,7 @@ body.gpg-lock{overflow:hidden}
 .gpg-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,19,16,.6) 0,rgba(13,19,16,0) 34%,rgba(13,19,16,.35) 66%,var(--bg) 100%);pointer-events:none}
 .gpg-bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0}
 .gpg-pill{font:600 12.5px "Inter",system-ui,sans-serif;color:var(--ink);background:rgba(10,14,12,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;cursor:pointer}
-.gpg-head{display:flex;gap:14px;align-items:flex-end;padding:0 16px;margin-top:-74px;position:relative;z-index:1}
+.gpg-head{display:flex;gap:14px;align-items:flex-end;padding:0 16px;margin-top:-44px;position:relative;z-index:1}
 .gpg-poster{position:relative;flex:none;width:112px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#161d19;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 0 3px var(--bg)}
 .gpg-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .gpg-poster span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font:500 12px "Fraunces",serif;color:var(--muted)}
@@ -1029,6 +1034,7 @@ body.gpg-lock{overflow:hidden}
 .gpg-sc b{display:block;font:700 21px/1.1 "IBM Plex Mono",monospace;color:var(--rcx,var(--muted))}
 .gpg-sc span{display:block;margin-top:3px;font-size:9.5px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .gpg-sc.gpg-empty{background:transparent;border-style:dashed}
+.gpg-sc.gpg-grey{background:var(--panel);border-color:var(--line);cursor:default}.gpg-sc.gpg-grey b{color:var(--muted-dim)}
 .gpg-sc.gpg-busy b{animation:gpgPulse 1s ease-in-out infinite}
 @keyframes gpgPulse{50%{opacity:.35}}
 .gpg-descw{position:relative;margin:16px 16px 0}
@@ -1048,7 +1054,7 @@ body.gpg-lock{overflow:hidden}
 .gpg-kv:last-child{border-bottom:0}
 .gpg-kv span{color:var(--muted)}.gpg-kv b{font-weight:600;text-align:right}
 .gpg-stripw{position:relative;margin:6px -16px 0}
-.gpg-strip{display:flex;gap:8px;overflow-x:auto;margin:0;padding:0 16px 6px;scroll-snap-type:x proximity;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gpg-strip{display:flex;gap:8px;overflow-x:auto;margin:0;padding:0 16px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}   /* v3.1.2 — no snapping: the swipe is driven by gpgStripTouch (faster) */
 .gpg-strip::-webkit-scrollbar{display:none;height:0}
 /* v3.1.1 — no scroll line: a small arrow on the side that scrolls, plus a soft edge fade */
 .gpg-stripw::before,.gpg-stripw::after{content:"";position:absolute;top:0;bottom:6px;width:38px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
@@ -1066,8 +1072,9 @@ body.gpg-lock{overflow:hidden}
 .gpg-tap:active{transform:scale(.97);border-color:var(--brass)}
 .gpg-act{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
 .gpg-act .btn{margin:0}
-.gpg-strip img{flex:none;height:112px;width:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#101612;scroll-snap-align:start;cursor:zoom-in}
-.gpg-vids a{flex:none;width:176px;color:var(--ink);text-decoration:none;scroll-snap-align:start}
+.gpg-act .btn.danger{background:#c0392f;border-color:#c0392f;color:#fff}.gpg-act .btn.danger:active{background:#a52f27}
+.gpg-strip img{flex:none;height:112px;width:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#101612;cursor:zoom-in}
+.gpg-vids a{flex:none;width:176px;color:var(--ink);text-decoration:none}
 .gpg-vids a img{width:176px;height:99px;cursor:pointer}
 .gpg-vids a span{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.3}
 .gpg-det{margin-top:12px;border-top:1px solid var(--line-soft);padding-top:10px}
@@ -1154,13 +1161,8 @@ body.gpg-lock{overflow:hidden}
 <div class="modal" id="gmRateModal">
   <div class="sheet">
     <h2 class="serif" id="gmRateTitle">Rating</h2>
-    <div class="hint" id="gmRateHint"></div>
     <div id="gmRateChips"></div>
-    <div class="rate-note" id="gmRateNote"></div>
-    <div class="hint" style="margin-top:14px">Your own rating</div>
-    <input id="gmRateIn" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0 – 100">
-    <div class="actions"><button class="btn accent" onclick="gmRateSave()">Save mine</button><button class="btn" id="gmRateClear" onclick="gmRateClear()">Clear mine</button><button class="btn" onclick="closeModal('gmRateModal')">Close</button></div>
-    <div class="actions" style="margin-top:8px"><button class="btn" id="gmRateOc" onclick="gmOcRefetch(false)">↻ Refetch from OpenCritic</button><button class="btn" id="gmRateOc2" onclick="gmOcRefetch(true)">Wrong game? Search again</button></div>
+    <input id="gmRateMeta" class="rm-in" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Metacritic 0–100" oninput="gmRateMeta(false)" onchange="gmRateMeta(true)">
   </div>
 </div>
 <div class="modal" id="gmBdModal">
@@ -1345,8 +1347,8 @@ FLOW: persist() = stamp dates + save + cloud push + render(); render() -> render
 GOTCHA: top-level let/const declared later in the file are not usable by code that runs at load (ensureSeason/performRollover run before most of the file). Keep load-time paths free of them.
 LAUNCHER: users/{uid}/launcherPlaytime/{igdbId} = {playedHours, src, updatedAt} shared running total (Expedition sets, launcher adds); users/{uid}/targets/{igdbId} written by buildTargets (launcher reads only).
 SHOWS (v2.6.1): tab/page "shows" = tv + anime merged in the UI only; items still live in S.tv / S.anime (showCatOf(id) tells which). REPLAYS: a copy of an Archive game/movie in Season has replayOf=origId, game copies have replayBase (account total at copy time; gameMin/expandGoal use played-replayBase); foldReplays() adds the finished run to the original (runs[], runHours[]).
-GAME PAGE (v3.1.0, v3.1.1: Library games open it too, gpgFind(id) -> {it, where}; Archive games open it straight from the poster tap, no Log/Details/Remove cell; stats columns = log buttons; IGDB score tile = fallback when OpenCritic has none; strips use gpgStripW arrows): Details on an Archive / Years / Library game calls gpgOpen -> a fixed full-screen #gpgPage (own scroll, history entry {gpg:1}; popstate closes it, the list behind stays). gpgHtml paints it from the saved game + gpgCache[igdbId] (IGDB parts fetched on open, in memory only, each with older-field-name fallbacks). Only ocScore/ocId/ocName/ocNone/ocAt are saved (ocWants() is the one rule for "needs OpenCritic": automatic ocQueue = Season+Library A-Z then Archive; the page fetches once when it opens). Series/DLC are NOT on the page yet.
-SEASON METER (v3.1.1): sfMeterHtml(categoryTotals) = one bar, spent / target, for Season games + movies; the shows page still uses the old .sf-segs bar.
+GAME PAGE (v3.1.0, v3.1.2: one global-score tile = gmRatingInfo(it, liveIgdb) with the 4-button menu gmRate (auto/oc/igdb/meta; igdbMix + metaScore saved on the game, ratingSrc = the pick); tap the backdrop = backdrop picker; Years tap opens the page; release folds; strips use gpgStripTouch; v3.1.1: Library games open it too, gpgFind(id) -> {it, where}; Archive games open it straight from the poster tap, no Log/Details/Remove cell; stats columns = log buttons; IGDB score tile = fallback when OpenCritic has none; strips use gpgStripW arrows): Details on an Archive / Years / Library game calls gpgOpen -> a fixed full-screen #gpgPage (own scroll, history entry {gpg:1}; popstate closes it, the list behind stays). gpgHtml paints it from the saved game + gpgCache[igdbId] (IGDB parts fetched on open, in memory only, each with older-field-name fallbacks). Only ocScore/ocId/ocName/ocNone/ocAt are saved (ocWants() is the one rule for "needs OpenCritic": automatic ocQueue = Season+Library A-Z then Archive; the page fetches once when it opens). Series/DLC are NOT on the page yet.
+SEASON METER (v3.1.2): sfMeterHtml({cat,played,goal,top,bot}) = one bar in the page colour (games/movies/shows), 3 numbers above + 3 below; shows take the hero's colour (anime pink, show blue).
 MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/records from every load path (storage, import, backup restore, cloud); c2PushOnce deletes leftover manga cloud docs quietly.
  §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
      uid, esc, KEY, VER_KEY, APP_VERSION, LIB_CATS, CAT, SERIES_ICON_SVG, ICON_SVG, ALL_CATS, iconBadge, $, setVisible, nameClipSpacer, nameFlowRoot, fmtN, fmtHM, NAMED_LIST_CATS, normalizeNamedList
@@ -1393,7 +1395,7 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
  §IGDB-GAMES — IGDB api, add game, DLC, Data menu, cover wall (gm*), rating/OpenCritic (oc*), backdrop picker
      igdbBase, igdbLast, igdbApi, igdbErr, igdbImg, igdbQ, gmNorm, GM_MONTHS, gmFmtDate, igdbDateParts, igdbSearch, gmKind, igdbSeries, igdbGameData, igdbApply, igdbSettingsHtml, saveIgdbProxy, clearIgdbProxy, gmAllGames, gmHave, gmTimer, gmAddTarget, gmAdd, openGameSearch, gmTyped, gmRunSearch, gmPick, gmHoursOk, gmDlcNext, igdbDlcs, gmDlcCtx, gmDlcRender, gmDataRender, gmDlcToggle, gmDlcAll, gmDlcSkip, gmDlcDone, gmDlcScan, gmDlcRowHtml, gmDlcGoalSave, gmDlcGoalStart, gmDlcRemove, gmBatch, gmSkipped, gmUnmatched, openGameDataModal, gmMatchRun, gmPendPick, gmPendSkip, gmOpen, gmBegin, gmEnd, gmReset, gmMore, gmFb, gmAnchor, gmPlate, gmCellHtml, gmBackdropHtml, gmInfoHtml
  §VIEW-FIELD — scroll/animation helpers: vf, gmHold, vfFollow, gm open/close animation
-     vf, gmHold, vfFollow, gmPad, GM_FOLLOW, vfCenterY, gmSetPad, vfSettle, gmStopScroll, gmScrollTo, vfRect, GM_ROOM, gmItemIds, gmBlockHtml, gmBackdrop, gmWallHtml, gmWallEl, gmRects, gmFlip, gmGhost, gmOpenAnim, gmCloseAnim, gmSwitch, gmToggle, gmLibraryHtml, gmJump, gmToggleMore, gmGoalStart, gmGoalSave, gmMove, gmRemove, gmRate, gmRateId, GM_SRC_LABEL, gmIsGame, gmScores, gmRatingInfo, gmSyncRating, gmRateTag, gmRateRender, gmRatePick, ocBase, gmRateClear, gmRateSave, OC_DAY_KEY, ocLast, ocToday, ocSearchesToday, ocCountSearch, ocApi, ocErr, ocScoreOf, ocFindId, ocFetchGame, OC_RETRY_NONE, ocWants, ocQueue, ocPaint, ocSaveLater, ocBackfill, gmOcRefetch, ocSettingsHtml, saveOcProxy, clearOcProxy, gmBdCtx, gmBdRender, gmBdPick, gmBdSetY, gmBdSave
+     vf, gmHold, vfFollow, gmPad, GM_FOLLOW, vfCenterY, gmSetPad, vfSettle, gmStopScroll, gmScrollTo, vfRect, GM_ROOM, gmItemIds, gmBlockHtml, gmBackdrop, gmWallHtml, gmWallEl, gmRects, gmFlip, gmGhost, gmOpenAnim, gmCloseAnim, gmSwitch, gmToggle, gmLibraryHtml, gmJump, gmToggleMore, gmGoalStart, gmGoalSave, gmMove, gmRemove, gmRate, gmRateId, GM_SRC_LABEL, gmIsGame, gmScores, gmRatingInfo, gmSyncRating, gmRateTag, gmRateRender, gmRatePick, gmRateMeta, ocBase, OC_DAY_KEY, ocLast, ocToday, ocSearchesToday, ocCountSearch, ocApi, ocErr, ocScoreOf, ocFindId, ocFetchGame, OC_RETRY_NONE, ocWants, ocQueue, ocPaint, ocSaveLater, ocBackfill, gmOcRefetch, ocSettingsHtml, saveOcProxy, clearOcProxy, gmBdCtx, gmBdRender, gmBdPick, gmBdSetY, gmBdSave
  §LIBRARY-LIST — libraryList (dispatch per category + archive shelf)
      libraryList
  §POSTER-DETAIL — pdToggle, FLIP animation (pdCaptureRects/pdPlayFlip), TMDB extras cache (pdCache)
@@ -1435,7 +1437,7 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
  §LOG-DETAILS — v2.5.0 Archive Log menu (rating, playtime, play-throughs, last played), Details menu, Remove
      logId, arcLog, logRender, detFin, arcDetails, detRender, arcRemove
  §GAME-PAGE — v3.1.0 the game page. Details on an Archive or Years game opens it: a full-screen page with its own scroll and its own Back.
-     gpgCache, gpgFind, gpgStripW, gpgStripFlag, gpgStripGo, gpgRemove, gpgMove, gpgOpenId, gpgOpen, gpgOcBusy, gpgTrouble, gpgTry, gpgFetch, gpgPaintSoon, gpgPaint, gpgStatus, gpgKindOf, gpgStatusOf, gpgRegion, GPG_WEB, GPG_WEB_OLD, gpgWebLabel, gpgAges, gpgMulti, gpgLangs, gpgHrs, gpgSlug, gpgUrl, gpgOcMaybe, gpgOcTile, gpgLab, gpgSec, gpgChips, gpgKv, gpgHtml, gpgDescFlag, gpgShot, gpgClose, gpgBackdrop, gpgLbHide, gpgLbDraw, gpgLbStep, gpgLbClose
+     gpgCache, gpgMixOf, gpgStoreMix, gpgFind, gpgStripW, gpgStripFlag, gpgStripGo, gpgRemove, gpgMove, gpgOpenId, gpgOpen, gpgOcBusy, gpgTrouble, gpgTry, gpgFetch, gpgPaintSoon, gpgPaint, gpgStatus, gpgKindOf, gpgStatusOf, gpgRegion, GPG_WEB, GPG_WEB_OLD, gpgWebLabel, gpgAges, gpgMulti, gpgLangs, gpgHrs, gpgSlug, gpgUrl, gpgOcMaybe, gpgOcTile, gpgLab, gpgSec, gpgChips, gpgKv, gpgHtml, gpgDescFlag, gpgShot, gpgClose, gpgBackdrop, gpgLbHide, gpgLbDraw, gpgLbStep, gpgLbClose
  §ARCHIVE-DATES — v2.5.1 finish dates: it.runs[] (games/movies), group.finishedDate (tv/anime), dlc.finishedDate; it.lastActive = last finish. Generator balances hours across quarters (arcGenFor); only for isGen titles
      arcGenFor, isGen, ordn, dtTs, tsDt, fmtDt, arcRelTs, arcRuns, arcView, arcPlayedH, arcHours, arcQuarters, arcEvents, grpTs, arcMigrateRuns, arcStampLast, arcRegen, arcDlcDate, playDlc, dlcPlayEdit, dlcDrop, arcDlcFind, arcDlcOnce, arcPlaysSet, regenBtn, arcDatesHtml, dpOpen, arcItemDateRow, grpDateRow, dpCtx, dpRender, dpPick, dpFix, dpStep, dpList, dpSave
  §ANALYSIS-LISTS — v2.6.0: Season overview, Library + Archive stats pages (tab "stats"), Archive lists (arcList), phone Back button
@@ -1446,7 +1448,7 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.1.1"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.1.2"; // single source of truth for the version tag in the header
 const LIB_CATS = ["games","movies","tv","anime"]; // categories available inside the Library book
 // line-icons for Series (replacing the emoji so they match the rest)
 const SERIES_ICON_SVG = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4c-1.4-1.1-3.2-1.6-5.8-1.6v10.8c2.6 0 4.4.5 5.8 1.6 1.4-1.1 3.2-1.6 5.8-1.6V3.8c-2.6 0-4.4.5-5.8 1.6z"/><path d="M10 5.4v10.8"/></svg>`;
@@ -1726,17 +1728,17 @@ function showAllGroups(it){
 function showOwnerOf(gid){ const a = allShows(); for(let i = 0; i < a.length; i++){ if((a[i].groups || []).some(g => g.id === gid)) return a[i]; } return null; }
 // seasons of this year's finished shows that sit in the Archive: they still count in the Season totals
 function showsYearDone(cy, cat){
-  let min = 0, eps = 0; const titles = new Set();
+  let min = 0, eps = 0, seasons = 0; const titles = new Set();
   (cat ? [cat] : ["tv", "anime"]).forEach(c => (S.vault[c] || []).forEach(it => {
     if(it.abandoned) return;
     (it.groups || []).forEach(g => {
       if(!(g.total > 0 && (g.watched || 0) >= g.total)) return;
       const y = g.finishedDate && +g.finishedDate.y ? +g.finishedDate.y : (g.finishedYear ? +g.finishedYear : 0);
       if(y !== cy) return;
-      min += g.total * (it.epLen || 0); eps += g.total; titles.add(showKeyOf(it));
+      min += g.total * (it.epLen || 0); eps += g.total; seasons++; titles.add(showKeyOf(it));
     });
   }));
-  return { min, eps, titles };
+  return { min, eps, seasons, titles };
 }
 function normalizeState(raw){
   raw = raw || {};
@@ -3665,19 +3667,16 @@ function pickGameHero(open){
   if(!pin){ pin = open[Math.floor(Math.random() * open.length)]; try{ localStorage.setItem(GHERO_KEY, pin.id); }catch(e){} }
   return pin;
 }
-// v3.1.1 — one progress bar for the whole page: everything spent so far / everything targeted (extra watches, replays and DLC are already inside the totals).
-function sfMeterHtml(t){
-  const goal = Math.max(0, t.goal || 0), played = Math.max(0, t.played || 0), pct = goal > 0 ? Math.min(100, played / goal * 100) : 0;
-  const w = played > 0 ? `max(${pct.toFixed(2)}%,44px)` : "0";
-  return `<div class="sf-meter"><div class="sf-mtrack"><div class="sf-mfill${pct >= 100 ? " full" : ""}" style="width:${w}">${played > 0 ? `<span>${pct.toFixed(0)}%</span>` : ""}</div></div><div class="sf-mrow"><span>Spent <b>${fmtHM(Math.round(played))}</b></span><span>Target <b>${fmtHM(Math.round(goal))}</b></span></div></div>`;
+// v3.1.2 — one progress bar per Season page (games, movies, shows). o = { cat (colour), played, goal (minutes), top: [[value,label]×3], bot: [[value,label]×3] }
+function sfMeterHtml(o){
+  const goal = Math.max(0, o.goal || 0), played = Math.max(0, o.played || 0), pct = goal > 0 ? Math.min(100, played / goal * 100) : 0, c = CAT[o.cat] || CAT.overview;
+  const row = (cls, a) => `<div class="sf-mstats ${cls}">${a.map((x, i) => `<div${x[2] ? ` class="${x[2]}"` : ""}><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`;
+  return `<div class="sf-meter" style="--mc:${c.color}">${row("top", o.top)}<div class="sf-mtrack"><div class="sf-mfill" style="width:${played > 0 ? `max(${pct.toFixed(2)}%,12px)` : "0"}"></div></div>${row("bot", o.bot)}</div>`;
 }
+const sfTimeRow = (t) => [[fmtHM(Math.round(t.goal)), "Total"], [fmtHM(Math.round(t.played)), "Spent"], [fmtHM(Math.round(Math.max(0, t.goal - t.played))), "Left", "hl"]];
 function seasonGamesHeader(){
-  const t = categoryTotals("games"), remain = Math.max(0, t.goal - t.played), pct = t.goal > 0 ? t.played / t.goal * 100 : 100, dl = activeDlcCount();
-  const abN = S.games.filter(g => g.abandoned).length;   // v3.0.6 — abandoned games are not "cleared": counted apart
-  return `<div class="sf-head">
-    <div class="sf-line"><b>${t.done - abN}</b> of ${t.count - abN} cleared <span class="dot">·</span> <b>${fmtHM(Math.round(remain))}</b> left <span class="dot">·</span> <b>${pct.toFixed(0)}%</b>${dl ? ` <span class="dot">·</span> <b>${dl}</b> DLC` : ""}${abN ? ` <span class="dot">·</span> <b>${abN}</b> dropped` : ""}</div>
-    ${sfMeterHtml(t)}
-  </div>`;
+  const t = categoryTotals("games"), abN = S.games.filter(g => g.abandoned).length;   // v3.0.6 — abandoned games are not "cleared": counted apart
+  return `<div class="sf-head">${sfMeterHtml({ cat: "games", played: t.played, goal: t.goal, top: [[t.count, "Titles"], [t.done - abN, "Played"], [abN, "Dropped"]], bot: sfTimeRow(t) })}</div>`;
 }
 function gmTagText(g){
   const o = (g.description || "").trim(); if(!o) return "";
@@ -3770,12 +3769,8 @@ function pickMovieHero(incomplete){
   return pin;
 }
 function seasonMoviesHeader(){
-  const t = categoryTotals("movies");
-  const remain = Math.max(0, t.goal - t.played), pct = t.goal > 0 ? t.played / t.goal * 100 : 100;
-  return `<div class="sf-head">
-    <div class="sf-line"><b>${t.done}</b> of ${t.count} watched <span class="dot">·</span> <b>${fmtHM(Math.round(remain))}</b> left <span class="dot">·</span> <b>${pct.toFixed(0)}%</b></div>
-    ${sfMeterHtml(t)}
-  </div>`;
+  const t = categoryTotals("movies"), abN = S.movies.filter(m => m.abandoned).length;
+  return `<div class="sf-head">${sfMeterHtml({ cat: "movies", played: t.played, goal: t.goal, top: [[t.count, "Titles"], [t.done - abN, "Watched"], [abN, "Dropped"]], bot: sfTimeRow(t) })}</div>`;
 }
 const heroLoading = new Set();
 function heroEntry(m){ return m.tmdbId ? (pdCache["m:" + m.tmdbId] || null) : null; }
@@ -4664,11 +4659,12 @@ function gmMove(id){ gmOpen = null; moveItem("games", id, "library", "season"); 
 function gmRemove(id){ removeGame(id, mode === "archive" ? "archive" : "library"); }
 let gmRateId = null;
 /* ---------- v2.1.0 — game scores: OpenCritic first, IGDB second, your own when neither has one ---------- */
-const GM_SRC_LABEL = { oc: "OpenCritic", igdb: "IGDB critics", own: "Your own" };
+const GM_SRC_LABEL = { oc: "OpenCritic", igdb: "IGDB", meta: "Metacritic", own: "Your own" };
 const gmIsGame = it => !!it && !it.tmdbId && (it.igdbId != null || it.ocScore != null || it.igdbScore != null);
-function gmScores(g){ return { oc: g.ocScore != null ? g.ocScore : null, igdb: g.igdbScore != null ? g.igdbScore : null, own: g.ownRating != null ? g.ownRating : null }; }
-function gmRatingInfo(g){
-  const sc = gmScores(g), pick = g.ratingSrc;
+// v3.1.2 — "igdb" = IGDB's merged critic + user score (igdbMix, saved when the game page loads it; live is used until then); meta = the Metacritic number typed by hand
+function gmScores(g, igdbLive){ return { oc: g.ocScore != null ? g.ocScore : null, igdb: g.igdbMix != null ? g.igdbMix : (igdbLive != null ? igdbLive : (g.igdbScore != null ? g.igdbScore : null)), meta: g.metaScore != null ? g.metaScore : null, own: g.ownRating != null ? g.ownRating : null }; }
+function gmRatingInfo(g, igdbLive){
+  const sc = gmScores(g, igdbLive), pick = g.ratingSrc;
   if(pick && sc[pick] != null) return { value: sc[pick], src: pick, pinned: true };
   for(const k of ["oc", "igdb", "own"]) if(sc[k] != null) return { value: sc[k], src: k, pinned: false };
   if(g.rating != null) return { value: g.rating, src: g.ratingCustom ? "own" : "igdb", pinned: false };   // a number stored by an older version
@@ -4676,47 +4672,37 @@ function gmRatingInfo(g){
 }
 function gmSyncRating(g){ g.rating = gmRatingInfo(g).value; }   // item.rating stays the plain stored copy of what shows
 function gmRateTag(g){ const i = gmRatingInfo(g); return i.value != null && i.src ? ` <span class="gm-hint">${GM_SRC_LABEL[i.src]}</span>` : ""; }
-function gmRate(id){   // tap a rating circle: which score shows, your own number, refetch from OpenCritic
+function gmRate(id){   // tap the game's score: pick which one it shows (v3.1.2: four buttons and a Metacritic number, nothing else)
   const g = gmAllGames().find(x => x.id === id); if(!g) return;
-  gmRateId = id; gmRateRender();
+  gmRateId = id; $("gmRateMeta").value = g.metaScore != null ? g.metaScore : ""; gmRateRender();
   $("gmRateModal").classList.add("show");
 }
 function gmRateRender(){
   const g = gmAllGames().find(x => x.id === gmRateId); if(!g) return;
-  const sc = gmScores(g), info = gmRatingInfo(g), busy = !!(ocRun && ocRun.single === g.id);
+  const sc = gmScores(g), cur = ["oc", "igdb", "meta"].includes(g.ratingSrc) && sc[g.ratingSrc] != null ? g.ratingSrc : "";
+  const auto = ["oc", "igdb", "own"].map(k => sc[k]).find(v => v != null);
+  const btn = (k, lab, v, dis) => `<button class="rm-btn${cur === k ? " on" : ""}"${dis ? " disabled" : ""} onclick="gmRatePick('${k}')"><span>${lab}</span><b>${v != null ? v : "—"}</b></button>`;
   $("gmRateTitle").textContent = g.name;
-  $("gmRateHint").innerHTML = info.value != null
-    ? `Showing <b>${GM_SRC_LABEL[info.src]}</b> · <b>${info.value}</b>${info.pinned ? " · your pick for this game" : ""}`
-    : "No score yet from OpenCritic or IGDB. Type your own below.";
-  const chip = (k, lab) => `<button class="rate-chip${info.pinned && info.src === k ? " on" : ""}"${sc[k] == null ? " disabled" : ""} onclick="gmRatePick('${k}')">${lab}${sc[k] != null ? `<b>${sc[k]}</b>` : `<span class="rc-sub">none</span>`}</button>`;
-  const auto = ["oc", "igdb", "own"].find(k => sc[k] != null);
-  $("gmRateChips").innerHTML = `<div class="rate-chips"><button class="rate-chip${g.ratingSrc && sc[g.ratingSrc] != null ? "" : " on"}" onclick="gmRatePick('')">Automatic<span class="rc-sub">${auto ? GM_SRC_LABEL[auto] : "no score"}</span></button>${chip("oc", "OpenCritic")}${chip("igdb", "IGDB")}${chip("own", "Your own")}</div>`;
-  let note;
-  if(!ocBase()) note = "Add your OpenCritic worker in Settings → API keys to load OpenCritic scores.";
-  else if(busy) note = "Asking OpenCritic…";
-  else if(g.ocNone) note = "OpenCritic has no match for this game" + (g.ocAt ? ` (checked ${new Date(g.ocAt).toLocaleDateString()})` : "") + ".";
-  else if(g.ocId && g.ocScore == null) note = `OpenCritic lists ${g.ocName ? "“" + esc(g.ocName) + "”" : "this game"} but has no score yet.`;
-  else if(g.ocId) note = `OpenCritic match: ${esc(g.ocName || "")}${g.ocAt ? ` · fetched ${new Date(g.ocAt).toLocaleDateString()}` : ""}.`;
-  else note = "Not fetched from OpenCritic yet. It fills in by itself, or tap Refetch here.";
-  $("gmRateNote").innerHTML = note + (sc.igdb == null && sc.oc == null ? "" : " Automatic uses OpenCritic, then IGDB, then your own.");
-  $("gmRateIn").value = g.ownRating != null ? g.ownRating : "";
-  $("gmRateClear").style.display = g.ownRating != null ? "" : "none";
-  $("gmRateOc").disabled = !ocBase() || busy; $("gmRateOc2").style.display = g.ocId ? "" : "none"; $("gmRateOc2").disabled = !ocBase() || busy;
+  $("gmRateChips").innerHTML = `<div class="rm-grid">${btn("", "Automatic", auto)}${btn("oc", "OpenCritic", sc.oc, sc.oc == null)}${btn("igdb", "IGDB", sc.igdb, sc.igdb == null)}${btn("meta", "Metacritic", sc.meta, false)}</div>`;
+  const inp = $("gmRateMeta"); if(document.activeElement !== inp) inp.value = g.metaScore != null ? g.metaScore : "";
 }
 function gmRatePick(k){
   const g = gmAllGames().find(x => x.id === gmRateId); if(!g) return;
+  if(k === "meta" && g.metaScore == null){ $("gmRateMeta").focus(); return; }
   g.ratingSrc = k || null; gmSyncRating(g); persist(); gmRateRender();
 }
-function gmRateSave(){
-  const g = gmAllGames().find(x => x.id === gmRateId), v = $("gmRateIn").value.trim();
-  if(!g || v === "" || !(+v >= 0 && +v <= 100)) return toast("Enter a rating from 0 to 100.");
-  g.ownRating = Math.round(+v); g.ratingCustom = true; g.ratingSrc = "own"; gmSyncRating(g); persist(); gmRateRender();
-  toast("Showing your own rating for this game.");
-}
-function gmRateClear(){
-  const g = gmAllGames().find(x => x.id === gmRateId); if(!g) return;
-  g.ownRating = null; g.ratingCustom = false; if(g.ratingSrc === "own") g.ratingSrc = null;
-  g.rating = null; gmSyncRating(g); persist(); gmRateRender();
+let gmMetaT = 0;
+function gmRateMeta(final){   // the Metacritic number: a valid number is saved and becomes this game's pick; clearing it goes back to Automatic
+  clearTimeout(gmMetaT);
+  const go = () => {
+    const g = gmAllGames().find(x => x.id === gmRateId); if(!g) return;
+    const v = $("gmRateMeta").value.trim();
+    if(v === ""){ if(g.metaScore == null) return; g.metaScore = null; if(g.ratingSrc === "meta") g.ratingSrc = null; }
+    else if(+v >= 0 && +v <= 100){ const n = Math.round(+v); if(g.metaScore === n && g.ratingSrc === "meta") return; g.metaScore = n; g.ratingSrc = "meta"; }
+    else return;
+    gmSyncRating(g); persist(); gmRateRender();
+  };
+  if(final) go(); else gmMetaT = setTimeout(go, 700);
 }
 
 /* ---------- v2.1.0 — OpenCritic through your own Cloudflare Worker (opencritic-proxy.js, holds the RapidAPI key) ---------- */
@@ -5901,20 +5887,15 @@ function sxSeasonsLabel(rows, entry){
 }
 function sxHeaderHtml(){
   const shows = S.tv.concat(S.anime).filter(x => !x.abandoned);
-  let eps = 0, seen = 0, goal = 0, played = 0; const segs = [];
+  let eps = 0, seen = 0, goal = 0, played = 0, seasons = 0;
   shows.forEach(it => {
-    (it.groups || []).forEach(g => {
-      const t = g.total || 0, w = Math.min(g.watched || 0, t);
-      eps += t; seen += w; segs.push(t > 0 ? w / t : 0);
-    });
+    (it.groups || []).forEach(g => { const t = g.total || 0; eps += t; seen += Math.min(g.watched || 0, t); seasons++; });
     const m = episodicMin(it); goal += m.goal; played += m.played;
   });
-  const yd = showsYearDone(new Date().getFullYear()); eps += yd.eps; seen += yd.eps; goal += yd.min; played += yd.min;   // v3.0.5 — finished seasons count too
-  const remain = Math.max(0, goal - played), pct = goal > 0 ? played / goal * 100 : 100;
-  return `<div class="sf-head">
-    <div class="sf-line"><b>${seen}</b> of ${eps} episodes <span class="dot">·</span> <b>${fmtHM(Math.round(remain))}</b> left <span class="dot">·</span> <b>${pct.toFixed(0)}%</b></div>
-    <div class="sf-segs">${segs.map(p => `<div class="sf-seg"><i style="width:${(p * 100).toFixed(0)}%"></i></div>`).join("")}</div>
-  </div>`;
+  const yd = showsYearDone(new Date().getFullYear()); eps += yd.eps; seen += yd.eps; goal += yd.min; played += yd.min; seasons += yd.seasons;   // v3.0.5 — finished seasons count too
+  // v3.1.2 — the bar wears the colour of the page's own buttons: the one on the hero (pink for an anime, blue for a show)
+  const open = shows.filter(x => { if(x.arcDone) return false; const m = episodicMin(x); return !(m.goal > 0 && m.played >= m.goal); }), pick = sxPickShow(open);
+  return `<div class="sf-head">${sfMeterHtml({ cat: pick ? showCatOf(pick.id) : "shows", played, goal, top: [[eps, "Episodes"], [seen, "Watched"], [seasons, "Seasons"]], bot: sfTimeRow({ goal, played }) })}</div>`;
 }
 function sxNextGid(it){
   const rows = tvSeasonRows(it, tvEntry(it));
@@ -6842,7 +6823,7 @@ function arcMini(cat, it, idx){
   const mark = it._mark ? `<div class="mark" title="${it._mark} ${cat === "games" ? "play-through" : "watch"}">↻ ${it._mark}</div>` : pl > 1 ? `<div class="mult" title="${pl} ${cat === "games" ? "play-throughs" : "watches"}">↻ ×${pl}</div>` : "";
   const num = it._label ? `<div class="vnum">${esc(it._label)}</div>` : "";
   const miss = cat === "games" && !(it.played > 0) ? `<div class="miss" title="No play time yet. Open it and tap Log to add it.">!</div>` : "";
-  return `<div class="arc-mini${arcOpen === it.id ? " open" : ""}${it.abandoned ? " gone" : ""}${rk && rk <= 4 ? " t" + rk : ""}" data-pid="${it.id}" onclick="${cat === "games" && !it._src ? `gpgOpen('${it.id}')` : `arcToggle('${it.id}')`}"><div class="pposter"><div class="pph"><span>${esc(it.name)}</span></div>${img}${num}${mark}${miss}${myrCorner(it)}</div>${rk ? `<div class="pinfo">${rk <= 4 ? "♛ " : ""}#${rk}</div>` : ""}</div>`;
+  return `<div class="arc-mini${arcOpen === it.id ? " open" : ""}${it.abandoned ? " gone" : ""}${rk && rk <= 4 ? " t" + rk : ""}" data-pid="${it.id}" onclick="${cat === "games" ? `gpgOpen('${it._src ? it._src.id : it.id}')` : `arcToggle('${it.id}')`}"><div class="pposter"><div class="pph"><span>${esc(it.name)}</span></div>${img}${num}${mark}${miss}${myrCorner(it)}</div>${rk ? `<div class="pinfo">${rk <= 4 ? "♛ " : ""}#${rk}</div>` : ""}</div>`;
 }
 function arcBtns(it, enter){
   const rid = it._src ? it._src.id : it.id;   // Years list entries are views of the real title: Rate replaces Log there
@@ -6958,6 +6939,40 @@ function gpgStripFlag(el){
   w.classList.toggle("can-r", st.scrollWidth - st.scrollLeft - st.clientWidth > 6);
   w.classList.toggle("can-l", st.scrollLeft > 6);
 }
+/* v3.1.2 — swipes on the screenshot / artwork / video strips move 2.2× faster and keep gliding after the finger lifts */
+const GPG_GAIN = 2.2; let gpgNoTap = 0;
+(function gpgStripTouch(){
+  let d = null, raf = 0;
+  document.addEventListener("touchstart", e => {
+    cancelAnimationFrame(raf);
+    const st = e.target.closest && e.target.closest(".gpg-strip");
+    if(!st || e.touches.length !== 1){ d = null; return; }
+    const t = e.touches[0]; d = { st, x: t.clientX, y: t.clientY, sl: st.scrollLeft, mode: "", lx: t.clientX, lt: performance.now(), v: 0 };
+  }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if(!d) return; const t = e.touches[0], dx = t.clientX - d.x, dy = t.clientY - d.y;
+    if(!d.mode){ if(Math.abs(dx) < 6 && Math.abs(dy) < 6) return; d.mode = Math.abs(dx) > Math.abs(dy) ? "h" : "v"; }
+    if(d.mode !== "h") return;
+    e.preventDefault();
+    const now = performance.now(), dt = Math.max(1, now - d.lt);
+    d.v = (d.lx - t.clientX) * GPG_GAIN / dt * .8 + d.v * .2;
+    d.lx = t.clientX; d.lt = now;
+    d.st.scrollLeft = d.sl - dx * GPG_GAIN; gpgNoTap = Date.now() + 400; gpgStripFlag(d.st);
+  }, { passive: false });
+  const end = () => {
+    if(!d || d.mode !== "h"){ d = null; return; }
+    const st = d.st; let v = performance.now() - d.lt > 90 ? 0 : d.v; d = null;
+    let last = performance.now();
+    const step = now => {
+      const dt = Math.min(40, now - last); last = now;
+      st.scrollLeft += v * dt; v *= Math.pow(.92, dt / 16); gpgStripFlag(st);
+      if(Math.abs(v) > .03 && st.scrollLeft > 0 && st.scrollLeft < st.scrollWidth - st.clientWidth - 1) raf = requestAnimationFrame(step);
+    };
+    if(Math.abs(v) > .05) raf = requestAnimationFrame(step);
+  };
+  document.addEventListener("touchend", end); document.addEventListener("touchcancel", end);
+  document.addEventListener("click", e => { if(Date.now() < gpgNoTap && e.target.closest && e.target.closest(".gpg-strip")){ e.preventDefault(); e.stopPropagation(); } }, true);
+})();
 function gpgStripGo(btn, dir){ const st = btn.parentNode.querySelector(".gpg-strip"); if(st) st.scrollBy({ left: dir * Math.max(120, st.clientWidth * .75), behavior: "smooth" }); }
 const gpgOcBusy = new Set(), gpgOcNote = {};   // game id → fetching now / why a score is missing ("limit", "err")
 const gpgTrouble = e => ["no-proxy", "bad-auth", "limit", "net"].includes(e && e.message);
@@ -6968,6 +6983,19 @@ async function gpgTry(endpoint, queries){   // an older/newer IGDB field name an
     catch(e){ if(!/^http 4/.test(e && e.message)) throw e; err = e; }
   }
   throw err;
+}
+function gpgMixOf(core){   // IGDB's merged critic + user score, 0-100
+  if(!core) return null;
+  const num = v => v == null || isNaN(+v) ? null : Math.round(+v);
+  let m = num(core.total_rating);
+  if(m == null){ const a = num(core.aggregated_rating), u = num(core.rating); m = a != null && u != null ? Math.round((a + u) / 2) : (a != null ? a : u); }
+  return m;
+}
+function gpgStoreMix(igdbId, core){   // kept on the game so "IGDB" can be this title's saved pick everywhere
+  const m = gpgMixOf(core); if(m == null) return;
+  let ch = false;
+  gmAllGames().forEach(g => { if(String(g.igdbId) === String(igdbId) && g.igdbMix !== m){ g.igdbMix = m; gmSyncRating(g); ch = true; } });
+  if(ch) ocSaveLater();
 }
 function gpgFetch(igdbId){
   const key = String(igdbId); let c = gpgCache[key];
@@ -6997,7 +7025,7 @@ function gpgFetch(igdbId){
   ];
   (async () => {
     for(const [k, fn] of steps){
-      try{ c.d[k] = await fn(); }
+      try{ c.d[k] = await fn(); if(k === "core" && c.d.core) gpgStoreMix(id, c.d.core); }
       catch(e){ if(gpgTrouble(e)){ c.fatal = igdbErr(e); break; } c.errs.push(k); }
       gpgPaintSoon();
     }
@@ -7093,16 +7121,14 @@ function gpgHtml(it, where){
   const dev = who("developer").join(", ") || it.developer || "", pub = who("publisher").join(", ") || it.publisher || "";
   const kind = gpgKindOf(d.kind), status = gpgStatusOf(d.kind);
   const rel = core && core.first_release_date ? gmFmtDate(igdbDateParts(core.first_release_date)) : gmFmtDate(it.releaseDate);
-  const genres = ((tags && tags.genres) || []).map(x => x.name); const gshow = (genres.length ? genres : (it.genres || [])).slice(0, 4);
-  // v3.1.1 — one critic score: OpenCritic when it has one, otherwise IGDB's merged critic + user rating
-  const num = v => v == null || isNaN(+v) ? null : Math.round(+v);
-  let igm = core ? num(core.total_rating) : null;
-  if(igm == null && core){ const ca = num(core.aggregated_rating), cu = num(core.rating); igm = ca != null && cu != null ? Math.round((ca + cu) / 2) : (ca != null ? ca : cu); }
-  if(igm == null) igm = it.igdbScore != null ? it.igdbScore : null;
-  const my = myS100(it), arch = where === "archive";
+  const genres = ((tags && tags.genres) || []).map(x => x.name);
+  // v3.1.2 — one global score, the one picked for this game (Automatic = OpenCritic, else IGDB's merged score)
+  const igm = gpgMixOf(core), my = myS100(it), arch = where === "archive", info = gmRatingInfo(it, igm);
   const sc = (v, l, click) => `<div class="gpg-sc ${ratingClass(v)}"${click ? ` onclick="${click}"` : ""}><b>${v}</b><span>${l}</span></div>`;
-  const myTile = my != null ? sc(my, "My score", `myrOpen('${it.id}')`) : (arch ? `<div class="gpg-sc gpg-empty" onclick="myrOpen('${it.id}')"><b>＋</b><span>Rate it</span></div>` : "");
-  const tiles = myTile + (it.ocScore != null || igm == null ? gpgOcTile(it) : sc(igm, "IGDB score", `gmRate('${it.id}')`));
+  const myTile = my != null ? sc(my, "My score", `myrOpen('${it.id}')`)
+    : (arch && !it.abandoned ? `<div class="gpg-sc gpg-empty" onclick="myrOpen('${it.id}')"><b>＋</b><span>Rate it</span></div>`
+    : `<div class="gpg-sc gpg-grey"><b>—</b><span>${it.abandoned ? "dropped" : "not finished yet"}</span></div>`);
+  const tiles = myTile + (info.value != null ? sc(info.value, GM_SRC_LABEL[info.src], `gmRate('${it.id}')`) : gpgOcTile(it));
   // description: a fixed-size box that scrolls inside
   const desc = (it.description || (core && core.summary) || "").trim(), story = core && core.storyline && core.storyline.trim() !== desc ? core.storyline.trim() : "";
   const descBox = (desc || story)
@@ -7113,7 +7139,7 @@ function gpgHtml(it, where){
   const own = arch
     ? `<div class="season-grid" style="margin-top:0">${stat(it.abandoned ? "Dropped" : n, it.abandoned ? "Status" : n === 1 ? "Play-through" : "Play-throughs", `arcLog('${it.id}')`)}${stat(pi.hours > 0 ? fmtH(pi.hours) : "—", "Played", `arcLog('${it.id}')`)}${stat(arcDateText(it, false), arcLastLabel("games"), `arcLog('${it.id}')`)}</div>`
       + (it.abandoned && it.abandonNote ? `<div class="gpg-note">${esc(it.abandonNote)}</div>` : "")
-      + `<div class="gpg-act"><button class="btn brass" onclick="arcReplay('${it.id}')">▶ Play again in Season</button><button class="btn danger" onclick="gpgRemove('${it.id}')">Remove</button></div><div class="hint" style="margin-top:6px">Sends a copy to Season. When you finish it, it is added here as another play-through.</div>`
+      + `<div class="gpg-act"><button class="btn brass" onclick="arcReplay('${it.id}')">▶ Play again in Season</button><button class="btn danger" onclick="gpgRemove('${it.id}')">Remove</button></div>`
     : `<div class="season-grid" style="margin-top:0">${stat(it.goal ? fmtH(it.goal) : "—", "Target")}${stat(it.played > 0 ? fmtH(it.played) : "—", "Played", `gmPlayEdit('${it.id}')`)}${stat(where === "library" ? "Library" : "Season", "Status")}</div>`
       + (where === "library" ? `<div class="gpg-act"><button class="btn brass" onclick="gpgMove('${it.id}')">To Season</button><button class="btn danger" onclick="gpgRemove('${it.id}')">Remove</button></div>` : "");
   // time to beat
@@ -7130,7 +7156,8 @@ function gpgHtml(it, where){
   // release
   const rds = ((d.rel && d.rel.release_dates) || []).filter(x => x && (x.date || x.human)).sort((a, b) => (a.date || 9e12) - (b.date || 9e12));
   const relRows = rds.slice(0, 14).map(x => gpgKv(esc((x.platform && x.platform.name) || "—") + (gpgRegion(x) ? ` <i class="gpg-dim">· ${esc(gpgRegion(x))}</i>` : ""), esc(x.date ? gmFmtDate(igdbDateParts(x.date)) : x.human))).join("");
-  const relHtml = gpgKv("First release", esc(rel)) + gpgKv("Type", esc(kind)) + gpgKv("Status", esc(status)) + relRows + (rds.length > 14 ? `<div class="gpg-note gpg-dim">+ ${rds.length - 14} more dates on IGDB.</div>` : "");
+  const relMore = gpgKv("Status", esc(status)) + relRows + (rds.length > 14 ? `<div class="gpg-note gpg-dim">+ ${rds.length - 14} more dates on IGDB.</div>` : "");   // v3.1.2 — first release + type up front, the rest folds away
+  const relHtml = gpgKv("First release", esc(rel)) + gpgKv("Type", esc(kind)) + (relMore ? `<details class="gpg-det"><summary>More release info${rds.length ? ` · ${rds.length}` : ""}</summary>${relMore}</details>` : "");
   // tags
   const nm = a => (a || []).map(x => x.name || x.abbreviation).filter(Boolean);
   const tagHtml = [["Genres", genres.length ? genres : it.genres || []], ["Themes", nm(tags && tags.themes)], ["Game modes", nm(tags && tags.game_modes)], ["Perspective", nm(tags && tags.player_perspectives)], ["Platforms", nm(tags && tags.platforms)], ["Engine", nm(tags && tags.game_engines)]]
@@ -7156,14 +7183,13 @@ function gpgHtml(it, where){
     : !igdbBase() ? "Add your IGDB worker address in Settings → API keys to load the full page."
     : c && c.fatal ? esc(c.fatal) : loading ? "Loading more from IGDB…" : "";
   return `<div class="gpg-in" style="--ga:${CAT.games.color}">
-    <div class="gpg-hero">${(bd || cv) ? `<img class="${bd ? "" : "ph"}" alt="" src="${esc(bd || cv)}"${bd && it.backdropY != null ? ` style="object-position:50% ${it.backdropY}%"` : ""} onerror="this.remove()">` : ""}
-      <div class="gpg-bar"><button class="gpg-pill" onclick="gpgClose()">← Back</button>${it.igdbId ? `<button class="gpg-pill" onclick="gpgBackdrop()">Change backdrop</button>` : ""}</div></div>
+    <div class="gpg-hero"${it.igdbId ? ` onclick="gpgBackdrop()" style="cursor:pointer"` : ""}>${(bd || cv) ? `<img class="${bd ? "" : "ph"}" alt="" src="${esc(bd || cv)}"${bd && it.backdropY != null ? ` style="object-position:50% ${it.backdropY}%"` : ""} onerror="this.remove()">` : ""}
+      <div class="gpg-bar"><button class="gpg-pill" onclick="event.stopPropagation();gpgClose()">← Back</button></div></div>
     <div class="gpg-head">
       <div class="gpg-poster">${cv ? `<img alt="" src="${esc(cv)}" onerror="this.remove()">` : ""}<span>${esc(it.name)}</span></div>
       <div class="gpg-tt"><h1 class="serif">${esc(it.name)}</h1>
         <div class="gpg-sub1">${[rel, kind && kind !== "Main Game" && kind !== "Main game" ? kind : ""].filter(Boolean).map(esc).join(" · ")}</div>
         ${dev || pub ? `<div class="gpg-by">${dev ? `<b>${esc(dev)}</b>` : ""}${pub && pub !== dev ? `${dev ? " · " : ""}published by ${esc(pub)}` : ""}</div>` : ""}
-        ${gshow.length ? `<div class="gm-chips" style="margin:8px 0 0">${gshow.map(x => `<span class="gm-chipx">${esc(x)}</span>`).join("")}</div>` : ""}
       </div></div>
     <div class="gpg-scores">${tiles}</div>
     ${descBox}
@@ -7201,6 +7227,7 @@ function gpgOpen(id, wid){
   let el = $("gpgPage"); if(!el){ el = document.createElement("div"); el.id = "gpgPage"; el.className = "gpg"; document.body.appendChild(el); }
   el.classList.add("show"); el.scrollTop = 0; document.body.classList.add("gpg-lock");
   try{ history.pushState({ gpg: 1 }, ""); }catch(e){}
+  const cc = f.it.igdbId ? gpgCache[String(f.it.igdbId)] : null; if(cc && cc.d.core) gpgStoreMix(f.it.igdbId, cc.d.core);   // v3.1.2 — an already loaded page keeps the merged score on the game too
   gpgPaint(true);
   if(f.it.igdbId && igdbBase()) gpgFetch(f.it.igdbId);
   gpgOcMaybe(f.it);
