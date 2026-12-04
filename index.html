@@ -601,13 +601,14 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .sf-segs{display:flex;gap:3px;margin-top:10px}
 .sf-seg{flex:1 1 0;min-width:4px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .sf-seg i{display:block;height:100%;border-radius:3px;background:var(--brass)}
-/* v3.1.0 — Season games / movies strip: one pill per title in even rows. Few titles = one long row (as before); many titles wrap into tidy rows instead of shrinking or running off the screen. */
-.sf-segs.sf-wrap{display:grid;grid-template-columns:repeat(var(--c,12),minmax(0,1fr));gap:var(--rg,5px) 3px;margin-top:12px}
-.sf-wrap .sf-seg{flex:none;min-width:0;height:var(--ph,8px);border-radius:var(--ph,8px);background:color-mix(in srgb,var(--line) 85%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.025)}
-.sf-wrap .sf-seg i{border-radius:inherit;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.sf-wrap .sf-seg.part i{background:linear-gradient(90deg,color-mix(in srgb,var(--brass) 70%,transparent),var(--brass))}
-.sf-wrap .sf-seg.done i{background:var(--brass);box-shadow:0 0 7px color-mix(in srgb,var(--brass) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.28)}
-.sf-wrap .sf-seg.done{box-shadow:0 0 0 1px color-mix(in srgb,var(--brass) 30%,transparent)}
+/* v3.1.1 — Season games / movies: one progress bar = all time spent / all target time (replaces the pill strip) */
+.sf-meter{margin-top:12px}
+.sf-mtrack{position:relative;height:22px;border-radius:11px;background:var(--bg);border:1px solid var(--line-soft);box-shadow:inset 0 2px 5px rgba(0,0,0,.45);overflow:hidden}
+.sf-mfill{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;padding:0 9px;min-width:0;border-radius:11px;background:linear-gradient(90deg,color-mix(in srgb,var(--brass) 62%,#000),var(--brass));box-shadow:0 0 12px color-mix(in srgb,var(--brass) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.3);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.sf-mfill span{font:700 11px "IBM Plex Mono",monospace;color:#1a1305;letter-spacing:.2px}
+.sf-mfill.full{background:linear-gradient(90deg,color-mix(in srgb,var(--brass) 75%,#fff),var(--brass))}
+.sf-mrow{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.sf-mrow b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
 .sf-hero{background:var(--panel2);border:1px solid var(--brass);border-radius:16px;overflow:hidden;margin-bottom:22px;box-shadow:0 0 0 1px rgba(217,162,86,.22),0 0 30px -4px rgba(217,162,86,.4),0 10px 34px -14px rgba(217,162,86,.35)}
 .sf-band{position:relative;height:150px;background:#0e1411;overflow:hidden}
 .sf-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
@@ -876,7 +877,7 @@ body.det-lock{overflow:hidden}
 .ls-name.gold{background:linear-gradient(90deg,#f6dc86,#d9a256 50%,#f6dc86);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em}
 .top-sub{margin:-4px 2px 12px;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#c9a54a}
 .lc.gold{border-color:rgba(240,207,107,.5);box-shadow:0 0 28px -10px rgba(240,207,107,.5)}
-.yr-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.yr-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .yr-tabs button{padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font:600 12px inherit;font-family:inherit;cursor:pointer}
 .yr-tabs button b{display:block;font:600 15px "IBM Plex Mono",monospace;color:var(--ink)}
 .yr-tabs button.on{border-color:var(--brass);background:rgba(217,162,86,.14);color:var(--brass)}
@@ -1008,7 +1009,7 @@ body.gpg-lock{overflow:hidden}
 @keyframes gpgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.gpg.show{animation:none}}
 .gpg-in{max-width:720px;margin:0 auto;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
-.gpg-hero{position:relative;height:clamp(200px,36vh,320px);background:#0b100d;overflow:hidden}
+.gpg-hero{position:relative;height:clamp(160px,52vw,280px);background:#0b100d;overflow:hidden}   /* v3.1.1 — shorter and wider-cropped, so a 16:9 backdrop keeps its sides */
 .gpg-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gpg-hero img.ph{filter:blur(18px) brightness(.75);transform:scale(1.2)}
 .gpg-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,19,16,.6) 0,rgba(13,19,16,0) 34%,rgba(13,19,16,.35) 66%,var(--bg) 100%);pointer-events:none}
@@ -1046,7 +1047,25 @@ body.gpg-lock{overflow:hidden}
 .gpg-kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
 .gpg-kv:last-child{border-bottom:0}
 .gpg-kv span{color:var(--muted)}.gpg-kv b{font-weight:600;text-align:right}
-.gpg-strip{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 0;padding:0 16px 6px;scroll-snap-type:x proximity;scroll-padding:0 16px;-webkit-overflow-scrolling:touch}
+.gpg-stripw{position:relative;margin:6px -16px 0}
+.gpg-strip{display:flex;gap:8px;overflow-x:auto;margin:0;padding:0 16px 6px;scroll-snap-type:x proximity;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gpg-strip::-webkit-scrollbar{display:none;height:0}
+/* v3.1.1 — no scroll line: a small arrow on the side that scrolls, plus a soft edge fade */
+.gpg-stripw::before,.gpg-stripw::after{content:"";position:absolute;top:0;bottom:6px;width:38px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+.gpg-stripw::after{right:0;background:linear-gradient(90deg,transparent,var(--bg))}
+.gpg-stripw::before{left:0;background:linear-gradient(270deg,transparent,var(--bg))}
+.gpg-stripw.can-r::after,.gpg-stripw.can-l::before{opacity:1}
+.gpg-arr{position:absolute;top:52px;transform:translateY(-50%);z-index:2;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,14,12,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ink);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.gpg-arr i{font-style:normal;font-size:20px;line-height:1;margin-top:-2px}
+.gpg-arr.r{right:8px}.gpg-arr.l{left:8px}
+.gpg-stripw.can-r .gpg-arr.r,.gpg-stripw.can-l .gpg-arr.l{opacity:1;pointer-events:auto}
+.gpg-stripw.can-r .gpg-arr.r{animation:gpgNudge 1.6s ease-in-out infinite}
+@keyframes gpgNudge{0%,100%{transform:translate(0,-50%)}50%{transform:translate(3px,-50%)}}
+@media (prefers-reduced-motion:reduce){.gpg-stripw.can-r .gpg-arr.r{animation:none}}
+.gpg-tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,border-color .12s}
+.gpg-tap:active{transform:scale(.97);border-color:var(--brass)}
+.gpg-act{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
+.gpg-act .btn{margin:0}
 .gpg-strip img{flex:none;height:112px;width:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#101612;scroll-snap-align:start;cursor:zoom-in}
 .gpg-vids a{flex:none;width:176px;color:var(--ink);text-decoration:none;scroll-snap-align:start}
 .gpg-vids a img{width:176px;height:99px;cursor:pointer}
@@ -1326,8 +1345,8 @@ FLOW: persist() = stamp dates + save + cloud push + render(); render() -> render
 GOTCHA: top-level let/const declared later in the file are not usable by code that runs at load (ensureSeason/performRollover run before most of the file). Keep load-time paths free of them.
 LAUNCHER: users/{uid}/launcherPlaytime/{igdbId} = {playedHours, src, updatedAt} shared running total (Expedition sets, launcher adds); users/{uid}/targets/{igdbId} written by buildTargets (launcher reads only).
 SHOWS (v2.6.1): tab/page "shows" = tv + anime merged in the UI only; items still live in S.tv / S.anime (showCatOf(id) tells which). REPLAYS: a copy of an Archive game/movie in Season has replayOf=origId, game copies have replayBase (account total at copy time; gameMin/expandGoal use played-replayBase); foldReplays() adds the finished run to the original (runs[], runHours[]).
-GAME PAGE (v3.1.0): Details on an Archive / Years game calls gpgOpen -> a fixed full-screen #gpgPage (own scroll, history entry {gpg:1}; popstate closes it, the list behind stays). gpgHtml paints it from the saved game + gpgCache[igdbId] (IGDB parts fetched on open, in memory only, each with older-field-name fallbacks). Only ocScore/ocId/ocName/ocNone/ocAt are saved (ocWants() is the one rule for "needs OpenCritic": automatic ocQueue = Season+Library A-Z then Archive; the page fetches once when it opens). Series/DLC are NOT on the page yet.
-SEASON STRIP (v3.1.0): sfStripHtml(ps) = wrapped pill grid for Season games/movies (balanced rows, min pill ~10px); the shows page still uses the old .sf-segs bar.
+GAME PAGE (v3.1.0, v3.1.1: Library games open it too, gpgFind(id) -> {it, where}; Archive games open it straight from the poster tap, no Log/Details/Remove cell; stats columns = log buttons; IGDB score tile = fallback when OpenCritic has none; strips use gpgStripW arrows): Details on an Archive / Years / Library game calls gpgOpen -> a fixed full-screen #gpgPage (own scroll, history entry {gpg:1}; popstate closes it, the list behind stays). gpgHtml paints it from the saved game + gpgCache[igdbId] (IGDB parts fetched on open, in memory only, each with older-field-name fallbacks). Only ocScore/ocId/ocName/ocNone/ocAt are saved (ocWants() is the one rule for "needs OpenCritic": automatic ocQueue = Season+Library A-Z then Archive; the page fetches once when it opens). Series/DLC are NOT on the page yet.
+SEASON METER (v3.1.1): sfMeterHtml(categoryTotals) = one bar, spent / target, for Season games + movies; the shows page still uses the old .sf-segs bar.
 MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/records from every load path (storage, import, backup restore, cloud); c2PushOnce deletes leftover manga cloud docs quietly.
  §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
      uid, esc, KEY, VER_KEY, APP_VERSION, LIB_CATS, CAT, SERIES_ICON_SVG, ICON_SVG, ALL_CATS, iconBadge, $, setVisible, nameClipSpacer, nameFlowRoot, fmtN, fmtHM, NAMED_LIST_CATS, normalizeNamedList
@@ -1362,7 +1381,7 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
  §SEASON-OVERVIEW — statbar, Overview page, archive (season record) cards
      statbar, activeDlcCount, paceBoxHtml, archiveDetailHtml, toggleArchiveExpand, currentSeasonCardHtml, archiveCardHtml
  §SEASON-GAMES — Season games page (hero, wall)
-     GHERO_KEY, gmDone, pickGameHero, sfStripHtml, seasonGamesHeader, gmTagText, gmHeroOpenId, gmHeroToggle, gmHeroHtml, gmSeasonFinish, gmSeasonToLibrary, gmSeasonAbandon, gmSeasonRemove, gmRestore, gmDlcFinish, renderGames
+     GHERO_KEY, gmDone, pickGameHero, sfMeterHtml, seasonGamesHeader, gmTagText, gmHeroOpenId, gmHeroToggle, gmHeroHtml, gmSeasonFinish, gmSeasonToLibrary, gmSeasonAbandon, gmSeasonRemove, gmRestore, gmDlcFinish, renderGames
  §SEASON-MOVIES — Season movies page (hero, shelf)
      HERO_KEY, pickMovieHero, seasonMoviesHeader, heroLoading, heroLoad, heroEntry, heroTagText, movieHeroHtml, pdSfMove, pdSfRemove, heroFill, miniPosterCard, pdSfWatched, pdSfLog, pdSfRestore, pdSfAbandon, renderMovies, seasonNothingLeft, renderEpisodicTab
  §ADD-FAB — v2.8.0 the page's "+ Add …" button is shown as one floating button above the tab bar
@@ -1416,7 +1435,7 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
  §LOG-DETAILS — v2.5.0 Archive Log menu (rating, playtime, play-throughs, last played), Details menu, Remove
      logId, arcLog, logRender, detFin, arcDetails, detRender, arcRemove
  §GAME-PAGE — v3.1.0 the game page. Details on an Archive or Years game opens it: a full-screen page with its own scroll and its own Back.
-     gpgCache, gpgOpenId, gpgOpen, gpgOcBusy, gpgTrouble, gpgTry, gpgFetch, gpgPaintSoon, gpgPaint, gpgStatus, gpgKindOf, gpgStatusOf, gpgRegion, GPG_WEB, GPG_WEB_OLD, gpgWebLabel, gpgAges, gpgMulti, gpgLangs, gpgHrs, gpgSlug, gpgUrl, gpgOcMaybe, gpgOcTile, gpgLab, gpgSec, gpgChips, gpgKv, gpgHtml, gpgDescFlag, gpgShot, gpgClose, gpgBackdrop, gpgLbHide, gpgLbDraw, gpgLbStep, gpgLbClose
+     gpgCache, gpgFind, gpgStripW, gpgStripFlag, gpgStripGo, gpgRemove, gpgMove, gpgOpenId, gpgOpen, gpgOcBusy, gpgTrouble, gpgTry, gpgFetch, gpgPaintSoon, gpgPaint, gpgStatus, gpgKindOf, gpgStatusOf, gpgRegion, GPG_WEB, GPG_WEB_OLD, gpgWebLabel, gpgAges, gpgMulti, gpgLangs, gpgHrs, gpgSlug, gpgUrl, gpgOcMaybe, gpgOcTile, gpgLab, gpgSec, gpgChips, gpgKv, gpgHtml, gpgDescFlag, gpgShot, gpgClose, gpgBackdrop, gpgLbHide, gpgLbDraw, gpgLbStep, gpgLbClose
  §ARCHIVE-DATES — v2.5.1 finish dates: it.runs[] (games/movies), group.finishedDate (tv/anime), dlc.finishedDate; it.lastActive = last finish. Generator balances hours across quarters (arcGenFor); only for isGen titles
      arcGenFor, isGen, ordn, dtTs, tsDt, fmtDt, arcRelTs, arcRuns, arcView, arcPlayedH, arcHours, arcQuarters, arcEvents, grpTs, arcMigrateRuns, arcStampLast, arcRegen, arcDlcDate, playDlc, dlcPlayEdit, dlcDrop, arcDlcFind, arcDlcOnce, arcPlaysSet, regenBtn, arcDatesHtml, dpOpen, arcItemDateRow, grpDateRow, dpCtx, dpRender, dpPick, dpFix, dpStep, dpList, dpSave
  §ANALYSIS-LISTS — v2.6.0: Season overview, Library + Archive stats pages (tab "stats"), Archive lists (arcList), phone Back button
@@ -1427,7 +1446,7 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.1.0"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.1.1"; // single source of truth for the version tag in the header
 const LIB_CATS = ["games","movies","tv","anime"]; // categories available inside the Library book
 // line-icons for Series (replacing the emoji so they match the rest)
 const SERIES_ICON_SVG = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4c-1.4-1.1-3.2-1.6-5.8-1.6v10.8c2.6 0 4.4.5 5.8 1.6 1.4-1.1 3.2-1.6 5.8-1.6V3.8c-2.6 0-4.4.5-5.8 1.6z"/><path d="M10 5.4v10.8"/></svg>`;
@@ -3646,27 +3665,18 @@ function pickGameHero(open){
   if(!pin){ pin = open[Math.floor(Math.random() * open.length)]; try{ localStorage.setItem(GHERO_KEY, pin.id); }catch(e){} }
   return pin;
 }
-// v3.1.0 — ps = each title's progress (0..1), already sorted. Rows are balanced (e.g. 64 titles = 4 rows of 16), pills never get narrower than ~10px.
-function sfStripHtml(ps){
-  const n = ps.length; if(!n) return "";
-  const app = document.getElementById("app"), W = (app && app.clientWidth) || 340, gap = 3;
-  let m = 16, rows = 1, cols = n;
-  for(; m >= 10; m -= 2){
-    const maxC = Math.max(1, Math.floor((W + gap) / (m + gap)));
-    rows = Math.ceil(n / maxC); cols = Math.ceil(n / rows);
-    if(rows <= 4) break;
-  }
-  const ph = rows > 3 ? 7 : 8;
-  return `<div class="sf-segs sf-wrap" style="--c:${cols};--ph:${ph}px;--rg:${rows > 3 ? 4 : 5}px">${ps.map(p => `<div class="sf-seg${p >= 1 ? " done" : p > 0 ? " part" : ""}"><i style="width:${(Math.max(0, Math.min(1, p)) * 100).toFixed(0)}%"></i></div>`).join("")}</div>`;
+// v3.1.1 — one progress bar for the whole page: everything spent so far / everything targeted (extra watches, replays and DLC are already inside the totals).
+function sfMeterHtml(t){
+  const goal = Math.max(0, t.goal || 0), played = Math.max(0, t.played || 0), pct = goal > 0 ? Math.min(100, played / goal * 100) : 0;
+  const w = played > 0 ? `max(${pct.toFixed(2)}%,44px)` : "0";
+  return `<div class="sf-meter"><div class="sf-mtrack"><div class="sf-mfill${pct >= 100 ? " full" : ""}" style="width:${w}">${played > 0 ? `<span>${pct.toFixed(0)}%</span>` : ""}</div></div><div class="sf-mrow"><span>Spent <b>${fmtHM(Math.round(played))}</b></span><span>Target <b>${fmtHM(Math.round(goal))}</b></span></div></div>`;
 }
 function seasonGamesHeader(){
   const t = categoryTotals("games"), remain = Math.max(0, t.goal - t.played), pct = t.goal > 0 ? t.played / t.goal * 100 : 100, dl = activeDlcCount();
   const abN = S.games.filter(g => g.abandoned).length;   // v3.0.6 — abandoned games are not "cleared": counted apart
-  const segs = S.games.filter(g => !g.abandoned).map(g => { const m = gameMin(g); return { g, p: m.goal > 0 ? Math.min(1, m.played / m.goal) : 0 }; })
-    .sort((a, b) => (b.p - a.p) || (a.g.name || "").localeCompare(b.g.name || ""));
   return `<div class="sf-head">
     <div class="sf-line"><b>${t.done - abN}</b> of ${t.count - abN} cleared <span class="dot">·</span> <b>${fmtHM(Math.round(remain))}</b> left <span class="dot">·</span> <b>${pct.toFixed(0)}%</b>${dl ? ` <span class="dot">·</span> <b>${dl}</b> DLC` : ""}${abN ? ` <span class="dot">·</span> <b>${abN}</b> dropped` : ""}</div>
-    ${sfStripHtml(segs.map(x => x.p))}
+    ${sfMeterHtml(t)}
   </div>`;
 }
 function gmTagText(g){
@@ -3762,11 +3772,9 @@ function pickMovieHero(incomplete){
 function seasonMoviesHeader(){
   const t = categoryTotals("movies");
   const remain = Math.max(0, t.goal - t.played), pct = t.goal > 0 ? t.played / t.goal * 100 : 100;
-  const segs = S.movies.filter(m => !m.abandoned).map(m => ({ m, p: m.length > 0 ? Math.min(1, m.watched / m.length) : 0 }))
-    .sort((a,b) => (b.p - a.p) || (a.m.name||"").localeCompare(b.m.name||""));
   return `<div class="sf-head">
     <div class="sf-line"><b>${t.done}</b> of ${t.count} watched <span class="dot">·</span> <b>${fmtHM(Math.round(remain))}</b> left <span class="dot">·</span> <b>${pct.toFixed(0)}%</b></div>
-    ${sfStripHtml(segs.map(s => s.p))}
+    ${sfMeterHtml(t)}
   </div>`;
 }
 const heroLoading = new Set();
@@ -4427,7 +4435,7 @@ function gmCellHtml(g, i, hidden){
   const left = mode === "archive" ? "" : (sea && g.abandoned) ? "Abandoned" : sea ? (done ? "✓" : (m.played > 0 ? Math.max(1, Math.round(pct)) + "%" : (up ? "Upcoming" : len))) : (up ? "Upcoming" : "");   // Library covers show the time left, Season covers how far you are; a game that isn't out yet says so
   const box = sea ? "" : `<div class="pinfo">${esc(mode === "archive" ? arcFinShort("games", g) : gmLibInfo(g))}</div>`;
   const chain = [igdbImg(g.coverId, "cover_big"), igdbImg(g.backdropId, "screenshot_big")].filter(Boolean);
-  return `<div class="gm-cell${g.coverId ? "" : " named"}${hidden ? " gm-hid" : ""}${done ? " gm-done" : ""}" data-pid="${g.id}"${gmAnchor[g.id] ? ` id="gmL_${gmAnchor[g.id]}"` : ""} onclick="gmToggle('${g.id}')"><div class="gm-cv">${g._mark ? `<div class="mark" style="z-index:4" title="${g._mark} play-through">↻ ${g._mark}</div>` : ""}${mode === "archive" && !(g.played > 0) ? `<div class="miss" title="No play time yet. Open it and tap Log to add it.">!</div>` : ""}
+  return `<div class="gm-cell${g.coverId ? "" : " named"}${hidden ? " gm-hid" : ""}${done ? " gm-done" : ""}" data-pid="${g.id}"${gmAnchor[g.id] ? ` id="gmL_${gmAnchor[g.id]}"` : ""} onclick="gmToggle('${g.id}')"><div class="gm-cv">${g._mark ? `<div class="mark" style="z-index:4" title="${g._mark} play-through">↻ ${g._mark}</div>` : ""}${mode === "archive" && !(g.played > 0) ? `<div class="miss" title="No play time yet. Open it and tap Played to add it.">!</div>` : ""}
     <div class="gm-ph">${esc(g.name)}</div>
     ${chain.length ? `<img alt="" loading="${i > 29 ? "lazy" : "eager"}" src="${esc(chain[0])}" data-fb="${esc(chain.slice(1).join("|"))}" onerror="gmFb(this)">` : ""}
     <div class="gm-shade"></div><div class="gm-name">${esc(g.name)}</div>
@@ -4455,7 +4463,7 @@ function gmInfoHtml(g, ctx){   // ctx: "library", "season" or "hero" (the hero a
   const m = gameMin(g), done = m.goal > 0 && m.played >= m.goal, pct = m.goal ? Math.min(100, m.played / m.goal * 100) : 0, finalDone = done && (!dlcs.length || allDlcCleared(g));
   const cleared = (sea && done) || ctx === "archive" || (sea && g.abandoned);   // a cleared Season game is read-only: no target, rating or buttons to edit
   const accent = `--accent:${CAT.games.color};--accent-text:${CAT.games.text}`;
-  const acts = ctx === "archive" ? btnH("ghost", "gmBackdrop", g.id, "Change backdrop") + btnH("ghost danger", "gmRemove", g.id, "Remove") : ctx === "library" ? btnH("accent", "gmMove", g.id, "To Season", accent) + btnH("ghost", "gmBackdrop", g.id, "Change backdrop") + btnH("ghost danger", "gmRemove", g.id, "Remove")
+  const acts = ctx === "archive" ? btnH("ghost", "gmBackdrop", g.id, "Change backdrop") + btnH("ghost danger", "gmRemove", g.id, "Remove") : ctx === "library" ? btnH("accent", "gmMove", g.id, "To Season", accent) + btnH("ghost", "gpgOpen", g.id, "Details") + btnH("ghost", "gmBackdrop", g.id, "Change backdrop") + btnH("ghost danger", "gmRemove", g.id, "Remove")
     : ctx === "season" ? g.abandoned ? btnH("ghost", "gmRestore", g.id, "Restore") + btnH("ghost danger", "gmSeasonRemove", g.id, "Remove") : finalDone ? "" : (!done ? btnH("accent", "gmSeasonFinish", g.id, "✓ Finished", accent) : "") + btnH("ghost", "gmBackdrop", g.id, "Change backdrop") + btnH("ghost", "gmSeasonToLibrary", g.id, "To Library") + (!finalDone ? btnH("ghost", "gmSeasonAbandon", g.id, "Abandon") : "") + btnH("ghost danger", "gmSeasonRemove", g.id, "Remove")
     : "";
   return `<div class="gm-info"><div class="gm-info-in"><div class="gm-panel">
@@ -6834,7 +6842,7 @@ function arcMini(cat, it, idx){
   const mark = it._mark ? `<div class="mark" title="${it._mark} ${cat === "games" ? "play-through" : "watch"}">↻ ${it._mark}</div>` : pl > 1 ? `<div class="mult" title="${pl} ${cat === "games" ? "play-throughs" : "watches"}">↻ ×${pl}</div>` : "";
   const num = it._label ? `<div class="vnum">${esc(it._label)}</div>` : "";
   const miss = cat === "games" && !(it.played > 0) ? `<div class="miss" title="No play time yet. Open it and tap Log to add it.">!</div>` : "";
-  return `<div class="arc-mini${arcOpen === it.id ? " open" : ""}${it.abandoned ? " gone" : ""}${rk && rk <= 4 ? " t" + rk : ""}" data-pid="${it.id}" onclick="arcToggle('${it.id}')"><div class="pposter"><div class="pph"><span>${esc(it.name)}</span></div>${img}${num}${mark}${miss}${myrCorner(it)}</div>${rk ? `<div class="pinfo">${rk <= 4 ? "♛ " : ""}#${rk}</div>` : ""}</div>`;
+  return `<div class="arc-mini${arcOpen === it.id ? " open" : ""}${it.abandoned ? " gone" : ""}${rk && rk <= 4 ? " t" + rk : ""}" data-pid="${it.id}" onclick="${cat === "games" && !it._src ? `gpgOpen('${it.id}')` : `arcToggle('${it.id}')`}"><div class="pposter"><div class="pph"><span>${esc(it.name)}</span></div>${img}${num}${mark}${miss}${myrCorner(it)}</div>${rk ? `<div class="pinfo">${rk <= 4 ? "♛ " : ""}#${rk}</div>` : ""}</div>`;
 }
 function arcBtns(it, enter){
   const rid = it._src ? it._src.id : it.id;   // Years list entries are views of the real title: Rate replaces Log there
@@ -6936,6 +6944,21 @@ function arcRemove(id){
 //   score (ocScore / ocId on the game): fetched here the first time, then never again. Series and DLC are not on this page (a later update).
 let gpgOpenId = null, gpgFin = null, gpgLast = "", gpgSkipUntil = 0, gpgT = null, gpgLbList = [], gpgLbAt = 0;
 const gpgCache = {};                  // IGDB id → { d: { part: data }, errs: [], fatal: "", run: bool, st: "loading" | "done" | "failed" }
+function gpgFind(id){   // v3.1.1 — the page opens for Archive games and now Library games too (where = "archive" | "library" | "season")
+  const a = arcFind(id); if(a && a.cat === "games") return { cat: "games", it: a.it, where: "archive" };
+  let g = (S.library.games || []).find(x => x.id === id); if(g) return { cat: "games", it: g, where: "library" };
+  g = (S.games || []).find(x => x.id === id); if(g) return { cat: "games", it: g, where: "season" };
+  return null;
+}
+function gpgStripW(inner, cls){
+  return `<div class="gpg-stripw"><div class="gpg-strip${cls || ""}" onscroll="gpgStripFlag(this)">${inner}</div><button class="gpg-arr l" aria-label="Scroll left" onclick="gpgStripGo(this,-1)"><i>‹</i></button><button class="gpg-arr r" aria-label="Scroll right" onclick="gpgStripGo(this,1)"><i>›</i></button></div>`;
+}
+function gpgStripFlag(el){
+  const st = el && el.closest ? el.closest(".gpg-strip") : null, w = st && st.parentNode; if(!w) return;
+  w.classList.toggle("can-r", st.scrollWidth - st.scrollLeft - st.clientWidth > 6);
+  w.classList.toggle("can-l", st.scrollLeft > 6);
+}
+function gpgStripGo(btn, dir){ const st = btn.parentNode.querySelector(".gpg-strip"); if(st) st.scrollBy({ left: dir * Math.max(120, st.clientWidth * .75), behavior: "smooth" }); }
 const gpgOcBusy = new Set(), gpgOcNote = {};   // game id → fetching now / why a score is missing ("limit", "err")
 const gpgTrouble = e => ["no-proxy", "bad-auth", "limit", "net"].includes(e && e.message);
 async function gpgTry(endpoint, queries){   // an older/newer IGDB field name answers 400: try the next form of the same question
@@ -7061,7 +7084,8 @@ const gpgLab = t => `<div class="gpg-lab">${t}</div>`;
 const gpgSec = (title, inner) => inner ? `<section class="gpg-sec">${gpgLab(title)}${inner}</section>` : "";
 const gpgChips = a => (a || []).length ? `<div class="gm-chips">${a.map(x => `<span class="gm-chipx">${esc(x)}</span>`).join("")}</div>` : "";
 const gpgKv = (k, v) => v ? `<div class="gpg-kv"><span>${k}</span><b>${v}</b></div>` : "";
-function gpgHtml(it){
+function gpgHtml(it, where){
+  where = where || "archive";
   const c = it.igdbId ? gpgCache[String(it.igdbId)] : null, d = (c && c.d) || {}, core = d.core || null, tags = d.tags || null;
   const loading = !!(c && c.st === "loading");
   const bd = igdbImg(it.backdropId, "screenshot_huge"), cv = igdbImg(it.coverId || (core && core.cover && core.cover.image_id), "cover_big");
@@ -7070,36 +7094,36 @@ function gpgHtml(it){
   const kind = gpgKindOf(d.kind), status = gpgStatusOf(d.kind);
   const rel = core && core.first_release_date ? gmFmtDate(igdbDateParts(core.first_release_date)) : gmFmtDate(it.releaseDate);
   const genres = ((tags && tags.genres) || []).map(x => x.name); const gshow = (genres.length ? genres : (it.genres || [])).slice(0, 4);
-  const ig = core && core.aggregated_rating != null ? Math.round(core.aggregated_rating) : (it.igdbScore != null ? it.igdbScore : null);
-  const iu = core && core.rating != null ? Math.round(core.rating) : null, my = myS100(it);
+  // v3.1.1 — one critic score: OpenCritic when it has one, otherwise IGDB's merged critic + user rating
+  const num = v => v == null || isNaN(+v) ? null : Math.round(+v);
+  let igm = core ? num(core.total_rating) : null;
+  if(igm == null && core){ const ca = num(core.aggregated_rating), cu = num(core.rating); igm = ca != null && cu != null ? Math.round((ca + cu) / 2) : (ca != null ? ca : cu); }
+  if(igm == null) igm = it.igdbScore != null ? it.igdbScore : null;
+  const my = myS100(it), arch = where === "archive";
   const sc = (v, l, click) => `<div class="gpg-sc ${ratingClass(v)}"${click ? ` onclick="${click}"` : ""}><b>${v}</b><span>${l}</span></div>`;
-  const tiles = (my != null ? sc(my, "My score", `myrOpen('${it.id}')`) : `<div class="gpg-sc gpg-empty" onclick="myrOpen('${it.id}')"><b>＋</b><span>Rate it</span></div>`)
-    + gpgOcTile(it) + (ig != null ? sc(ig, "IGDB critics") : "") + (iu != null ? sc(iu, "IGDB users") : "");
+  const myTile = my != null ? sc(my, "My score", `myrOpen('${it.id}')`) : (arch ? `<div class="gpg-sc gpg-empty" onclick="myrOpen('${it.id}')"><b>＋</b><span>Rate it</span></div>` : "");
+  const tiles = myTile + (it.ocScore != null || igm == null ? gpgOcTile(it) : sc(igm, "IGDB score", `gmRate('${it.id}')`));
   // description: a fixed-size box that scrolls inside
   const desc = (it.description || (core && core.summary) || "").trim(), story = core && core.storyline && core.storyline.trim() !== desc ? core.storyline.trim() : "";
   const descBox = (desc || story)
     ? `<div class="gpg-descw" id="gpgDescW"><div class="gpg-desc" id="gpgDesc" onscroll="gpgDescFlag()">${desc ? `<p>${esc(desc)}</p>` : ""}${story ? `<div class="gpg-desc-lab">Storyline</div><p>${esc(story)}</p>` : ""}</div></div>`
     : `<div class="gpg-descw"><div class="gpg-desc gpg-dim">${loading ? "Loading from IGDB…" : it.igdbId ? "IGDB has no description for this one." : "Not matched to IGDB yet."}</div></div>`;
-  // your entry
-  const runs = arcRuns(it), n = arcPlays(it), pi = gmPlayInfo(it);
-  const own = `<div class="season-grid" style="margin-top:0">${anStat(it.abandoned ? "Dropped" : n, it.abandoned ? "Status" : n === 1 ? "Play-through" : "Play-throughs")}${anStat(pi.hours > 0 ? fmtH(pi.hours) : "—", "Played")}${anStat(arcDateText(it, false), arcLastLabel("games"))}</div>`
-    + (gpgFin && gpgFin.ts ? `<div class="gpg-note"><b>This entry</b> · finished ${fmtDt(tsDt(gpgFin.ts))}${esc(gpgFin.label)}</div>` : "")
-    + (runs.length > 1 ? `<div class="gpg-note">${runs.map((r, i) => `${i === 0 ? "1st" : ordn(i + 1)} · ${fmtDt(r)}`).join("<br>")}</div>` : "")
-    + (it.abandoned && it.abandonNote ? `<div class="gpg-note">${esc(it.abandonNote)}</div>` : "")
-    + (pi.src === "igdb" ? `<div class="gpg-note gpg-dim">Playtime is IGDB's average, an estimate.</div>` : "")
-    + `<div class="gpg-btns"><button class="btn wide" onclick="arcLog('${it.id}')">Log &amp; dates</button></div>` + arcReplayBtn("games", it);
+  // your entry — the three columns are buttons: Archive opens the log, Library opens the playtime editor
+  const pi = gmPlayInfo(it), n = arch ? arcPlays(it) : 0, stat = (v, l, fn) => `<div class="stat${fn ? " gpg-tap" : ""}"${fn ? ` role="button" onclick="${fn}"` : ""}><b>${v}</b><span>${l}</span></div>`;
+  const own = arch
+    ? `<div class="season-grid" style="margin-top:0">${stat(it.abandoned ? "Dropped" : n, it.abandoned ? "Status" : n === 1 ? "Play-through" : "Play-throughs", `arcLog('${it.id}')`)}${stat(pi.hours > 0 ? fmtH(pi.hours) : "—", "Played", `arcLog('${it.id}')`)}${stat(arcDateText(it, false), arcLastLabel("games"), `arcLog('${it.id}')`)}</div>`
+      + (it.abandoned && it.abandonNote ? `<div class="gpg-note">${esc(it.abandonNote)}</div>` : "")
+      + `<div class="gpg-act"><button class="btn brass" onclick="arcReplay('${it.id}')">▶ Play again in Season</button><button class="btn danger" onclick="gpgRemove('${it.id}')">Remove</button></div><div class="hint" style="margin-top:6px">Sends a copy to Season. When you finish it, it is added here as another play-through.</div>`
+    : `<div class="season-grid" style="margin-top:0">${stat(it.goal ? fmtH(it.goal) : "—", "Target")}${stat(it.played > 0 ? fmtH(it.played) : "—", "Played", `gmPlayEdit('${it.id}')`)}${stat(where === "library" ? "Library" : "Season", "Status")}</div>`
+      + (where === "library" ? `<div class="gpg-act"><button class="btn brass" onclick="gpgMove('${it.id}')">To Season</button><button class="btn danger" onclick="gpgRemove('${it.id}')">Remove</button></div>` : "");
   // time to beat
   const t = d.ttb, ttb = t && (t.hastily || t.normally || t.completely)
     ? `<div class="season-grid" style="margin-top:0">${anStat(gpgHrs(t.hastily) || "—", "Hastily")}${anStat(gpgHrs(t.normally) || "—", "Normally")}${anStat(gpgHrs(t.completely) || "—", "Completely")}</div>${t.count ? `<div class="gpg-note gpg-dim">From ${t.count} player${t.count === 1 ? "" : "s"} on IGDB.</div>` : ""}` : "";
-  // community numbers
-  const bar = (v, label, cnt) => v == null ? "" : `<div class="ov-row"><span>${label}${cnt ? ` <i class="gpg-dim">· ${cnt}</i>` : ""}</span><b>${Math.round(v)}</b></div><div class="an-bar"><i class="${ratingClass(Math.round(v))}" style="width:${Math.max(0, Math.min(100, v))}%;background:var(--rc,var(--line))"></i></div>`;
-  const comm = core ? bar(core.aggregated_rating, "IGDB critics", core.aggregated_rating_count ? core.aggregated_rating_count + " reviews" : "") + bar(core.rating, "IGDB users", core.rating_count ? core.rating_count + " ratings" : "") + bar(core.total_rating, "IGDB overall", core.total_rating_count ? core.total_rating_count + " ratings" : "")
-    + (core.hypes || core.follows ? `<div class="gpg-note gpg-dim">${[core.hypes ? core.hypes + " hyped" : "", core.follows ? core.follows + " following" : ""].filter(Boolean).join(" · ")}</div>` : "") : "";
   // media
   const shots = (core && core.screenshots) || [], arts = (core && core.artworks) || [], vids = (core && core.videos) || [];
-  const strip = (arr, k) => arr.length ? `<div class="gpg-strip">${arr.map((x, i) => `<img alt="" loading="lazy" src="${esc(igdbImg(x.image_id, "screenshot_med"))}" onclick="gpgShot('${k}',${i})" onerror="this.remove()">`).join("")}</div>` : "";
+  const strip = (arr, k) => arr.length ? gpgStripW(arr.map((x, i) => `<img alt="" loading="lazy" src="${esc(igdbImg(x.image_id, "screenshot_med"))}" onclick="gpgShot('${k}',${i})" onload="gpgStripFlag(this)" onerror="this.remove();">`).join("")) : "";
   const media = (shots.length ? `<div class="gpg-sub">Screenshots · ${shots.length}</div>${strip(shots, "s")}` : "") + (arts.length ? `<div class="gpg-sub">Artwork · ${arts.length}</div>${strip(arts, "a")}` : "")
-    + (vids.length ? `<div class="gpg-sub">Videos</div><div class="gpg-strip gpg-vids">${vids.slice(0, 8).map(v => v.video_id ? `<a href="https://www.youtube.com/watch?v=${esc(v.video_id)}" target="_blank" rel="noopener"><img alt="" loading="lazy" src="https://img.youtube.com/vi/${esc(v.video_id)}/mqdefault.jpg" onerror="this.remove()"><span>${esc(v.name || "Trailer")}</span></a>` : "").join("")}</div>` : "");
+    + (vids.length ? `<div class="gpg-sub">Videos</div>${gpgStripW(vids.slice(0, 8).map(v => v.video_id ? `<a href="https://www.youtube.com/watch?v=${esc(v.video_id)}" target="_blank" rel="noopener"><img alt="" loading="lazy" src="https://img.youtube.com/vi/${esc(v.video_id)}/mqdefault.jpg" onload="gpgStripFlag(this)" onerror="this.remove()"><span>${esc(v.name || "Trailer")}</span></a>` : "").join(""), " gpg-vids")}` : "");
   // companies
   const roles = [["Developer", who("developer").length ? who("developer") : (it.developer ? [it.developer] : [])], ["Publisher", who("publisher").length ? who("publisher") : (it.publisher ? [it.publisher] : [])], ["Porting", who("porting")], ["Supporting", who("supporting")]];
   const comp = roles.filter(r => r[1].length).map(r => `<div class="gpg-sub">${r[0]}</div>${gpgChips(r[1])}`).join("");
@@ -7143,9 +7167,8 @@ function gpgHtml(it){
       </div></div>
     <div class="gpg-scores">${tiles}</div>
     ${descBox}
-    ${gpgSec("Your Archive entry", own)}
+    ${gpgSec(arch ? "Your Archive entry" : where === "library" ? "In your Library" : "In your Season", own)}
     ${gpgSec("Time to beat", ttb)}
-    ${gpgSec("Community scores", comm)}
     ${gpgSec("Media", media)}
     ${gpgSec("Companies", comp)}
     ${gpgSec("Release", relHtml)}
@@ -7161,17 +7184,19 @@ function gpgDescFlag(){
 }
 function gpgPaint(force){
   const el = $("gpgPage"); if(!el || !gpgOpenId) return;
-  const f = arcFind(gpgOpenId); if(!f || f.cat !== "games"){ gpgClose(); return; }
-  const html = gpgHtml(f.it);
+  const f = gpgFind(gpgOpenId); if(!f){ gpgClose(); return; }
+  const html = gpgHtml(f.it, f.where);
   if(!force && html === gpgLast) return;
   gpgLast = html;
-  const y = el.scrollTop;
+  const y = el.scrollTop, sx = Array.from(el.querySelectorAll(".gpg-strip")).map(x => x.scrollLeft);
   el.innerHTML = html; el.scrollTop = y;
+  el.querySelectorAll(".gpg-strip").forEach((x, i) => { if(sx[i]) x.scrollLeft = sx[i]; });
   gpgDescFlag();
+  el.querySelectorAll(".gpg-strip").forEach(gpgStripFlag); requestAnimationFrame(() => el.querySelectorAll(".gpg-strip").forEach(gpgStripFlag));
 }
 function gpgPaintSoon(){ if(gpgT || !gpgOpenId) return; gpgT = setTimeout(() => { gpgT = null; gpgPaint(); }, 60); }
 function gpgOpen(id, wid){
-  const f = arcFind(id); if(!f || f.cat !== "games") return;
+  const f = gpgFind(id); if(!f) return;
   gpgOpenId = id; gpgFin = wid && yrWrapMap[wid] ? { ts: yrWrapMap[wid]._ts, label: yrWrapMap[wid]._fin || "" } : null; gpgLast = "";
   let el = $("gpgPage"); if(!el){ el = document.createElement("div"); el.id = "gpgPage"; el.className = "gpg"; document.body.appendChild(el); }
   el.classList.add("show"); el.scrollTop = 0; document.body.classList.add("gpg-lock");
@@ -7188,10 +7213,16 @@ function gpgClose(){
   gpgLbHide();
   if(history.state && (history.state.gpg || history.state.gpgLb)){ gpgSkipUntil = Date.now() + 600; try{ history.back(); }catch(e){ gpgSkipUntil = 0; } }
 }
-function gpgBackdrop(){ if(gpgOpenId) detBackdrop(gpgOpenId); }
+function gpgBackdrop(){ if(gpgOpenId) gmBackdrop(gpgOpenId); }
+function gpgRemove(id){   // Remove from the page: asks first, then the page closes with the game
+  const f = gpgFind(id); if(!f) return;
+  if(f.where === "archive") arcRemove(id); else removeGame(id, f.where);
+  if(!gpgFind(id)) gpgClose();
+}
+function gpgMove(id){ gmOpen = null; moveItem("games", id, "library", "season"); if(!(S.library.games || []).some(x => x.id === id)) gpgClose(); }
 /* ---- screenshot viewer ---- */
 function gpgShot(kind, i){
-  const f = gpgOpenId && arcFind(gpgOpenId), c = f && f.it.igdbId ? gpgCache[String(f.it.igdbId)] : null, core = c && c.d.core; if(!core) return;
+  const f = gpgOpenId && gpgFind(gpgOpenId), c = f && f.it.igdbId ? gpgCache[String(f.it.igdbId)] : null, core = c && c.d.core; if(!core) return;
   gpgLbList = ((kind === "a" ? core.artworks : core.screenshots) || []).map(x => x.image_id); gpgLbAt = i;
   let lb = $("gpgLb"); if(!lb){ lb = document.createElement("div"); lb.id = "gpgLb"; lb.className = "gpg-lb"; document.body.appendChild(lb); }
   lb.classList.add("show"); gpgLbDraw();
@@ -7432,8 +7463,11 @@ function renderOverview(){
 function yrBooks(D){
   const all = [].concat(D.games, D.movies, D.shows), byTitle = new Map(), rc = {};
   all.forEach(e => { const c = byTitle.get(e.it); if(!c || yrBest(e) > yrBest(c)) byTitle.set(e.it, e); });
+  // v3.1.1 — the posters on the card skip extra plays/watches (i > 0): a title shows only on the card of its FIRST play/watch year. The lists inside the year are unchanged.
+  const firstOnly = new Map();
+  all.forEach(e => { if(e.i > 0) return; const c = firstOnly.get(e.it); if(!c || yrBest(e) > yrBest(c)) firstOnly.set(e.it, e); });
   const sc = e => { const v = myS100(e.it); return v == null ? -1 : v; };
-  const cov = Array.from(byTitle.values()).map((e, i) => ({ e, i })).sort((a, b) => (sc(b.e) - sc(a.e)) || (a.i - b.i)).map(x => x.e).slice(0, 5);
+  const cov = Array.from(firstOnly.values()).map((e, i) => ({ e, i })).sort((a, b) => (sc(b.e) - sc(a.e)) || (a.i - b.i)).map(x => x.e).slice(0, 5);
   return { html: cov.map((e, i) => { const w = (e.gid != null) ? yrWrap(e, rc) : e.it, u = arcCoverUrl(e.c, w); return `<div class="lc-b" style="left:${i * 25}px;z-index:${9 - i}">${u ? `<img alt="" loading="lazy" src="${esc(u)}" onerror="this.remove()">` : `<span>${esc(e.it.name)}</span>`}</div>`; }).join(""), titles: byTitle.size };
 }
 function seasonYearCard(){
