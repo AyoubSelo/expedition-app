@@ -1090,6 +1090,28 @@ body.gpg-lock{overflow:hidden}
 .gpg-lbt{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0;color:var(--muted);font:500 12px "IBM Plex Mono",monospace}
 .gpg-lbn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:56px;border:0;border-radius:12px;background:rgba(10,14,12,.5);color:var(--ink);font-size:30px;line-height:1}
 .gpg-lbn.l{left:6px}.gpg-lbn.r{right:6px}
+/* v3.2.0 — DLC: button row, section of small posters on the game page, the menu of every DLC */
+.gpg-act.n3{grid-template-columns:1fr 1fr auto}.gpg-act.n3 .btn{padding-left:11px;padding-right:11px;white-space:nowrap}
+.gpg-act.one{grid-template-columns:1fr}
+.gpg-parent{cursor:pointer;color:var(--brass)}
+.dlcp{flex:none;width:86px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dlcp-i{position:relative;aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:#161d19;border:1px solid var(--line)}
+.gpg-strip .dlcp-i img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;cursor:pointer;z-index:1}
+.dlcp-i span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font:500 10.5px "Fraunces",serif;color:var(--muted)}
+.dlcp-l{margin-top:5px;font-size:10.5px;line-height:1.25;color:var(--muted);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dlcp-r{position:absolute;top:4px;right:4px;z-index:2;min-width:26px;padding:2px 5px;border-radius:7px;background:var(--rcbg,#222);border:1px solid var(--rcbd,#444);text-align:center}
+.dlcp-r b{font:700 12px/1.2 "IBM Plex Mono",monospace;color:var(--rcx,#fff)}
+.dlcp-ok{position:absolute;top:4px;left:4px;z-index:2;width:17px;height:17px;border-radius:50%;background:#58b774;color:#08140c;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dlcp-s{position:absolute;left:4px;bottom:4px;z-index:2;padding:1px 5px;border-radius:5px;background:rgba(10,14,12,.85);border:1px solid var(--brass);color:var(--brass);font:700 8px "IBM Plex Mono",monospace;letter-spacing:.06em}
+.dlcp.fin .dlcp-i img{opacity:.72}
+.dlc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-height:56vh;overflow:auto;overscroll-behavior:contain;margin:10px 0 4px;padding:2px}
+.dlcm{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dlcm-p{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#161d19;border:1px solid var(--line)}
+.dlcm.on .dlcm-p{border-color:#58b774}
+.dlcm-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.dlcm-p span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;font:500 10px "Fraunces",serif;color:var(--muted)}
+.dlcm-ok{position:absolute;top:4px;right:4px;z-index:2;width:17px;height:17px;border-radius:50%;background:#58b774;color:#08140c;font-style:normal;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dlcm-l{margin-top:4px;font-size:10px;line-height:1.25;color:var(--muted);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -1175,6 +1197,14 @@ body.gpg-lock{overflow:hidden}
   </div>
 </div>
 
+<div class="modal" id="dlcMenuModal">
+  <div class="sheet">
+    <h2 class="serif">DLC &amp; expansions</h2>
+    <div class="hint" id="dlcMenuHint"></div>
+    <div class="dlc-grid" id="dlcMenuGrid"></div>
+    <div class="actions"><button class="btn" onclick="dlcMenuClose()">Close</button></div>
+  </div>
+</div>
 <div class="modal" id="gmDlcModal">
   <div class="sheet">
     <h2 class="serif">DLC &amp; expansions</h2>
@@ -1347,7 +1377,8 @@ FLOW: persist() = stamp dates + save + cloud push + render(); render() -> render
 GOTCHA: top-level let/const declared later in the file are not usable by code that runs at load (ensureSeason/performRollover run before most of the file). Keep load-time paths free of them.
 LAUNCHER: users/{uid}/launcherPlaytime/{igdbId} = {playedHours, src, updatedAt} shared running total (Expedition sets, launcher adds); users/{uid}/targets/{igdbId} written by buildTargets (launcher reads only).
 SHOWS (v2.6.1): tab/page "shows" = tv + anime merged in the UI only; items still live in S.tv / S.anime (showCatOf(id) tells which). REPLAYS: a copy of an Archive game/movie in Season has replayOf=origId, game copies have replayBase (account total at copy time; gameMin/expandGoal use played-replayBase); foldReplays() adds the finished run to the original (runs[], runHours[]).
-GAME PAGE (v3.1.0, v3.1.2: one global-score tile = gmRatingInfo(it, liveIgdb) with the 4-button menu gmRate (auto/oc/igdb/meta; igdbMix + metaScore saved on the game, ratingSrc = the pick); tap the backdrop = backdrop picker; Years tap opens the page; release folds; strips use gpgStripTouch; v3.1.1: Library games open it too, gpgFind(id) -> {it, where}; Archive games open it straight from the poster tap, no Log/Details/Remove cell; stats columns = log buttons; IGDB score tile = fallback when OpenCritic has none; strips use gpgStripW arrows): Details on an Archive / Years / Library game calls gpgOpen -> a fixed full-screen #gpgPage (own scroll, history entry {gpg:1}; popstate closes it, the list behind stays). gpgHtml paints it from the saved game + gpgCache[igdbId] (IGDB parts fetched on open, in memory only, each with older-field-name fallbacks). Only ocScore/ocId/ocName/ocNone/ocAt are saved (ocWants() is the one rule for "needs OpenCritic": automatic ocQueue = Season+Library A-Z then Archive; the page fetches once when it opens). Series/DLC are NOT on the page yet.
+GAME PAGE (v3.1.0, v3.2.0 adds DLC section + button row gpgActRow, v3.1.2: one global-score tile = gmRatingInfo(it, liveIgdb) with the 4-button menu gmRate (auto/oc/igdb/meta; igdbMix + metaScore saved on the game, ratingSrc = the pick); tap the backdrop = backdrop picker; Years tap opens the page; release folds; strips use gpgStripTouch; v3.1.1: Library games open it too, gpgFind(id) -> {it, where}; Archive games open it straight from the poster tap, no Log/Details/Remove cell; stats columns = log buttons; IGDB score tile = fallback when OpenCritic has none; strips use gpgStripW arrows): Details on an Archive / Years / Library game calls gpgOpen -> a fixed full-screen #gpgPage (own scroll, history entry {gpg:1}; popstate closes it, the list behind stays). gpgHtml paints it from the saved game + gpgCache[igdbId] (IGDB parts fetched on open, in memory only, each with older-field-name fallbacks). Only ocScore/ocId/ocName/ocNone/ocAt are saved (ocWants() is the one rule for "needs OpenCritic": automatic ocQueue = Season+Library A-Z then Archive; the page fetches once when it opens). Series are NOT on the page yet.
+DLC (v3.2.0): see §DLC. The cover wall no longer expands: gmToggle(id) opens the game page (gpgOpen) or, for a DLC cover, its DLC page (gpgOpenDlc; same #gpgPage, state gpgDlc = {igdbId}, gpgDlcOver = opened from the game page so Back returns to it). DLC live in game.dlcs[] (inSeason, coverId, myRating, description…) and are added by hand: game page → Add DLCs (dlcMenuOpen, list from dlcListLoad = IGDB, cached in dlcListCache) → DLC page → dlcAdd. The Season page draws DLC as virtual games (dlcAsGame / dlcSeasonItems, id = dlc id, _dlc:true); dlcFindById(id) routes finish/remove/details. dlcFinish: playtime, else IGDB time, else asks (dlcAfterPlay), then My score menu (myrFind also finds DLC). dlcSync() (persist + load): Archive game with an unfinished DLC → Library (dlcHold); held game returns to Archive when all DLC are finished. Library "Move to season": all DLC come along; a finished game stays and only its DLC move (gpgMove / gpgMoveLib / gpgDlcsBack). No automatic DLC picker any more. Removed: gmOpenAnim, gmCloseAnim, gmSwitch, gmFlip, gmInfoHtml, gmBackdropHtml, hero info, "main cleared · dlc pending" section.
 SEASON METER (v3.1.2): sfMeterHtml({cat,played,goal,top,bot}) = one bar in the page colour (games/movies/shows), 3 numbers above + 3 below; shows take the hero's colour (anime pink, show blue).
 MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/records from every load path (storage, import, backup restore, cloud); c2PushOnce deletes leftover manga cloud docs quietly.
  §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
@@ -1448,7 +1479,7 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.1.2"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.2.0"; // single source of truth for the version tag in the header
 const LIB_CATS = ["games","movies","tv","anime"]; // categories available inside the Library book
 // line-icons for Series (replacing the emoji so they match the rest)
 const SERIES_ICON_SVG = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4c-1.4-1.1-3.2-1.6-5.8-1.6v10.8c2.6 0 4.4.5 5.8 1.6 1.4-1.1 3.2-1.6 5.8-1.6V3.8c-2.6 0-4.4.5-5.8 1.6z"/><path d="M10 5.4v10.8"/></svg>`;
@@ -1811,7 +1842,8 @@ function normalizeState(raw){
     updatedAt: raw.updatedAt || 0,
   });
   try{ showsReconcile(out0, raw); }catch(e){ console.error("showsReconcile", e); }   // v3.0.5 — one record per show, for old and new data
-  try{ goalsSync(out0); }catch(e){ console.error("goalsSync", e); }   // v3.0.6 — repairs old data the moment it loads
+  try{ goalsSync(out0); }catch(e){ console.error("goalsSync", e); }
+  try{ dlcSync(out0); }catch(e){ console.error("dlcSync", e); }   // v3.2.0   // v3.0.6 — repairs old data the moment it loads
   return out0;
 }
 function load(){
@@ -1985,6 +2017,7 @@ function persist(){
   ensureSeason();
   try{ showsReconcile(S); }catch(e){ console.error("showsReconcile", e); }   // v3.0.5
   try{ goalsSync(S); }catch(e){ console.error("goalsSync", e); }   // v3.0.6
+  try{ const q = dlcSync(S); if(q.n) toast(`${q.n} Archive game${q.n === 1 ? "" : "s"} with unfinished DLC moved to the Library.`); }catch(e){ console.error("dlcSync", e); }   // v3.2.0
   yearSync();   // v3.0.2 — a date edited to this year in the Archive brings the title into Season
   scrubFinishedSeasonItems();
   arcStampLast(); libStampAdded(); lpMaterialize();
@@ -2122,12 +2155,13 @@ function categoryTotalsBase(cat){
     const {goal,played}=fn(item);
     if(item.abandoned){ const pl = played + (cat==="games" ? dlcMin(item).played : 0); a.goal+=pl; a.played+=pl; a.count++; a.done++; return a; }
     a.goal+=goal; a.played+=played;
-    if(cat==="games"){ const dt=dlcMin(item); a.goal+=dt.goal; a.played+=dt.played; }
+    if(cat==="games"){ const dt=dlcMin(item); a.goal+=dt.goal; a.played+=dt.played; const dl=item.dlcs||[]; a.count+=dl.length; a.done+=dl.filter(dlcCleared).length; }   // v3.2.0 — every DLC is a title of the Season too
     a.count++;
     // v3.0.6 — one rule for "cleared", the same one the Season page uses: finished games, titles that came back from the Archive, or played through
     if((played>=goal && goal>0) || item.arcDone || (cat==="games" && item.finished)) a.done++;
     return a;
   }, {goal:0,played:0,count:0,done:0});
+  if(cat==="games") gmAllGames().forEach(g => { if(list.includes(g) || g.abandoned || g.replayOf) return; (g.dlcs || []).forEach(d => { if(!d.inSeason || d.finished) return; out.goal += (d.goal || 0) * 60; out.played += (d.played || 0) * 60; out.count++; }); });   // v3.2.0
   if(cat==="movies") list.forEach(m=>{ const x = movieExtraMin(m); out.goal += x; out.played += x; });   // v3.0.6 — every extra watch this season counts too
   return out;
 }
@@ -3023,23 +3057,25 @@ const LPO_KEY = "expedition-lp-out";   // v2.5.0 — playtime writes waiting to 
 let lpOut = (()=>{ try{ return JSON.parse(localStorage.getItem(LPO_KEY) || "{}") || {}; }catch(e){ return {}; } })();
 function lpMs(v){ if(!v) return 0; if(v.toMillis) return v.toMillis(); v = +v || 0; return v > 0 && v < 1e11 ? v * 1000 : v; }
 function lpSet(it, c, isGame){
-  let ch2 = false; if(isGame && c.l > 0 && Math.abs((it.lastActive || 0) - c.l) > 1000){ it.lastActive = c.l; delete it.lastEst; ch2 = true; }   // the launcher's last played date wins   // the account value differs from this item: someone else (the launcher) changed it
+  const dl = isGame === "dlc"; isGame = isGame === true;   // v3.2.0 — "dlc": a DLC also keeps its last played date
+  let ch2 = false; if((isGame || dl) && c.l > 0 && Math.abs((it.lastActive || 0) - c.l) > 1000){ it.lastActive = c.l; delete it.lastEst; ch2 = true; }   // the launcher's last played date wins   // the account value differs from this item: someone else (the launcher) changed it
   const h = Math.max(0, +c.h || 0), was = it.played || 0;
   if(Math.abs(was - h) < 1e-6) return ch2;
   it.played = h;
   if(isGame) it.playSrc = (it.playSrc || !c.s) ? "launcher" : c.s;
   if(it.finished) it.goal = Math.max(0.01, Math.ceil(Math.max(0, h - (it.replayBase || 0))*100)/100);   // a finished one stays at 100%
   else if(!isGame || S.games.includes(it)) expandGoalIfNeeded(it);   // playing past the target adds 2h at a time (Season games and DLC only)
-  if(isGame && h > was && !(c.l > 0) && Date.now() - (c.t || 0) < 6*3600*1000){
+  if((isGame || dl) && h > was && !(c.l > 0) && Date.now() - (c.t || 0) < 6*3600*1000){
     it.lastActive = Date.now(); delete it.lastEst;
-    if(S.games.includes(it)){ S.games.forEach(x=>{ x.lastPlayed = false; }); it.lastPlayed = true; }
+    if(dl) it._lp = true;
+    else if(S.games.includes(it)) lpMarkLast(it);
   }
   return true;
 }
 function lpApplyTo(g){
   let ch = false;
   const c = g.igdbId && lpCache[g.igdbId]; if(c && lpSet(g, c, true)) ch = true;
-  (g.dlcs || []).forEach(d => { const k = d.igdbId && lpCache[d.igdbId]; if(k && lpSet(d, k, false)) ch = true; });
+  (g.dlcs || []).forEach(d => { const k = d.igdbId && lpCache[d.igdbId]; if(k && lpSet(d, k, "dlc")){ ch = true; if(d._lp){ delete d._lp; if(dlcLive(g, d)) lpMarkLast(d); } } });
   return ch;
 }
 function lpApplyAll(){ let ch = false; gmAllGames().forEach(g => { if(lpApplyTo(g)) ch = true; }); return ch; }
@@ -3055,7 +3091,8 @@ window.__cloudOnPlaytime = function(list){
 };
 window.__lpSeasonIds = function(){   // v2.8.0 — only games in Season (and their DLC) are watched live
   const ids = new Set();
-  S.games.forEach(g => { if(g.abandoned || isSeasonItemDone("games", g)) return; if(g.igdbId) ids.add(g.igdbId); (g.dlcs || []).forEach(d => { if(d.igdbId) ids.add(d.igdbId); }); });   // v3.0.0 — finished titles are covered by the daily full read
+  S.games.forEach(g => { if(g.abandoned || isSeasonItemDone("games", g)) return; if(g.igdbId) ids.add(g.igdbId); (g.dlcs || []).forEach(d => { if(d.igdbId) ids.add(d.igdbId); }); });
+  gmAllGames().forEach(g => { if(S.games.includes(g) || g.abandoned) return; (g.dlcs || []).forEach(d => { if(d.inSeason && !d.finished && d.igdbId) ids.add(d.igdbId); }); });   // v3.2.0 — DLC in Season of a game that stays in the Library   // v3.0.0 — finished titles are covered by the daily full read
   return [...ids];
 };
 window.__cloudOnPlaytimeGone = function(ids){ ids.forEach(id => { if(!lpOut[id]) delete lpCache[id]; }); lpSaveCache(); };
@@ -3683,13 +3720,12 @@ function gmTagText(g){
   const m = o.match(/^.*?[.!?](?=\s|$)/), first = m ? m[0] : o;
   return first.length > 160 ? first.slice(0, 157) + "…" : first;
 }
-let gmHeroOpenId = null;
-function gmHeroToggle(id){ gmHeroOpenId = gmHeroOpenId === id ? null : id; vf(".sf-hero .sf-btns"); render(); }
 function gmHeroHtml(g){
+  const dlcH = !!g._dlc;   // v3.2.0 — a DLC can be the hero too: Finished, Details (its own page) and Remove only
   const bd = igdbImg(g.backdropId, "screenshot_big"), cv = igdbImg(g.coverId, "cover_big"), band = bd || cv, r = itemRating(g), y = g.releaseDate && g.releaseDate.y;
   const m = gameMin(g), pct = m.goal ? Math.min(100, m.played / m.goal * 100) : 0, dl = g.dlcs || [], dn = dl.filter(dlcCleared).length, tag = gmTagText(g);
-  const accent = `--accent:${CAT.games.color};--accent-text:${CAT.games.text}`, open = gmHeroOpenId === g.id;
-  const meta = [y, g.goal ? fmtN(g.goal) + "h target" : "", dl.length ? `◆ ${dn}/${dl.length} DLC` : ""].filter(Boolean).join(" · ");
+  const accent = `--accent:${CAT.games.color};--accent-text:${CAT.games.text}`;
+  const meta = [y, g.goal ? fmtN(g.goal) + "h target" : "", dlcH ? "DLC of " + g._parent : "", dl.length ? `◆ ${dn}/${dl.length} DLC` : ""].filter(Boolean).join(" · ");
   return `<section class="sf-hero">
     <div class="sf-band" data-id="${g.id}">${band ? `<img class="${bd ? "" : "ph"}" alt="" src="${esc(band)}"${bd && g.backdropY != null ? ` style="object-position:50% ${g.backdropY}%"` : ""} onerror="this.remove()">` : ""}</div>
     <div class="sf-hero-row">
@@ -3709,21 +3745,21 @@ function gmHeroHtml(g){
       ${m.played > 0 ? `<div class="sf-prog" style="${accent}"><div class="sf-bar"><div class="sf-bar-f" style="width:max(${pct}%,46px)"><span>${pct.toFixed(0)}%</span></div><div class="sf-bar-e"><span>${fmtHM(Math.round(Math.max(0, m.goal - m.played)))} left</span></div></div><div class="sf-prog-t">Played <b>${fmtHM(Math.round(m.played))}</b> so far</div></div>` : ""}
       <div class="sf-btns" style="${accent}">
         <button class="btn accent" onclick="gmSeasonFinish('${g.id}')">✓ Finished</button>
-        <button class="btn" onclick="gmHeroToggle('${g.id}')">${open ? "Hide details" : "Details"}</button>
+        <button class="btn" onclick="gmToggle('${g.id}')">Details</button>
       </div>
-      ${open ? `<div class="gm-hero-info">${gmInfoHtml(g, "hero")}</div>` : ""}
-      <div class="sf-links"><button onclick="gmBackdrop('${g.id}')">Change backdrop</button><button onclick="gmSeasonToLibrary('${g.id}')">To Library</button><button onclick="gmSeasonAbandon('${g.id}')">Abandon</button><button onclick="gmSeasonRemove('${g.id}')">Remove</button></div>
+      <div class="sf-links">${dlcH ? "" : `<button onclick="gmBackdrop('${g.id}')">Change backdrop</button><button onclick="gmSeasonToLibrary('${g.id}')">To Library</button><button onclick="gmSeasonAbandon('${g.id}')">Abandon</button>`}<button onclick="gmSeasonRemove('${g.id}')">Remove</button></div>
     </div>
   </section>`;
 }
 // The buttons on the game panels and the hero. Each one closes the open game first, so the cover slides to its new place.
-function gmSeasonFinish(id){ gmOpen = null; finishGameEarly(id); }
-function gmSeasonToLibrary(id){ gmOpen = null; gmHeroOpenId = null; moveItem("games", id, "season", "library"); }
+function gmSeasonFinish(id){ gmOpen = null; if(dlcFindById(id)) return dlcFinish(id); finishGameEarly(id); }   // v3.2.0 — a DLC cover finishes through dlcFinish
+function gmSeasonToLibrary(id){ gmOpen = null; const g = S.games.find(x => x.id === id); if(g) (g.dlcs || []).forEach(d => { if(!d.finished) d.inSeason = false; }); moveItem("games", id, "season", "library"); }
 function gmSeasonAbandon(id){   // asks first: if you say no, the game stays open as it was
   const was = gmOpen; gmOpen = null; abandonItem("games", id);
   const g = S.games.find(x => x.id === id); if(g && !g.abandoned) gmOpen = was;
 }
 function gmSeasonRemove(id){
+  if(dlcFindById(id)) return dlcRemove(id);
   const was = gmOpen; gmOpen = null; removeGame(id, "season");
   if(S.games.some(x => x.id === id)) gmOpen = was;
 }
@@ -3733,18 +3769,17 @@ function renderGames(){
   gmAnchor = {}; gmPad = 0;
   let html = seasonGamesHeader();
   html += `<div class="btn-row" style="margin-bottom:16px"><button class="btn accent wide" style="--accent:${CAT.games.color};--accent-text:${CAT.games.text}" onclick="openGameSearch('season')">+ Add Game</button></div>`;
-  if(!S.games.length){
+  const dlcCovers = dlcSeasonItems();   // v3.2.0 — DLC in Season are covers of their own
+  if(!S.games.length && !dlcCovers.length){
     html += `<div class="empty"><span class="serif">No games yet</span>Add one you're planning to play this season.</div>`;
     $("app").innerHTML = html; return;
   }
-  const live = S.games.filter(g => !g.abandoned), open = live.filter(g => !gmDone(g)), hero = pickGameHero(open), rest = open.filter(g => g !== hero);
+  const live = S.games.filter(g => !g.abandoned), open = live.filter(g => !gmDone(g)).concat(dlcCovers), hero = pickGameHero(open), rest = open.filter(g => g !== hero);
   const byName = (a, b) => (a.name || "").localeCompare(b.name || "");
   const pctOf = g => { const m = gameMin(g); return m.goal ? m.played / m.goal : 0; };
   const inProg = rest.filter(g => gmNet(g) > 0).sort((a, b) => byActive(a, b) || pctOf(b) - pctOf(a) || byName(a, b));
   const upNext = rest.filter(g => !(gmNet(g) > 0)).sort(byName);
-  const done = live.filter(gmDone), pending = g => (g.dlcs || []).length > 0 && !allDlcCleared(g);
-  const dlcPending = done.filter(g => pending(g) && !g.arcDone).sort(byName);   // v3.0.5 — cleared and abandoned games live in the Archive, not on this page
-  const secs = [{ label: "in progress", items: inProg }, { label: "main cleared · dlc pending", items: dlcPending }, { label: "up next", items: upNext }].filter(x => x.items.length);
+  const secs = [{ label: "in progress", items: inProg }, { label: "up next", items: upNext }].filter(x => x.items.length);   // v3.2.0 — "main cleared · dlc pending" is gone: pending DLC are covers of their own
   if(hero) html += gmHeroHtml(hero);
   if(secs.length) html += gmWallHtml(secs);
   if(!hero && !secs.length) html += seasonNothingLeft("game");
@@ -4267,8 +4302,7 @@ function gmHoursOk(){
 function gmAdd(x, hours){
   const g = { id: uid(), name: x.igdbName, goal: hours, played: 0, hasDlc: false, dlcs: [], dlcAsked: false, finished: false, releaseDate: { y: "", m: "", d: "" }, partOfSeries: false, seriesId: null, seriesOrder: null, lastPlayed: false };
   igdbApply(g, x); if(gmAddTarget === "archive"){ g.finished = true; g.dlcAsked = true; g.finishedDate = { y: "", m: "", d: "" }; } arrFor("games", gmAddTarget).push(g); persist(); toast((gmAddTarget === "season" ? `Added “${g.name}” to Season.` : `Added “${g.name}”.`) + (hours > 0 ? "" : " No target yet."));
-  if(gmAddTarget !== "archive"){ gmDlcQueue = [g.id]; gmDlcNext(); }
-}
+}   // v3.2.0 — no DLC picker after adding: DLC are added by hand from the game page (Add DLCs)
 
 /* ---- DLC & expansions (v1.16.0): children of a game, each with its own IGDB id so the launcher can match them ---- */
 async function igdbDlcs(id){
@@ -4394,7 +4428,7 @@ async function gmMatchRun(refresh){
     gmBatch.done++; gmDataRender();
   }
   gmBatch.running = false; persist(); gmDataRender();
-  if(!refresh) gmDlcScan(true);   // freshly matched games get their DLC offered straight away
+  // v3.2.0 — matched games no longer get a DLC picker; Add DLCs lives on the game page
 }
 async function gmPendPick(gid, iid){
   const g = gmAllGames().find(x => x.id === gid); if(!g) return;
@@ -4425,7 +4459,7 @@ function gmPlate(g, extra){   // v3.0.2 — the score plate on a game cover: you
 }
 function gmCellHtml(g, i, hidden){
   const r = itemRating(g), len = g.goal ? fmtN(g.goal) + "h" : "", n = (g.dlcs || []).length;
-  const sea = mode !== "archive" && S.games.includes(g), m = sea ? gameMin(g) : null, done = !!m && m.goal > 0 && m.played >= m.goal, pct = m && m.goal ? Math.min(100, m.played / m.goal * 100) : 0;
+  const sea = mode !== "archive" && (S.games.includes(g) || !!g._dlc), m = sea ? gameMin(g) : null, done = !!m && m.goal > 0 && m.played >= m.goal, pct = m && m.goal ? Math.min(100, m.played / m.goal * 100) : 0;
   const up = gmUpcoming(g), rem = Math.max(0, (g.goal || 0) - (g.played || 0)), remTxt = rem > 0 ? (rem >= 1 ? fmtN(Math.round(rem * 10) / 10) + "h" : Math.max(1, Math.round(rem * 60)) + "m") : "";
   const left = mode === "archive" ? "" : (sea && g.abandoned) ? "Abandoned" : sea ? (done ? "✓" : (m.played > 0 ? Math.max(1, Math.round(pct)) + "%" : (up ? "Upcoming" : len))) : (up ? "Upcoming" : "");   // Library covers show the time left, Season covers how far you are; a game that isn't out yet says so
   const box = sea ? "" : `<div class="pinfo">${esc(mode === "archive" ? arcFinShort("games", g) : gmLibInfo(g))}</div>`;
@@ -4435,43 +4469,9 @@ function gmCellHtml(g, i, hidden){
     ${chain.length ? `<img alt="" loading="${i > 29 ? "lazy" : "eager"}" src="${esc(chain[0])}" data-fb="${esc(chain.slice(1).join("|"))}" onerror="gmFb(this)">` : ""}
     <div class="gm-shade"></div><div class="gm-name">${esc(g.name)}</div>
     ${gmPlate(g, "")}
-    ${left ? `<div class="gm-chip l${left === "Upcoming" ? " up" : ""}">${left}</div>` : ""}${n ? `<div class="gm-chip r">+${n}</div>` : ""}
+    ${left ? `<div class="gm-chip l${left === "Upcoming" ? " up" : ""}">${left}</div>` : ""}${g._dlc ? `<div class="gm-chip r">DLC</div>` : n ? `<div class="gm-chip r">+${n}</div>` : ""}
     ${sea && pct > 0 ? `<div class="gm-prog"><i style="width:${pct}%"></i></div>` : ""}</div>${box}
   </div>`;
-}
-function gmBackdropHtml(g){
-  const bd = igdbImg(g.backdropId, "screenshot_huge"), cv = igdbImg(g.coverId, "cover_big"), r = itemRating(g), y = g.releaseDate && g.releaseDate.y;
-  return `<div class="gm-bd" onclick="gmToggle('${g.id}')">
-    ${bd ? `<img alt="" src="${esc(bd)}"${g.backdropY != null ? ` style="object-position:50% ${g.backdropY}%"` : ""} onerror="this.remove()">` : (cv ? `<img class="blur" alt="" src="${esc(cv)}" onerror="this.remove()">` : "")}
-    <div class="gm-bd-shade"></div>
-    ${gmPlate(g, "tvc-rate")}
-    <div class="gm-bd-t"><div class="n serif">${esc(g.name)}</div>${y ? `<div class="s">${y}${g.goal ? " · " + fmtN(g.goal) + "h" : ""}</div>` : ""}</div>
-  </div>`;
-}
-function gmInfoHtml(g, ctx){   // ctx: "library", "season" or "hero" (the hero already has the buttons)
-  ctx = ctx || (mode === "archive" ? "archive" : S.games.includes(g) ? "season" : "library");
-  const dlcs = g.dlcs || [], more = gmMore.has(g.id), desc = g.description || "", date = gmFmtDate(g.releaseDate), sea = ctx === "season" || ctx === "hero";
-  const who = [g.developer ? `<b>${esc(g.developer)}</b>` : "", g.publisher && g.publisher !== g.developer ? `published by ${esc(g.publisher)}` : ""].filter(Boolean).join(" · ");
-  const goal = gmGoalEdit === g.id
-    ? `<input id="gmGoalIn" type="number" min="0" step=".5" inputmode="decimal" value="${g.goal || ""}" onclick="event.stopPropagation()"><button class="btn small accent" onclick="gmGoalSave('${g.id}')">Save</button><button class="btn small ghost" onclick="gmGoalEdit=null;render()">Cancel</button>`
-    : `<span>Target <b>${g.goal ? fmtN(g.goal) + "h" : "not set"}</b>${g.igdbHours ? ` <span class="gm-hint">IGDB average ${fmtN(g.igdbHours)}h</span>` : ""}</span><button class="btn small ghost" onclick="gmGoalStart('${g.id}')">Edit</button>`;
-  const m = gameMin(g), done = m.goal > 0 && m.played >= m.goal, pct = m.goal ? Math.min(100, m.played / m.goal * 100) : 0, finalDone = done && (!dlcs.length || allDlcCleared(g));
-  const cleared = (sea && done) || ctx === "archive" || (sea && g.abandoned);   // a cleared Season game is read-only: no target, rating or buttons to edit
-  const accent = `--accent:${CAT.games.color};--accent-text:${CAT.games.text}`;
-  const acts = ctx === "archive" ? btnH("ghost", "gmBackdrop", g.id, "Change backdrop") + btnH("ghost danger", "gmRemove", g.id, "Remove") : ctx === "library" ? btnH("accent", "gmMove", g.id, "To Season", accent) + btnH("ghost", "gpgOpen", g.id, "Details") + btnH("ghost", "gmBackdrop", g.id, "Change backdrop") + btnH("ghost danger", "gmRemove", g.id, "Remove")
-    : ctx === "season" ? g.abandoned ? btnH("ghost", "gmRestore", g.id, "Restore") + btnH("ghost danger", "gmSeasonRemove", g.id, "Remove") : finalDone ? "" : (!done ? btnH("accent", "gmSeasonFinish", g.id, "✓ Finished", accent) : "") + btnH("ghost", "gmBackdrop", g.id, "Change backdrop") + btnH("ghost", "gmSeasonToLibrary", g.id, "To Library") + (!finalDone ? btnH("ghost", "gmSeasonAbandon", g.id, "Abandon") : "") + btnH("ghost danger", "gmSeasonRemove", g.id, "Remove")
-    : "";
-  return `<div class="gm-info"><div class="gm-info-in"><div class="gm-panel">
-    <div class="gm-meta">${who || "No developer info yet"}${date ? `<br>${date}` : ""}</div>
-    ${(g.genres || []).length ? `<div class="gm-chips">${g.genres.slice(0, 5).map(x => `<span class="gm-chipx">${esc(x)}</span>`).join("")}</div>` : ""}
-    ${desc ? `<div class="gm-desc${more ? "" : " clamp"}">${esc(desc)}</div>${desc.length > 240 ? `<button class="gm-more" onclick="gmToggleMore('${g.id}')">${more ? "Less" : "More"}</button>` : ""}` : `<div class="gm-meta">${g.igdbId ? "IGDB has no description for this one." : "Not matched to IGDB yet. Use the Data button to match it."}</div>`}
-    ${sea ? `<div style="${accent}"><div class="gauge" style="margin:14px 0 6px"><div class="gauge-fill" style="width:${pct}%"></div></div><div class="gm-meta">${done ? "Finished in <b>" + fmtHM(Math.round(m.played)) + "</b>" : fmtHM(Math.round(Math.max(0, m.goal - m.played))) + " to clear · " + pct.toFixed(0) + "%"}</div></div>` : ""}
-    ${cleared ? "" : `<div class="gm-goal">${goal}</div>
-    ${ctx === "library" ? `<div class="gm-goal"><span>Playtime <b>${g.played > 0 ? fmtHM(Math.round(g.played * 60)) : "not set"}</b>${g.played > 0 ? ` <span class="gm-hint">${PLAY_SRC[g.playSrc || "launcher"]}</span>` : ""}</span><button class="btn small ghost" onclick="gmPlayEdit('${g.id}')">${g.played > 0 ? "Edit" : "Set"}</button></div>` : (g.played > 0 ? `<div class="gm-goal"><span>Played <b>${fmtHM(Math.round(g.played * 60))}</b> <span class="gm-hint">from your launcher</span></span></div>` : "")}${g.replayOf ? `<div class="gm-goal"><span>This play-through <b>${fmtHM(Math.round(gmNet(g) * 60))}</b></span></div>` : ""}
-    <div class="gm-goal"><span>Rating <b>${itemRating(g) != null ? itemRating(g) : "none"}</b>${gmRateTag(g)}</span><button class="btn small ghost" onclick="gmRate('${g.id}')">${itemRating(g) != null ? "Edit" : "Set"}</button></div>`}
-    ${ctx === "archive" ? `<div class="gm-meta" style="margin-top:12px">Last played <b>${arcFinLong("games", g)}</b>${g.played > 0 ? ` · Played <b>${fmtHM(Math.round(g.played * 60))}</b>` : ""}</div>` : ""}${myrRow(g)}${dlcs.length ? `<div class="gm-sub">Expansions &amp; DLC</div>${dlcs.map(d => gmDlcRowHtml(g, d)).join("")}` : ""}
-    ${acts ? `<div class="btn-row gm-acts">${acts}</div>` : ""}
-  </div></div></div>`;
 }
 // §VIEW-FIELD — scroll/animation helpers: vf, gmHold, vfFollow, gm open/close animation
 /* ============ VIEW FIELD — the screen stays calm while things expand and collapse (v1.15.4) ============
@@ -4524,116 +4524,22 @@ function vf(beforeSel, afterSel, focus){   // a toggle calls this just before it
 
 const GM_ROOM = 200, GM_REVEAL = 400, GM_FADE = 300, GM_INFO = 300, GM_EASE = "cubic-bezier(.22,.8,.24,1)";
 let gmItemIds = [], gmCol = {};
-function gmBlockHtml(g){ return `<div class="gm-open" data-id="${g.id}">${gmBackdropHtml(g)}${gmInfoHtml(g)}</div>`; }
 function gmWallHtml(secs){   // one grid (sections: [{label?, items}]): the open game's backdrop block sits where the game was, everything else flows around it
   gmItemIds = []; gmCol = {};
   let n = 0;
   const body = secs.map(sec => (sec.label ? `<div class="marginalia gm-sec">${sec.label}</div>` : "") + sec.items.map((g, i) => {
     gmItemIds.push(g.id); gmCol[g.id] = i % 3;   // every section starts on a fresh row, so this is the column the cover sits in
     const k = n++;
-    return g.id === gmOpen ? gmBlockHtml(g) + gmCellHtml(g, k, true) : gmCellHtml(g, k);
+    return gmCellHtml(g, k);
   }).join("")).join("");
   return `<div class="gm-wall" id="gmWall">${body}</div>`;
 }
 const gmWallEl = () => document.getElementById("gmWall");
-function gmRects(wall){   // where every visible cover is on screen right now
-  const m = new Map();
-  wall.querySelectorAll(".gm-cell:not(.gm-hid)").forEach(c => { const r = c.getBoundingClientRect(); m.set(c.dataset.pid, { x: r.left, y: r.top, w: r.width, h: r.height }); });
-  return m;
-}
-function gmFlip(wall, before, dur){   // slide every cover from where it was to where it is now
-  const near = y => y > -300 && y < innerHeight + 300;
-  wall.querySelectorAll(".gm-cell:not(.gm-hid)").forEach(c => {
-    const b = before.get(c.dataset.pid); if(!b) return;
-    const r = c.getBoundingClientRect(), dx = b.x - r.left, dy = b.y - r.top;
-    if((dx || dy) && (near(b.y) || near(r.top))) c.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: dur, easing: GM_EASE });
-  });
-}
-function gmGhost(wall, cell, rect){   // a stand-in for the poster that can fade on its own
-  const gh = cell.cloneNode(true);
-  gh.classList.remove("gm-hid"); ["id", "data-pid", "onclick"].forEach(a => gh.removeAttribute(a));
-  Object.assign(gh.style, { overflow: "hidden", position: "absolute", left: rect.x + "px", top: rect.y + "px", width: rect.w + "px", height: rect.h + "px", margin: "0", zIndex: "5", pointerEvents: "none" });
-  wall.appendChild(gh); return gh;
-}
-function gmOpenAnim(id){
-  const wall = gmWallEl(), cell = wall && wall.querySelector(`.gm-cell[data-pid="${id}"]`), g = gmAllGames().find(x => x.id === id);
-  if(!cell || !g) return;
-  const tok = gmBegin();
-  const before = gmRects(wall), o = before.get(id), wr0 = wall.getBoundingClientRect(), W = wr0.width, ox = o.x - wr0.left;
-  const tmp = document.createElement("div"); tmp.innerHTML = gmBlockHtml(g);
-  const block = tmp.firstElementChild, bd = block.querySelector(".gm-bd"), info = block.querySelector(".gm-info");
-  bd.style.opacity = "0";
-  cell.before(block); cell.classList.add("gm-hid");
-  gmOpen = id; gmGoalEdit = null;
-  const H = info.getBoundingClientRect().height; info.style.display = "none";   // how tall the details will be once unfolded
-  gmHold(bd, o.y);   // the backdrop opens exactly where the poster stands: covers above slide up, covers below slide down, your view doesn't move
-  const wr = wall.getBoundingClientRect(), br = bd.getBoundingClientRect(), ghost = gmGhost(wall, cell, { x: ox, y: br.top - wr.top, w: o.w, h: o.h });
-  gmFlip(wall, before, GM_ROOM);
-  // then the screen glides until the middle of backdrop + details is the middle of what you see
-  const Yb = br.top + window.scrollY, D = Math.max(0, Math.min(Yb + (br.height + 8 + H) / 2 - vfCenterY(), Yb - 12));
-  const need = Math.max(0, D + innerHeight - (document.documentElement.scrollHeight - gmPad + H));
-  gmSetPad(need + H);   // the details aren't unfolded yet: that room is given back as they do
-  gmScrollTo(D, GM_FOLLOW);
-  setTimeout(() => {   // the poster fades out and the backdrop opens from where it stood, the picture itself never moving
-    if(tok !== gmTok) return; if(!wall.isConnected){ gmEnd(tok); return; }
-    ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: GM_FADE, easing: "ease-in", fill: "forwards" }).onfinish = () => ghost.remove();
-    bd.style.opacity = "";
-    bd.animate([{ clipPath: `inset(0px ${W - (ox + o.w)}px 0px ${ox}px round 10px)` }, { clipPath: "inset(0px 0px 0px 0px round 12px)" }], { duration: GM_REVEAL, easing: GM_EASE, fill: "backwards" })
-      .onfinish = () => bd.animate([{ boxShadow: "0 0 0 0 rgba(217,162,86,0)" }, { boxShadow: getComputedStyle(bd).boxShadow }], { duration: 300 });
-  }, GM_ROOM);
-  setTimeout(() => {   // the details unfold underneath, the way the backdrop opened
-    if(tok !== gmTok) return; if(!wall.isConnected){ gmEnd(tok); return; }
-    info.style.display = "";
-    const an = info.animate([{ height: "0px", opacity: 0 }, { opacity: 1, offset: .6 }, { height: H + "px", opacity: 1 }], { duration: GM_INFO, easing: GM_EASE });
-    an.onfinish = () => { if(tok === gmTok){ gmSetPad(need); gmEnd(tok); } };
-    an.oncancel = () => gmEnd(tok);
-  }, GM_ROOM + GM_REVEAL * .55);
-}
-function gmCloseAnim(){   // the same thing backwards
-  const wall = gmWallEl(), block = wall && wall.querySelector(".gm-open"); if(!block) return;
-  const tok = gmBegin();
-  const id = block.dataset.id, cell = wall.querySelector(`.gm-cell[data-pid="${id}"]`), bd = block.querySelector(".gm-bd"), info = block.querySelector(".gm-info");
-  gmOpen = null; gmGoalEdit = null;   // the intended state is "closed" from the first moment, so a redraw can never bring it back
-  const W = wall.getBoundingClientRect().width, cw = (W - 16) / 3, x = ((gmCol[id] || 0) % 3) * (cw + 8);
-  const br0 = bd.getBoundingClientRect(), ih = info.getBoundingClientRect().height, D = Math.max(0, br0.top + window.scrollY + br0.height / 2 - vfCenterY());
-  gmSetPad(gmPad + ih);   // the details are about to fold away: hold the page height so the view isn't pulled up
-  const need = D + innerHeight - document.documentElement.scrollHeight; if(need > 0) gmSetPad(gmPad + need);
-  gmScrollTo(D, GM_FOLLOW);   // the middle of the poster's spot goes to the middle of the screen
-  info.animate([{ height: ih + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: GM_INFO, easing: GM_EASE, fill: "forwards" });
-  setTimeout(() => {   // the backdrop starts folding back while the details are still closing
-    if(tok !== gmTok) return; if(!wall.isConnected){ gmEnd(tok); return; }
-    const wr = wall.getBoundingClientRect(), br = bd.getBoundingClientRect(), ghost = gmGhost(wall, cell, { x, y: br.top - wr.top, w: cw, h: br.height });
-    ghost.style.opacity = "0";
-    bd.animate([{ clipPath: "inset(0px 0px 0px 0px round 12px)" }, { clipPath: `inset(0px ${W - (x + cw)}px 0px ${x}px round 10px)` }], { duration: GM_REVEAL, easing: GM_EASE, fill: "forwards" });
-    ghost.animate([{ opacity: 0 }, { opacity: 1 }], { duration: GM_FADE, delay: GM_REVEAL - GM_FADE, easing: "ease-out", fill: "forwards" });
-    setTimeout(() => {   // the poster is back in the backdrop's spot: it stays there on screen while the others slide home
-      if(tok !== gmTok) return; if(!wall.isConnected){ gmEnd(tok); return; }
-      gmStopScroll();
-      const gr = ghost.getBoundingClientRect(), before = gmRects(wall);
-      before.set(id, { x: gr.left, y: gr.top, w: gr.width, h: gr.height });
-      block.remove(); cell.classList.remove("gm-hid"); gmOpen = null; gmGoalEdit = null;
-      gmHold(cell, gr.top); ghost.remove();
-      gmFlip(wall, before, GM_ROOM);
-      gmEnd(tok);
-    }, GM_REVEAL);
-  }, 120);
-}
-function gmSwitch(id){   // another game while one is open: close the old one at once, open the new one with the animation
-  const wall = gmWallEl(), block = wall.querySelector(".gm-open"), target = wall.querySelector(`.gm-cell[data-pid="${id}"]`);
-  if(block && target){
-    const top0 = target.getBoundingClientRect().top, old = wall.querySelector(`.gm-cell[data-pid="${block.dataset.id}"]`);
-    block.remove(); if(old) old.classList.remove("gm-hid");
-    gmHold(target, top0);
-  }
-  gmOpen = null; gmOpenAnim(id);
-}
+/* v3.2.0 — the cover wall no longer expands: a tap opens the game page (a DLC cell opens its DLC page) */
 function gmToggle(id){
   id = String(id).split("~")[0];   // a second finish of the same title is a cell with id "x~1"
-  if(gmBusy) return;
-  const wall = gmWallEl(); if(!wall) return;
-  if(gmOpen === id && wall.querySelector(".gm-open")) gmCloseAnim();
-  else if(gmOpen && wall.querySelector(".gm-open")) gmSwitch(id);
-  else{ gmOpen = null; gmOpenAnim(id); }
+  if(typeof dlcFindById === "function" && dlcFindById(id)) return gpgOpenDlcById(id);
+  gpgOpen(id);
 }
 function gmLibraryHtml(items){
   gmAnchor = {}; gmPad = 0;
@@ -6516,6 +6422,7 @@ function rateMig(it, cat){   // old aspect ratings become plain numbers; old sea
 }
 function myrFind(id){
   for(const cat of ALL_CATS){ const it = (S[cat] || []).concat(S.library[cat] || [], S.vault[cat] || []).find(x => x.id === id); if(it) return { cat, it }; }
+  const dx = dlcFindById(id); if(dx) return { cat: "games", it: dx.d, dlc: true };   // v3.2.0 — a DLC is rated with the same menu
   return null;
 }
 function myrEligible(cat, it){   // only finished titles can be rated
@@ -6778,7 +6685,7 @@ function gmPlaySave(){
   const g = gmAllGames().find(x => x.id === playId); if(!g) return closeModal("playModal");
   const h = Math.max(0, +$("playH").value || 0) + Math.min(59, Math.max(0, +$("playM").value || 0)) / 60;
   if(!(h > 0)) return toast("Enter a time above 0, or use the IGDB estimate.");
-  if(playDlc){ const d = (g.dlcs || []).find(x => x.id === playDlc); if(d){ d.played = Math.round(h * 100) / 100; d.playSrc = "manual"; } playDlc = null; closeModal("playModal"); persist(); toast("Playtime saved."); return; }
+  if(playDlc){ const d = (g.dlcs || []).find(x => x.id === playDlc); if(d){ d.played = Math.round(h * 100) / 100; d.playSrc = "manual"; } const fin = d && dlcAfterPlay === d.id; playDlc = null; dlcAfterPlay = null; closeModal("playModal"); if(fin){ dlcFinishNow(g, d); return; } persist(); toast("Playtime saved."); return; }
   gmSetPlay(g, h, "manual"); closeModal("playModal"); persist(); toast("Playtime saved.");
 }
 function gmPlayReset(){
@@ -6923,6 +6830,7 @@ function arcRemove(id){
 // §GAME-PAGE — v3.1.0 the game page. Details on an Archive or Years game opens it: a full-screen page with its own scroll and its own Back.
 //   IGDB info is fetched when it opens and only kept in memory (gpgCache); none of it is saved. The one thing saved is the OpenCritic
 //   score (ocScore / ocId on the game): fetched here the first time, then never again. Series and DLC are not on this page (a later update).
+let gpgDlc = null, gpgDlcOver = false, gpgYTo = null, gpgDlcY = 0, gpgNoOc = false;   // v3.2.0 — gpgDlc = { igdbId } while a DLC page is shown inside the page
 let gpgOpenId = null, gpgFin = null, gpgLast = "", gpgSkipUntil = 0, gpgT = null, gpgLbList = [], gpgLbAt = 0;
 const gpgCache = {};                  // IGDB id → { d: { part: data }, errs: [], fatal: "", run: bool, st: "loading" | "done" | "failed" }
 function gpgFind(id){   // v3.1.1 — the page opens for Archive games and now Library games too (where = "archive" | "library" | "season")
@@ -6940,7 +6848,7 @@ function gpgStripFlag(el){
   w.classList.toggle("can-l", st.scrollLeft > 6);
 }
 /* v3.1.2 — swipes on the screenshot / artwork / video strips move 2.2× faster and keep gliding after the finger lifts */
-const GPG_GAIN = 2.2; let gpgNoTap = 0;
+const GPG_GAIN = 1.5;   /* v3.2.0 — was 2.2: a little calmer */ let gpgNoTap = 0;
 (function gpgStripTouch(){
   let d = null, raf = 0;
   document.addEventListener("touchstart", e => {
@@ -7114,6 +7022,7 @@ const gpgChips = a => (a || []).length ? `<div class="gm-chips">${a.map(x => `<s
 const gpgKv = (k, v) => v ? `<div class="gpg-kv"><span>${k}</span><b>${v}</b></div>` : "";
 function gpgHtml(it, where){
   where = where || "archive";
+  const isDlc = where === "dlc";   // v3.2.0 — the same page, filled from a DLC
   const c = it.igdbId ? gpgCache[String(it.igdbId)] : null, d = (c && c.d) || {}, core = d.core || null, tags = d.tags || null;
   const loading = !!(c && c.st === "loading");
   const bd = igdbImg(it.backdropId, "screenshot_huge"), cv = igdbImg(it.coverId || (core && core.cover && core.cover.image_id), "cover_big");
@@ -7126,22 +7035,22 @@ function gpgHtml(it, where){
   const igm = gpgMixOf(core), my = myS100(it), arch = where === "archive", info = gmRatingInfo(it, igm);
   const sc = (v, l, click) => `<div class="gpg-sc ${ratingClass(v)}"${click ? ` onclick="${click}"` : ""}><b>${v}</b><span>${l}</span></div>`;
   const myTile = my != null ? sc(my, "My score", `myrOpen('${it.id}')`)
-    : (arch && !it.abandoned ? `<div class="gpg-sc gpg-empty" onclick="myrOpen('${it.id}')"><b>＋</b><span>Rate it</span></div>`
-    : `<div class="gpg-sc gpg-grey"><b>—</b><span>${it.abandoned ? "dropped" : "not finished yet"}</span></div>`);
-  const tiles = myTile + (info.value != null ? sc(info.value, GM_SRC_LABEL[info.src], `gmRate('${it.id}')`) : gpgOcTile(it));
+    : ((arch && !it.abandoned) || (isDlc && it.finished && it._ctx.added) ? `<div class="gpg-sc gpg-empty" onclick="myrOpen('${it.id}')"><b>＋</b><span>Rate it</span></div>`
+    : `<div class="gpg-sc gpg-grey"><b>—</b><span>${it.abandoned ? "dropped" : isDlc && !it._ctx.added ? "not added" : "not finished yet"}</span></div>`);
+  const tiles = myTile + (info.value != null ? sc(info.value, GM_SRC_LABEL[info.src], isDlc ? "" : `gmRate('${it.id}')`) : (isDlc ? "" : gpgOcTile(it)));
   // description: a fixed-size box that scrolls inside
   const desc = (it.description || (core && core.summary) || "").trim(), story = core && core.storyline && core.storyline.trim() !== desc ? core.storyline.trim() : "";
   const descBox = (desc || story)
     ? `<div class="gpg-descw" id="gpgDescW"><div class="gpg-desc" id="gpgDesc" onscroll="gpgDescFlag()">${desc ? `<p>${esc(desc)}</p>` : ""}${story ? `<div class="gpg-desc-lab">Storyline</div><p>${esc(story)}</p>` : ""}</div></div>`
     : `<div class="gpg-descw"><div class="gpg-desc gpg-dim">${loading ? "Loading from IGDB…" : it.igdbId ? "IGDB has no description for this one." : "Not matched to IGDB yet."}</div></div>`;
   // your entry — the three columns are buttons: Archive opens the log, Library opens the playtime editor
-  const pi = gmPlayInfo(it), n = arch ? arcPlays(it) : 0, stat = (v, l, fn) => `<div class="stat${fn ? " gpg-tap" : ""}"${fn ? ` role="button" onclick="${fn}"` : ""}><b>${v}</b><span>${l}</span></div>`;
-  const own = arch
+  const pi = isDlc ? { hours: 0 } : gmPlayInfo(it), n = arch ? arcPlays(it) : 0, stat = (v, l, fn) => `<div class="stat${fn ? " gpg-tap" : ""}"${fn ? ` role="button" onclick="${fn}"` : ""}><b>${v}</b><span>${l}</span></div>`;
+  const own = isDlc ? dlcOwnHtml(it) : arch
     ? `<div class="season-grid" style="margin-top:0">${stat(it.abandoned ? "Dropped" : n, it.abandoned ? "Status" : n === 1 ? "Play-through" : "Play-throughs", `arcLog('${it.id}')`)}${stat(pi.hours > 0 ? fmtH(pi.hours) : "—", "Played", `arcLog('${it.id}')`)}${stat(arcDateText(it, false), arcLastLabel("games"), `arcLog('${it.id}')`)}</div>`
       + (it.abandoned && it.abandonNote ? `<div class="gpg-note">${esc(it.abandonNote)}</div>` : "")
-      + `<div class="gpg-act"><button class="btn brass" onclick="arcReplay('${it.id}')">▶ Play again in Season</button><button class="btn danger" onclick="gpgRemove('${it.id}')">Remove</button></div>`
+      + gpgActRow(it, "archive")
     : `<div class="season-grid" style="margin-top:0">${stat(it.goal ? fmtH(it.goal) : "—", "Target")}${stat(it.played > 0 ? fmtH(it.played) : "—", "Played", `gmPlayEdit('${it.id}')`)}${stat(where === "library" ? "Library" : "Season", "Status")}</div>`
-      + (where === "library" ? `<div class="gpg-act"><button class="btn brass" onclick="gpgMove('${it.id}')">To Season</button><button class="btn danger" onclick="gpgRemove('${it.id}')">Remove</button></div>` : "");
+      + gpgActRow(it, where);
   // time to beat
   const t = d.ttb, ttb = t && (t.hastily || t.normally || t.completely)
     ? `<div class="season-grid" style="margin-top:0">${anStat(gpgHrs(t.hastily) || "—", "Hastily")}${anStat(gpgHrs(t.normally) || "—", "Normally")}${anStat(gpgHrs(t.completely) || "—", "Completely")}</div>${t.count ? `<div class="gpg-note gpg-dim">From ${t.count} player${t.count === 1 ? "" : "s"} on IGDB.</div>` : ""}` : "";
@@ -7183,17 +7092,19 @@ function gpgHtml(it, where){
     : !igdbBase() ? "Add your IGDB worker address in Settings → API keys to load the full page."
     : c && c.fatal ? esc(c.fatal) : loading ? "Loading more from IGDB…" : "";
   return `<div class="gpg-in" style="--ga:${CAT.games.color}">
-    <div class="gpg-hero"${it.igdbId ? ` onclick="gpgBackdrop()" style="cursor:pointer"` : ""}>${(bd || cv) ? `<img class="${bd ? "" : "ph"}" alt="" src="${esc(bd || cv)}"${bd && it.backdropY != null ? ` style="object-position:50% ${it.backdropY}%"` : ""} onerror="this.remove()">` : ""}
-      <div class="gpg-bar"><button class="gpg-pill" onclick="event.stopPropagation();gpgClose()">← Back</button></div></div>
+    <div class="gpg-hero"${it.igdbId && !isDlc ? ` onclick="gpgBackdrop()" style="cursor:pointer"` : ""}>${(bd || cv) ? `<img class="${bd ? "" : "ph"}" alt="" src="${esc(bd || cv)}"${bd && it.backdropY != null ? ` style="object-position:50% ${it.backdropY}%"` : ""} onerror="this.remove()">` : ""}
+      <div class="gpg-bar"><button class="gpg-pill" onclick="event.stopPropagation();${isDlc ? "gpgDlcBack()" : "gpgClose()"}">← Back</button></div></div>
     <div class="gpg-head">
       <div class="gpg-poster">${cv ? `<img alt="" src="${esc(cv)}" onerror="this.remove()">` : ""}<span>${esc(it.name)}</span></div>
       <div class="gpg-tt"><h1 class="serif">${esc(it.name)}</h1>
         <div class="gpg-sub1">${[rel, kind && kind !== "Main Game" && kind !== "Main game" ? kind : ""].filter(Boolean).map(esc).join(" · ")}</div>
+        ${isDlc ? `<div class="gpg-by">DLC of <b class="gpg-parent" onclick="gpgDlcParent()">${esc(it._ctx.name)}</b></div>` : ""}
         ${dev || pub ? `<div class="gpg-by">${dev ? `<b>${esc(dev)}</b>` : ""}${pub && pub !== dev ? `${dev ? " · " : ""}published by ${esc(pub)}` : ""}</div>` : ""}
       </div></div>
     <div class="gpg-scores">${tiles}</div>
     ${descBox}
-    ${gpgSec(arch ? "Your Archive entry" : where === "library" ? "In your Library" : "In your Season", own)}
+    ${gpgSec(isDlc ? "This DLC" : arch ? "Your Archive entry" : where === "library" ? "In your Library" : "In your Season", own)}
+    ${isDlc ? "" : dlcSecHtml(it)}
     ${gpgSec("Time to beat", ttb)}
     ${gpgSec("Media", media)}
     ${gpgSec("Companies", comp)}
@@ -7211,10 +7122,11 @@ function gpgDescFlag(){
 function gpgPaint(force){
   const el = $("gpgPage"); if(!el || !gpgOpenId) return;
   const f = gpgFind(gpgOpenId); if(!f){ gpgClose(); return; }
-  const html = gpgHtml(f.it, f.where);
+  const html = gpgDlc ? gpgHtml(dlcPageItem(f), "dlc") : gpgHtml(f.it, f.where);
   if(!force && html === gpgLast) return;
   gpgLast = html;
-  const y = el.scrollTop, sx = Array.from(el.querySelectorAll(".gpg-strip")).map(x => x.scrollLeft);
+  let y = el.scrollTop, sx = Array.from(el.querySelectorAll(".gpg-strip")).map(x => x.scrollLeft);
+  if(gpgYTo != null){ y = gpgYTo; sx = []; gpgYTo = null; }   // v3.2.0 — switching between a game and its DLC page: top for the DLC, the old place for the game
   el.innerHTML = html; el.scrollTop = y;
   el.querySelectorAll(".gpg-strip").forEach((x, i) => { if(sx[i]) x.scrollLeft = sx[i]; });
   gpgDescFlag();
@@ -7229,12 +7141,12 @@ function gpgOpen(id, wid){
   try{ history.pushState({ gpg: 1 }, ""); }catch(e){}
   const cc = f.it.igdbId ? gpgCache[String(f.it.igdbId)] : null; if(cc && cc.d.core) gpgStoreMix(f.it.igdbId, cc.d.core);   // v3.1.2 — an already loaded page keeps the merged score on the game too
   gpgPaint(true);
-  if(f.it.igdbId && igdbBase()) gpgFetch(f.it.igdbId);
-  gpgOcMaybe(f.it);
+  if(f.it.igdbId && igdbBase()){ gpgFetch(f.it.igdbId); dlcListLoad(f.it.igdbId); }
+  if(!gpgNoOc) gpgOcMaybe(f.it);
 }
 function gpgClose(){
   if(!gpgOpenId) return;
-  gpgOpenId = null; gpgFin = null; gpgLast = "";
+  gpgOpenId = null; gpgFin = null; gpgLast = ""; gpgDlc = null; gpgDlcOver = false;
   const el = $("gpgPage"); if(el){ el.classList.remove("show"); el.innerHTML = ""; }
   document.body.classList.remove("gpg-lock");
   gpgLbHide();
@@ -7246,10 +7158,26 @@ function gpgRemove(id){   // Remove from the page: asks first, then the page clo
   if(f.where === "archive") arcRemove(id); else removeGame(id, f.where);
   if(!gpgFind(id)) gpgClose();
 }
-function gpgMove(id){ gmOpen = null; moveItem("games", id, "library", "season"); if(!(S.library.games || []).some(x => x.id === id)) gpgClose(); }
+function gpgMove(id){   // Library game → Season. v3.2.0: all its DLCs come along; a game that is already finished stays and only its DLCs move
+  const f = gpgFind(id); if(!f || f.where !== "library") return;
+  const g = f.it, un = (g.dlcs || []).filter(d => !d.finished);
+  un.forEach(d => { d.inSeason = true; });
+  if((g.finished || g.abandoned) && un.length){ persist(); toast(`${un.length} DLC moved to Season.`); return; }
+  gmOpen = null; moveItem("games", id, "library", "season");
+}
+function gpgMoveLib(id){   // Season game → Library (its DLCs go back with it)
+  const f = gpgFind(id); if(!f || f.where !== "season") return;
+  (f.it.dlcs || []).forEach(d => { if(!d.finished) d.inSeason = false; });
+  gmOpen = null; moveItem("games", id, "season", "library");
+}
+function gpgDlcsBack(id){   // a finished Library game whose DLCs are in Season: put them back
+  const f = gpgFind(id); if(!f) return; let n = 0;
+  (f.it.dlcs || []).forEach(d => { if(d.inSeason && !d.finished){ d.inSeason = false; n++; } });
+  if(n){ persist(); toast(`${n} DLC back in the Library.`); }
+}
 /* ---- screenshot viewer ---- */
 function gpgShot(kind, i){
-  const f = gpgOpenId && gpgFind(gpgOpenId), c = f && f.it.igdbId ? gpgCache[String(f.it.igdbId)] : null, core = c && c.d.core; if(!core) return;
+  const f = gpgOpenId && gpgFind(gpgOpenId), ig = gpgDlc ? gpgDlc.igdbId : (f && f.it.igdbId), c = f && ig ? gpgCache[String(ig)] : null, core = c && c.d.core; if(!core) return;
   gpgLbList = ((kind === "a" ? core.artworks : core.screenshots) || []).map(x => x.image_id); gpgLbAt = i;
   let lb = $("gpgLb"); if(!lb){ lb = document.createElement("div"); lb.id = "gpgLb"; lb.className = "gpg-lb"; document.body.appendChild(lb); }
   lb.classList.add("show"); gpgLbDraw();
@@ -7264,8 +7192,159 @@ function gpgLbHide(){ const lb = $("gpgLb"); if(lb){ lb.classList.remove("show")
 function gpgLbClose(){ if(history.state && history.state.gpgLb){ try{ history.back(); return; }catch(e){} } gpgLbHide(); }
 window.addEventListener("popstate", () => {
   const lb = $("gpgLb"); if(lb && lb.classList.contains("show")){ gpgLbHide(); gpgSkipUntil = Date.now() + 600; return; }
+  if(gpgDlc && gpgDlcOver){ gpgDlcReturn(); gpgSkipUntil = Date.now() + 600; return; }   // v3.2.0 — back from a DLC page to its game
   if(gpgOpenId){ gpgClose(); gpgSkipUntil = Date.now() + 600; }   // the Archive list / Years page behind stays open
 });
+
+// §DLC — v3.2.0 DLC overhaul. A DLC lives inside its game (game.dlcs[]) and is only added by hand: game page → Add DLCs → pick one → its own page → "Add to game page".
+//   Fields on a DLC: id, igdbId, name, kind, goal (IGDB time to beat), played, finished, coverId, releaseDate, description, myRating {s}, finishedDate,
+//   inSeason (true = it also shows on the Season page as its own cover). A DLC of a Season game is always in Season. The Season page shows DLCs as virtual covers (dlcAsGame).
+//   dlcSync(): Archive game with an unfinished DLC → Library (dlcHold); a Library game held that way goes back to the Archive when all its DLCs are finished.
+let dlcAfterPlay = null, dlcMenuGid = null;
+const dlcListCache = {};   // game igdb id → { st: "loading" | "done" | "failed", list: [{igdbId,name,kind,year,sec,hours,coverId,desc}], err }
+function dlcFindById(did){ if(!did) return null; for(const g of gmAllGames()){ const d = (g.dlcs || []).find(x => x.id === did); if(d) return { g, d }; } return null; }
+function dlcWhere(g){ return S.games.includes(g) ? "season" : (S.library.games || []).includes(g) ? "library" : "archive"; }
+const dlcLive = (g, d) => !d.finished && !g.abandoned && !g.replayOf && (!!d.inSeason || S.games.includes(g));   // shown on the Season page
+function dlcAsGame(g, d){   // a DLC dressed as a game so the Season wall and hero can draw it
+  return { id: d.id, name: d.name, coverId: d.coverId || "", backdropId: g.backdropId || "", backdropY: g.backdropY, goal: d.goal || 0, played: d.played || 0, finished: false, abandoned: false,
+    description: d.description || "", releaseDate: d.releaseDate || { y: "", m: "", d: "" }, lastActive: d.lastActive || 0, lastPlayed: !!d.lastPlayed, dlcs: [], hasDlc: false,
+    igdbId: d.igdbId, genres: g.genres || [], _dlc: true, _gid: g.id, _parent: g.name };
+}
+function dlcSeasonItems(){ const out = []; gmAllGames().forEach(g => (g.dlcs || []).forEach(d => { if(dlcLive(g, d)) out.push(dlcAsGame(g, d)); })); return out; }
+function dlcClearLast(){ gmAllGames().forEach(g => (g.dlcs || []).forEach(d => { if(d.lastPlayed) d.lastPlayed = false; })); }
+function lpMarkLast(it){ S.games.forEach(x => { x.lastPlayed = false; }); dlcClearLast(); it.lastPlayed = true; }
+function dlcSync(st){   // idempotent; runs on every load and save
+  st = st || S; const out = { n: 0, back: 0 };
+  const V = st.vault && st.vault.games, L = st.library && st.library.games; if(!V || !L) return out;
+  const drop = (arr, g) => { const i = arr.indexOf(g); if(i >= 0) arr.splice(i, 1); };
+  V.slice().forEach(g => { if(!g || g.abandoned || g.replayOf) return; if((g.dlcs || []).some(d => !d.finished)){ drop(V, g); L.push(g); g.dlcHold = true; out.n++; } });
+  L.slice().forEach(g => { if(g && g.dlcHold && g.finished && !g.abandoned && (g.dlcs || []).length && g.dlcs.every(d => d.finished)){ drop(L, g); V.push(g); delete g.dlcHold; out.back++; } });
+  [st.games, L, V].forEach(l => (l || []).forEach(g => (g.dlcs || []).forEach(d => { if(d.finished && d.inSeason) d.inSeason = false; })));
+  return out;
+}
+
+/* ---- the IGDB list of a game's DLC / expansions (covers and time to beat included), kept in memory ---- */
+async function dlcListLoad(igdbId){
+  const key = String(igdbId); let c = dlcListCache[key];
+  if(c && (c.st === "loading" || c.st === "done")) return c;
+  c = dlcListCache[key] = { st: "loading", list: [], err: "" };
+  try{
+    const f = k => `${k}.name,${k}.cover.image_id,${k}.first_release_date`, fs = k => f(k) + `,${k}.summary`, W = ` where id = ${+igdbId};`;
+    const rows = await gpgTry("games", [
+      `fields ${["dlcs", "expansions", "standalone_expansions"].map(fs).join(",")};${W}`,
+      `fields ${["dlcs", "expansions", "standalone_expansions"].map(f).join(",")};${W}`]);
+    const g = rows && rows[0], out = [], seen = new Set();
+    if(g) [["DLC", g.dlcs], ["Expansion", g.expansions], ["Standalone expansion", g.standalone_expansions]].forEach(([kind, list]) => (list || []).forEach(x => {
+      if(!x || seen.has(x.id)) return; seen.add(x.id);
+      out.push({ igdbId: x.id, name: x.name || "", kind, year: x.first_release_date ? igdbDateParts(x.first_release_date).y : "", sec: x.first_release_date || 0, hours: 0, coverId: (x.cover && x.cover.image_id) || "", desc: x.summary || "" });
+    }));
+    if(out.length){
+      try{
+        const ts = await igdbApi("game_time_to_beats", `fields game_id,hastily,normally,completely; where game_id = (${out.map(x => x.igdbId).join(",")}); limit 100;`);
+        (ts || []).forEach(t => { const o = out.find(x => x.igdbId === t.game_id), sec = t.normally || t.hastily || t.completely; if(o && sec) o.hours = Math.max(1, Math.round(sec / 1800) / 2); });
+      }catch(e){ if(gpgTrouble(e)) throw e; }
+    }
+    c.list = out.sort((a, b) => (a.sec || 9e12) - (b.sec || 9e12)); c.st = "done";
+    let ch = false;   // DLC added before this version have no cover saved: fill them in
+    gmAllGames().forEach(g2 => { if(String(g2.igdbId) !== key) return; (g2.dlcs || []).forEach(d => { const e = out.find(x => String(x.igdbId) === String(d.igdbId)); if(e && !d.coverId && e.coverId){ d.coverId = e.coverId; ch = true; } if(e && !d.description && e.desc){ d.description = e.desc; ch = true; } }); });
+    if(ch) ocSaveLater();
+  }catch(e){ c.st = "failed"; c.err = igdbErr(e); }
+  gpgPaintSoon(); if(dlcMenuGid) dlcMenuRender();
+  return c;
+}
+const dlcAvail = it => { const c = it && it.igdbId ? dlcListCache[String(it.igdbId)] : null; return c ? c.list.length : 0; };
+function dlcCoverOf(it, d){
+  if(d.coverId) return d.coverId;
+  const c = it.igdbId ? dlcListCache[String(it.igdbId)] : null, e = c && c.list.find(x => String(x.igdbId) === String(d.igdbId)); return e ? e.coverId : "";
+}
+
+/* ---- the game page: DLC section (small posters, scrolls like the screenshots) and the button row ---- */
+function dlcRelKey(d){ const r = d.releaseDate || {}; return (+r.y || 9999) * 400 + (+r.m || 0) * 32 + (+r.d || 0); }
+function dlcSecHtml(it){
+  const ds = (it.dlcs || []).slice(); if(!ds.length) return "";
+  ds.sort((a, b) => dlcRelKey(a) - dlcRelKey(b));
+  const items = ds.map(d => {
+    const img = igdbImg(dlcCoverOf(it, d), "cover_big"), my = d.finished && d.myRating ? Math.round(+d.myRating.s) : null;
+    return `<div class="dlcp${d.finished ? " fin" : ""}" onclick="gpgOpenDlc('${it.id}','${d.igdbId}')"><div class="dlcp-i"><span>${esc(d.name)}</span>${img ? `<img alt="" loading="lazy" src="${esc(img)}" onerror="this.remove()" onload="gpgStripFlag(this)">` : ""}${my != null ? `<div class="dlcp-r ${ratingClass(my)}"><b>${my}</b></div>` : (d.finished ? `<div class="dlcp-ok">✓</div>` : "")}${!d.finished && (d.inSeason || S.games.includes(it)) ? `<div class="dlcp-s">SEASON</div>` : ""}</div><div class="dlcp-l">${esc(d.name)}</div></div>`;
+  }).join("");
+  return gpgSec(`DLC · ${ds.length}`, gpgStripW(items));
+}
+function gpgActRow(it, where){
+  const un = (it.dlcs || []).filter(d => !d.finished);
+  const first = where === "archive" ? `<button class="btn brass" onclick="arcReplay('${it.id}')">▶ Play again in Season</button>`
+    : where === "library" ? ((it.finished || it.abandoned) && un.length && un.every(d => d.inSeason) ? `<button class="btn brass" onclick="gpgDlcsBack('${it.id}')">DLCs to library</button>` : `<button class="btn brass" onclick="gpgMove('${it.id}')">Move to season</button>`)
+    : `<button class="btn brass" onclick="gpgMoveLib('${it.id}')">Move to library</button>`;
+  const add = dlcAvail(it) > 0 ? `<button class="btn" onclick="dlcMenuOpen('${it.id}')">Add DLCs</button>` : "";
+  return `<div class="gpg-act${add ? " n3" : ""}">${first}${add}<button class="btn danger" onclick="gpgRemove('${it.id}')">Remove</button></div>`;
+}
+
+/* ---- the menu of every DLC the game has (small posters) ---- */
+function dlcMenuOpen(gid){ dlcMenuGid = gid; dlcMenuRender(); $("dlcMenuModal").classList.add("show"); }
+function dlcMenuClose(){ dlcMenuGid = null; closeModal("dlcMenuModal"); }
+function dlcMenuRender(){
+  const f = dlcMenuGid && gpgFind(dlcMenuGid), g = f && f.it; if(!g){ dlcMenuClose(); return; }
+  const c = g.igdbId && dlcListCache[String(g.igdbId)], list = (c && c.list) || [];
+  $("dlcMenuHint").innerHTML = `<b>${esc(g.name)}</b> has ${list.length} DLC / expansion${list.length === 1 ? "" : "s"}. Tap one to open it.`;
+  $("dlcMenuGrid").innerHTML = list.map(x => {
+    const have = (g.dlcs || []).some(d => String(d.igdbId) === String(x.igdbId)), img = igdbImg(x.coverId, "cover_big");
+    return `<div class="dlcm${have ? " on" : ""}" onclick="dlcMenuPick('${x.igdbId}')"><div class="dlcm-p"><span>${esc(x.name)}</span>${img ? `<img loading="lazy" alt="" src="${esc(img)}" onerror="this.remove()">` : ""}${have ? `<i class="dlcm-ok">✓</i>` : ""}</div><div class="dlcm-l">${esc(x.name)}</div></div>`;
+  }).join("");
+}
+function dlcMenuPick(igdbId){ const gid = dlcMenuGid; dlcMenuClose(); gpgOpenDlc(gid, igdbId); }
+
+/* ---- the DLC page: the game page filled from the DLC ---- */
+function gpgOpenDlc(gid, igdbId){
+  const f = gpgFind(gid); if(!f) return;
+  if(gpgOpenId !== gid){ gpgNoOc = true; gpgDlcOver = false; gpgDlc = null; gpgOpen(gid); gpgNoOc = false; }   // opened straight from a Season cover
+  else if(!gpgDlc){ const el = $("gpgPage"); gpgDlcY = el ? el.scrollTop : 0; gpgDlcOver = true; try{ history.pushState({ gpg: 1, gdlc: 1 }, ""); }catch(e){} }
+  gpgDlc = { igdbId: String(igdbId) }; gpgLast = ""; gpgYTo = 0;
+  gpgPaint(true);
+  if(igdbBase()) gpgFetch(igdbId);
+}
+function gpgOpenDlcById(did){ const x = dlcFindById(did); if(x) gpgOpenDlc(x.g.id, x.d.igdbId); }
+function gpgDlcReturn(){ gpgDlc = null; gpgDlcOver = false; gpgLast = ""; gpgYTo = gpgDlcY; gpgPaint(true); }
+function gpgDlcBack(){ if(gpgDlcOver){ try{ history.back(); return; }catch(e){ gpgDlcReturn(); return; } } gpgClose(); }
+function gpgDlcParent(){ if(gpgDlcOver) gpgDlcBack(); else if(gpgDlc) gpgDlcReturn(); }
+function dlcPageItem(f){
+  const g = f.it, ig = gpgDlc.igdbId, d = (g.dlcs || []).find(x => String(x.igdbId) === ig), c = g.igdbId && dlcListCache[String(g.igdbId)], e = c && c.list.find(x => String(x.igdbId) === ig);
+  const base = d || { id: "dlcx_" + ig, igdbId: +ig, name: (e && e.name) || "DLC", goal: (e && e.hours) || 0, played: 0, finished: false, kind: (e && e.kind) || "", coverId: (e && e.coverId) || "", releaseDate: e && e.sec ? igdbDateParts(e.sec) : { y: "", m: "", d: "" }, description: (e && e.desc) || "" };
+  return { ...base, abandoned: false, backdropId: g.backdropId || "", backdropY: g.backdropY, developer: g.developer || "", publisher: g.publisher || "", genres: g.genres || [], dlcs: [], _ctx: { gid: g.id, name: g.name, added: !!d, ig, season: !!d && !d.finished && (d.inSeason || S.games.includes(g)) } };
+}
+function dlcOwnHtml(it){
+  const x = it._ctx, stat = (v, l, fn) => `<div class="stat${fn ? " gpg-tap" : ""}"${fn ? ` role="button" onclick="${fn}"` : ""}><b>${v}</b><span>${l}</span></div>`;
+  const status = !x.added ? "Not added" : it.finished ? "Finished" : x.season ? "In Season" : "Added";
+  const grid = `<div class="season-grid" style="margin-top:0">${stat(it.goal ? fmtH(it.goal) : "—", it.finished ? "Time" : "Target")}${stat(it.played > 0 ? fmtH(it.played) : "—", "Played", x.added ? `dlcPlayEdit('${x.gid}','${it.id}')` : "")}${stat(status, "Status")}</div>`;
+  const btn = !x.added ? `<div class="gpg-act one"><button class="btn brass" onclick="dlcAdd('${x.gid}','${x.ig}')">Add to game page</button></div>`
+    : it.finished ? `<div class="gpg-act one"><button class="btn danger" onclick="dlcRemove('${it.id}')">Remove</button></div>`
+    : `<div class="gpg-act"><button class="btn brass" onclick="dlcFinish('${it.id}')">✓ Finished</button><button class="btn danger" onclick="dlcRemove('${it.id}')">Remove</button></div>`;
+  return grid + btn;
+}
+
+/* ---- adding, removing, finishing ---- */
+function dlcAdd(gid, igdbId){
+  const f = gpgFind(gid); if(!f) return; const g = f.it;
+  if((g.dlcs || []).some(d => String(d.igdbId) === String(igdbId))) return;
+  const c = g.igdbId && dlcListCache[String(g.igdbId)], e = (c && c.list.find(x => String(x.igdbId) === String(igdbId))) || { igdbId: +igdbId, name: "DLC", kind: "DLC" };
+  const d = { id: uid(), igdbId: e.igdbId, name: e.name, type: "time", goal: e.hours || 0, played: 0, finished: false, kind: e.kind || "DLC", coverId: e.coverId || "", description: e.desc || "", releaseDate: e.sec ? igdbDateParts(e.sec) : { y: "", m: "", d: "" } };
+  if(f.where === "season") d.inSeason = true;
+  (g.dlcs = g.dlcs || []).push(d); g.hasDlc = true; lpApplyTo(g);
+  persist(); toast(f.where === "archive" ? "DLC added. The game moves to the Library until it is finished." : "DLC added to the game page.");
+}
+function dlcRemove(did){
+  const x = dlcFindById(did); if(!x || !confirm("Remove “" + x.d.name + "” from this game?")) return;
+  x.g.dlcs = x.g.dlcs.filter(d => d.id !== did); x.g.hasDlc = x.g.dlcs.length > 0; persist();
+}
+function dlcFinish(did){
+  const x = dlcFindById(did); if(!x || x.d.finished) return; const { g, d } = x;
+  if(d.played > 0){ /* the launcher's (or typed) time stays */ }
+  else if(d.goal > 0){ d.played = d.goal; d.playSrc = "igdb"; }   // no playtime: IGDB's time to beat
+  else{ dlcPlayEdit(g.id, d.id); dlcAfterPlay = d.id; toast("IGDB has no time for this DLC. Enter your playtime."); return; }
+  dlcFinishNow(g, d);
+}
+function dlcFinishNow(g, d){
+  d.goal = Math.max(0.01, Math.ceil((d.played || 0) * 100 - 1e-9) / 100); d.finished = true; d.inSeason = false; d.lastPlayed = false; d.lastActive = Date.now();
+  persist(); toast("DLC finished."); setTimeout(() => { try{ myrOpen(d.id); }catch(e){} }, 280);   // the score menu, like a finished game
+}
 
 // §ARCHIVE-DATES — v2.5.1 finish dates: it.runs[] (games/movies), group.finishedDate (tv/anime), dlc.finishedDate; it.lastActive = last finish. Generator balances hours across quarters (arcGenFor); only for isGen titles
 const ordn = n => n === 2 ? "2nd" : n === 3 ? "3rd" : n + "th";
@@ -7354,7 +7433,7 @@ function arcDlcDate(g, d){   // a generated finish date for a DLC: a while after
 let playDlc = null;
 function dlcPlayEdit(id, did){
   const g = gmAllGames().find(x => x.id === id), d = g && (g.dlcs || []).find(x => x.id === did); if(!d) return;
-  playId = id; playDlc = did;
+  playId = id; playDlc = did; dlcAfterPlay = null;
   const h = d.played > 0 ? d.played : (d.goal || 0); let hh = Math.floor(h), mm = Math.round((h - hh) * 60); if(mm >= 60){ hh++; mm = 0; }
   $("playName").textContent = g.name + " — " + d.name; $("playH").value = hh; $("playM").value = mm;
   $("playReset").style.display = d.goal > 0 ? "" : "none";
