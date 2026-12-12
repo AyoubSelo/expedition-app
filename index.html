@@ -94,9 +94,6 @@ h1{margin:0;font-size:27px;font-weight:700;letter-spacing:.2px}
 .stat{background:var(--bg);border:1px solid var(--line-soft);border-radius:11px;padding:9px 8px}
 .stat b{display:block;font-size:15px;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat span{color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.03em}
-.pace-box{margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
-.pace-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--muted)}
-.pace-row b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
 .pace-status{margin-top:6px;font-size:12px;font-weight:600}
 .pace-status.good{color:var(--moss)}
 .pace-status.behind{color:var(--rust)}
@@ -116,30 +113,10 @@ h1{margin:0;font-size:27px;font-weight:700;letter-spacing:.2px}
   cursor:pointer;transition:border-color .15s;text-align:left;color:var(--ink);
 }
 .tile:hover{border-color:var(--accent)}
-.tile-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .mono-badge{
   width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   border:1.5px solid var(--accent);color:var(--accent);font-family:"Fraunces",serif;font-weight:600;font-size:13px;
 }
-.tile-pct{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--accent);font-weight:600}
-.tile-name{font-family:"Fraunces",serif;font-weight:600;font-size:15px}
-.tile-sub{color:var(--muted);font-size:11px;margin-top:2px}
-.tile-bar{height:5px;background:var(--bg);border-radius:99px;margin-top:9px;overflow:hidden}
-.tile-fill{height:100%;background:var(--accent);border-radius:99px}
-
-.archive-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;cursor:pointer}
-.archive-card.live{border-color:var(--brass)}
-.archive-top{display:flex;justify-content:space-between;align-items:baseline}
-.archive-label{font-size:15px;font-weight:600}
-.archive-days{color:var(--brass);font-size:11.5px}
-.archive-stats{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:6px;color:var(--muted);font-size:11px}
-.archive-expand{display:none;margin-top:11px;padding-top:11px;border-top:1px solid var(--line-soft)}
-.archive-expand.open{display:block}
-.archive-detail-group{margin-bottom:9px}
-.archive-detail-group:last-child{margin-bottom:0}
-.archive-detail-group b{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-dim);margin-bottom:4px}
-.archive-detail-item{font-size:12.5px;color:var(--ink);padding:2px 0}
-.archive-detail-item.muted{color:var(--muted)}
 
 .list-head{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px}
 .list-head b{font-size:13px;color:var(--muted);letter-spacing:.02em}
@@ -159,31 +136,16 @@ select{
 @media (prefers-reduced-motion: reduce){.entry{animation:none}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .entry.active{border-color:var(--accent)}
-.entry.complete{border-color:var(--moss)}
-.entry-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.entry-name{font-family:"Fraunces",serif;font-weight:600;font-size:17px;line-height:1.25}
-.entry-meta{color:var(--muted);font-size:11.5px;margin-top:3px}
-.entry-pct{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--accent);font-weight:600;white-space:nowrap}
-.complete .entry-pct{color:var(--moss)}
 
 .gauge{position:relative;height:10px;background:var(--bg);border:1px solid var(--line-soft);border-radius:99px;margin:13px 0 10px;overflow:hidden}
 .gauge-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .35s ease}
-.complete .gauge-fill{background:var(--moss)}
 .gauge::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(90deg,transparent 0 9.9%,rgba(13,19,16,.55) 9.9% 10%)}
-
-.entry-stats{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .played{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600}
 .entry-meta2{color:var(--muted);font-size:11px}
 .remaining{font-size:12px;font-weight:600;color:var(--accent);text-align:right;white-space:nowrap}
-.complete .remaining{color:var(--moss)}
 
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:13px}
-.controls.controls-3{grid-template-columns:1fr 1fr 1fr}
-.entry-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
 .dlc-tag{font-size:11px;color:var(--accent)}
-.foot-links{display:flex;gap:14px}
-.foot-links button{background:none;border:none;color:var(--muted);font-size:11.5px;font-family:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
-.foot-links button:hover{color:var(--ink)}
 
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
@@ -195,18 +157,9 @@ select{
 }
 .stamp b{font-size:15px;line-height:1}
 .stamp span{font-size:6.5px;letter-spacing:.08em;margin-top:1px}
-.stamp.stamp2{right:70px;width:44px;height:44px;border-color:var(--teal);color:var(--teal);transform:rotate(8deg)}
-.stamp.stamp2 b{font-size:13px}
 
 .dlcs{display:none;border-top:1px solid var(--line-soft);margin-top:13px;padding-top:12px}
 .dlcs.open{display:block}
-.dlc-row{padding:9px 0;border-bottom:1px solid var(--line-soft)}
-.dlc-row:last-child{border-bottom:none}
-.dlc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.dlc-name{font-size:13px;font-weight:600}
-.dlc-val{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted)}
-.dlc-bar{height:5px;background:var(--bg);border-radius:99px;margin:7px 0;overflow:hidden}
-.dlc-fill{height:100%;background:var(--accent);border-radius:99px}
 
 /* episode groups (shows/anime) — visible by default, not collapsed */
 .groups{border-top:1px solid var(--line-soft);margin-top:13px;padding-top:12px}
@@ -216,9 +169,6 @@ select{
 
 .empty{text-align:center;color:var(--muted);padding:48px 20px;border:1px dashed var(--line);border-radius:var(--radius-lg)}
 .empty .serif{font-size:19px;color:var(--ink);display:block;margin-bottom:6px}
-
-.abandoned-entry{opacity:.55;border-style:dashed;padding:13px 15px}
-.abandoned-entry .entry-name{color:var(--muted)}
 
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(9,12,10,.72);display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:50}
@@ -233,18 +183,7 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
   flex:1;border:1px solid var(--line);border-radius:10px;padding:9px;text-align:center;
   font-size:12.5px;cursor:pointer;color:var(--muted);
 }
-.dlc-section{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:none}
-.dlc-section.open{display:block}
-.dlc-section > b{font-size:13px}
 .check{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--ink);text-transform:none;font-weight:500}
-
-/* v1.3.0 — release date fields (shared by all add/edit modals) */
-.field-row{margin-top:14px}
-.field-row > label{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.release-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.release-field{display:flex;flex-direction:column;gap:4px}
-.release-field input{width:100%;text-align:center}
-.release-field span{font-size:9.5px;color:var(--muted-dim);text-align:center}
 
 /* v1.7.1 — compact rows: number field(s) side by side, used
    to shorten the game edit forms.
@@ -252,45 +191,20 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
    fits on a real phone, so the last cell wrapped to its own line
    (flex-wrap was the culprit). Wrapping is now disabled for this row and the
    per-modal cell widths (set inline in each modal's HTML) were recalculated
-   with real margin to spare, so it can't happen again. */
-.compact-row{display:flex;gap:6px;align-items:flex-end;margin-top:14px}
-.compact-row > div{flex:1 1 74px;min-width:74px}
-.compact-row > div > label{margin:0 0 6px}
+   with real margin to spare{display:flex;gap:6px;align-items:flex-end;margin-top:14px}
 
 /* v1.7.4 — game modal's Target hours/Played/DLC+Series row: all three cells
-   share the exact same grid as the release-date row below it (same class),
-   so every box lines up identically in width. The third cell is a single
-   input-sized box holding both checkboxes split by a divider.
-   v1.7.5 — restored the standard top margin (this row was sitting flush
-   against the title field with no breathing room). */
-.triple-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
-.triple-grid > div > label{margin:0 0 6px}
-.check-combo{display:flex;align-items:stretch;justify-content:center;height:44px;
-  border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
-.check-half{flex:1;display:flex;align-items:center;justify-content:center;margin:0;cursor:pointer}
-.check-half input{margin:0}
-.check-divider{width:1px;background:var(--line)}
+   share the exact same grid as the release-date row below it (same class){display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
 
 /* v1.7.3 — "part of a series" toggle sits right next to the title field on
    tv/anime (instead of its own full checkbox row further down).
-   v1.7.5 — the align-items:stretch height match didn't render reliably, so
-   the title input and the toggle now both get the same explicit height
-   instead of relying on stretch to infer it. */
-.name-row{display:flex;gap:8px;align-items:center}
-.name-row input{flex:1;height:46px}
+   v1.7.5 — the align-items:stretch height match didn't render reliably{display:flex;gap:8px;align-items:center}
   border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:#7f9bc4;cursor:pointer}
-.compact-num-3{width:100%;text-align:center}
 
 .tag-empty{font-size:12px;color:var(--muted-dim)}
-.tag-manage-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;position:relative;background:var(--bg)}
-.tag-manage-row.dragging{background:var(--panel2);box-shadow:0 6px 16px rgba(0,0,0,.28);border-radius:10px;opacity:.94;z-index:5}
 .move-group-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:40vh;overflow-y:auto}
-.tag-manage-row input{flex:1}
-.drag-handle{cursor:grab;touch-action:none;user-select:none;color:var(--muted);font-size:17px;line-height:1;padding:6px 2px;flex-shrink:0}
 /* v1.7.2 — caps the Series manage list to ~8 rows tall with its own
-   scroll, so a long list scrolls in place instead of pushing the whole modal
-   around; the mask fades the top/bottom edge to hint there's more to scroll. */
-.scroll-mask{max-height:404px;overflow-y:auto;
+   scroll{max-height:404px;overflow-y:auto;
   -webkit-mask-image:linear-gradient(to bottom, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
   mask-image:linear-gradient(to bottom, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
   padding:4px 0}
@@ -316,16 +230,10 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .lib-head{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);margin-bottom:10px}
 .lib-head b{color:var(--ink)}
 .lib-controls{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.lib-control{display:flex;align-items:center;gap:6px;flex:1;min-width:140px}
-.lib-control select{flex:1;min-width:0}
-.lib-dir-btn{width:32px;height:32px;flex-shrink:0;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:14px;cursor:pointer;font-family:inherit}
-.lib-dir-btn:disabled{opacity:.4;cursor:default}
 .lib-tags-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:0 14px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
 .lib-tags-btn:hover{color:var(--brass);border-color:var(--brass)}
 .lib-search{width:100%;margin-bottom:12px}
 .check input{width:auto}
-.dlc-edit{display:grid;grid-template-columns:1.3fr .8fr .7fr auto;gap:6px;margin:8px 0}
-.dlc-edit select{width:100%}
 .actions{display:flex;gap:8px;margin-top:20px}
 .actions .btn{flex:1;text-align:center}
 
@@ -644,7 +552,6 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .sf-mini .pph{font-size:9px;padding:4px}
 .sf-mini img{filter:saturate(.85)}
 .sf-check{position:absolute;left:4px;bottom:4px;width:18px;height:18px;border-radius:50%;background:#58b774;color:#0d0d0d;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.55)}
-.sf-shelf-block{margin-top:12px}
 .flt-range{width:100%;accent-color:var(--brass);margin:6px 0 2px}
 .flt-toggle{width:46px;height:26px;border-radius:13px;border:1px solid var(--line);background:#0d1310;position:relative;flex:none;padding:0;cursor:pointer}
 .flt-toggle i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
@@ -680,7 +587,6 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .gm-cell{scroll-margin-top:84px}
 .gm-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
 .gm-hid{display:none}
-.gm-open{grid-column:1/-1}
 .gm-cell{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--panel2);border:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gm-cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gm-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:12px;color:var(--muted-dim)}
@@ -690,41 +596,15 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .gm-cell.named .gm-name{display:-webkit-box}
 .gm-chip{position:absolute;bottom:6px;font:600 10px "IBM Plex Mono",monospace;padding:2px 6px;border-radius:99px;background:rgba(8,12,10,.8);color:var(--ink);border:1px solid var(--line)}
 .gm-chip.l{left:6px}.gm-chip.r{right:6px;color:var(--brass)}
-.gm-bd{position:relative;aspect-ratio:2.09/1;margin-bottom:8px;border-radius:12px;overflow:hidden;background:var(--panel2);border:1px solid var(--brass);box-shadow:0 0 28px -6px rgba(217,162,86,.4);cursor:pointer}
-.gm-bd>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gm-bd>img.blur{filter:blur(16px) brightness(.6);transform:scale(1.3)}
-.gm-bd-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,12,10,.92) 0%,rgba(8,12,10,.4) 40%,rgba(8,12,10,0) 72%)}
-.gm-bd-t{position:absolute;left:14px;right:56px;bottom:12px}
-.gm-bd-t .n{font-size:21px;line-height:1.1;color:#fff;text-shadow:0 2px 8px #000}
-.gm-bd-t .s{font:500 11px "IBM Plex Mono",monospace;color:var(--brass);margin-top:4px}
-.gm-info{overflow:hidden}
-.gm-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:2px}
-.gm-meta{font-size:12px;color:var(--muted);line-height:1.5}
-.gm-meta b{color:var(--ink);font-weight:600}
 .gm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.gm-chipx{font:600 10.5px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
-.gm-desc{font-size:13px;line-height:1.55;color:var(--ink);margin-top:8px;white-space:pre-line}
-.gm-desc.clamp{display:block}
-/* v2.8.0 — every description has its own maximum height and scrolls inside itself */
-.gm-desc,.det-desc{max-height:150px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:9px 10px;background:var(--panel2);border:1px solid var(--line-soft);border-radius:10px;font-size:12.5px;line-height:1.5}
-.gm-more{display:none}
+.gm-chipx{font:600 10.5px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}.det-desc{max-height:150px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:9px 10px;background:var(--panel2);border:1px solid var(--line-soft);border-radius:10px;font-size:12.5px;line-height:1.5}
 .pd-desc,.tvc-desc{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.gm-more{background:none;border:0;color:var(--brass);padding:4px 0;font-size:12px}
-.gm-goal{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px}
-.gm-goal>span{flex:1}.gm-goal input{width:90px;height:34px}
-.gm-hint{color:var(--muted-dim);font-size:11px;margin-left:6px}
-.gm-sub{font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:14px 0 4px}
-.gm-dlc{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line-soft)}
-.gm-dlc>span:first-child{flex:1;min-width:0}
-.gm-dlc input{width:70px;padding:6px 8px;font-size:13px}
-.gm-dlc .btn.small{padding:4px 9px;font-size:11px}
 .gm-dlcpick{max-height:46vh;overflow:auto;margin:6px 0 4px}
 .gm-dlcp{display:flex;align-items:center;gap:11px;padding:11px 4px;border-bottom:1px solid var(--line-soft);cursor:pointer}
 .gm-dlcp .ck{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--muted);flex:none;display:grid;place-items:center;font-size:14px;line-height:1;color:transparent}
 .gm-dlcp.on .ck{background:var(--brass);border-color:var(--brass);color:#1a1612}
 .gm-dlcp .nm{flex:1;min-width:0;font-size:14px}
 .gm-dlcp .sb{font-size:12px;color:var(--muted);margin-top:2px}
-.gm-acts{margin-top:14px;flex-wrap:wrap}
 .gm-rail{position:fixed;right:1px;top:96px;bottom:92px;width:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font:600 9px "IBM Plex Mono",monospace;color:var(--muted);z-index:30}
 .gm-rail span{cursor:pointer;padding:0 2px}
 .gm-thumb{width:46px;height:64px;flex-shrink:0;border-radius:6px;overflow:hidden;background:var(--bg);border:1px solid var(--line-soft)}
@@ -748,7 +628,6 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .gm-bd-prev{aspect-ratio:2.09/1}
 .gm-hthumb{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--panel2);border:1px solid var(--line)}
 .gm-hthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.gm-hero-info{margin:2px 0 12px;animation:gmFade .25s ease}
 @keyframes gmFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
 /* v2.3.0 — My score */
@@ -829,7 +708,7 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .det-desc{margin-top:12px;font-size:13px;line-height:1.55;color:var(--ink);white-space:pre-line}
 .det-sec{margin-top:12px}
 /* the rating menu gets a fixed height so its question list can scroll on its own */
-.dp-cols{display:grid;grid-template-columns:1.2fr 1.4fr 1fr;gap:10px;margin-top:14px}.dp-col{display:flex;flex-direction:column;gap:6px}.dp-col .btn{padding:8px 0}.dp-val{font:600 18px "IBM Plex Mono",monospace}
+.dp-cols{display:grid;grid-template-columns:1.2fr 1.4fr 1fr;gap:10px;margin-top:14px}.dp-col{display:flex;flex-direction:column;gap:6px}.dp-col .btn{padding:8px 0}
 .dp-wheel{position:relative;max-height:168px;overscroll-behavior:contain}.dp-wheel div{padding:10px 4px;font:600 16px "IBM Plex Mono",monospace}.dp-list{max-height:150px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.dp-list div{padding:9px;text-align:center;cursor:pointer;font-size:14px}.dp-list div.on{background:rgba(217,162,86,.18);color:var(--brass)}
 .dt-row{display:flex;align-items:center;gap:8px;margin-top:8px}.dt-row>span{flex:1;font-size:13px}.dt-row .btn{padding:6px 10px;font-size:12px}
 .ov-hero{display:flex;align-items:center;gap:16px;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--brass-dim);border-radius:var(--radius-lg);padding:16px;margin-bottom:12px;box-shadow:0 0 30px -10px rgba(217,162,86,.35)}
@@ -850,7 +729,6 @@ input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
 .lc-books{position:relative;height:118px}.lc-b{position:absolute;top:0;width:78px;aspect-ratio:2/3;border-radius:5px;overflow:hidden;background:var(--panel2);border:1px solid var(--line);box-shadow:4px 0 10px rgba(0,0,0,.55)}.lc-b img{width:100%;height:100%;object-fit:cover;display:block}.lc-b span{display:flex;align-items:center;justify-content:center;height:100%;padding:4px;text-align:center;font-size:9px;color:var(--muted)}.lc-empty{color:var(--muted-dim);font-size:12px;padding:30px 0}
 .lc-name{margin-top:10px;font-size:16px;line-height:1.2}.lc-r{display:flex;flex-direction:column;justify-content:center;text-align:right}.lc-n{font-size:40px;line-height:1;color:var(--lc)}.lc-s{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}.lc-m{font-size:11.5px;color:var(--muted);margin-top:3px}
 .ls-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}.ls-name{font-size:21px}.ls-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.ls-stats>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.ls-stats b{display:block;font:600 17px "IBM Plex Mono",monospace}.ls-stats span{font-size:9.5px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
-.arc-rank{position:absolute;top:3px;left:3px;z-index:3;min-width:18px;padding:1px 5px;border-radius:5px;background:rgba(8,12,10,.88);border:1px solid var(--brass);color:var(--brass);font:600 10px "IBM Plex Mono",monospace;text-align:center}
 
 /* v2.6.1 */
 html,body,#app{overflow-anchor:none}
@@ -862,15 +740,6 @@ body.det-lock{overflow:hidden}
 .modal .sheet{overscroll-behavior:contain}
 .arc-mini{container-type:inline-size}
 .arc-mini .pinfo{margin-top:5px;text-align:center}
-.arc-mini.t1 .pposter{border-color:#f0cf6b;box-shadow:0 0 0 1px #f0cf6b,0 0 18px 2px rgba(240,207,107,.6)}
-.arc-mini.t2 .pposter{border-color:#d3dae0;box-shadow:0 0 0 1px #d3dae0,0 0 14px 1px rgba(211,218,224,.45)}
-.arc-mini.t3 .pposter{border-color:#d1925a;box-shadow:0 0 0 1px #d1925a,0 0 14px 1px rgba(209,146,90,.45)}
-.arc-mini.t4 .pposter{border-color:var(--brass);box-shadow:0 0 10px -1px rgba(217,162,86,.4)}
-.arc-mini.t1 .pinfo{background:linear-gradient(135deg,#f0cf6b,#c9962f);border-color:#f0cf6b;color:#241703;font-weight:600}
-.arc-mini.t2 .pinfo{background:linear-gradient(135deg,#e4e9ed,#a9b3bb);border-color:#d3dae0;color:#1a2024;font-weight:600}
-.arc-mini.t3 .pinfo{background:linear-gradient(135deg,#e0a672,#a8672f);border-color:#d1925a;color:#231205;font-weight:600}
-.arc-mini.t4 .pinfo{border-color:var(--brass);color:var(--brass);font-weight:600}
-.arc-mini.t1 .pposter::after,.arc-mini.t2 .pposter::after,.arc-mini.t3 .pposter::after,.arc-mini.t4 .pposter::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.28) 50%,transparent 62%);background-size:250% 100%;animation:arcShine 3.4s ease-in-out infinite}
 @keyframes arcShine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
 @media (prefers-reduced-motion:reduce){.arc-mini .pposter::after{animation:none!important}}
 /* v2.7.0 */
@@ -878,7 +747,6 @@ body.det-lock{overflow:hidden}
 @keyframes arcFade{from{opacity:0}to{opacity:1}}
 .arc-shelf.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
 .arc-shelf.top{padding:12px 8px 6px;border-radius:18px;border:1px solid rgba(240,207,107,.28);background:radial-gradient(120% 60% at 50% 0%,rgba(240,207,107,.12),transparent 60%),linear-gradient(180deg,rgba(24,32,25,.9),rgba(13,19,16,.6));box-shadow:0 0 34px -14px rgba(240,207,107,.45)}
-.arc-shelf.top .arc-mini:not(.t1):not(.t2):not(.t3):not(.t4) .pinfo{border-color:rgba(240,207,107,.35);color:#e6c86f;font-weight:600}
 .ls-name.gold{background:linear-gradient(90deg,#f6dc86,#d9a256 50%,#f6dc86);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em}
 .top-sub{margin:-4px 2px 12px;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#c9a54a}
 .lc.gold{border-color:rgba(240,207,107,.5);box-shadow:0 0 28px -10px rgba(240,207,107,.5)}
@@ -1049,7 +917,6 @@ body.gpg-lock{overflow:hidden}
 .gpg-sub{margin:12px 0 2px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-dim)}
 .gpg-sub:first-child{margin-top:0}
 .gpg-note{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--ink)}
-.gpg-btns{margin-top:12px}
 .gpg-kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
 .gpg-kv:last-child{border-bottom:0}
 .gpg-kv span{color:var(--muted)}.gpg-kv b{font-weight:600;text-align:right}
@@ -1099,11 +966,10 @@ body.gpg-lock{overflow:hidden}
 .gpg-strip .dlcp-i img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;cursor:pointer;z-index:1}
 .dlcp-i span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font:500 10.5px "Fraunces",serif;color:var(--muted)}
 .dlcp-l{margin-top:5px;font-size:10.5px;line-height:1.25;color:var(--muted);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dlcp-r{position:absolute;top:4px;right:4px;z-index:2;min-width:26px;padding:2px 5px;border-radius:7px;background:var(--rcbg,#222);border:1px solid var(--rcbd,#444);text-align:center}
-.dlcp-r b{font:700 12px/1.2 "IBM Plex Mono",monospace;color:var(--rcx,#fff)}
+.dlcp-r{position:absolute;top:4px;right:4px;z-index:2;min-width:20px;padding:1px 4px;border-radius:6px;background:#0c120f;border:1px solid var(--rc,var(--rcbd,#444));text-align:center;opacity:1}
+.dlcp-r b{font:700 10.5px/1.25 "IBM Plex Mono",monospace;color:var(--rcx,#fff)}
 .dlcp-ok{position:absolute;top:4px;left:4px;z-index:2;width:17px;height:17px;border-radius:50%;background:#58b774;color:#08140c;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .dlcp-s{position:absolute;left:4px;bottom:4px;z-index:2;padding:1px 5px;border-radius:5px;background:rgba(10,14,12,.85);border:1px solid var(--brass);color:var(--brass);font:700 8px "IBM Plex Mono",monospace;letter-spacing:.06em}
-.dlcp.fin .dlcp-i img{opacity:.72}
 .dlc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-height:56vh;overflow:auto;overscroll-behavior:contain;margin:10px 0 4px;padding:2px}
 .dlcm{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dlcm-p{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#161d19;border:1px solid var(--line)}
@@ -1130,15 +996,12 @@ body.gpg-lock{overflow:hidden}
 .mpg.show{display:block}
 .mpg-in{max-width:720px;margin:0 auto;padding-bottom:calc(46px + env(safe-area-inset-bottom,0px))}
 .mpg-dim{color:var(--muted)}
-.mpg-sub{font-size:11.5px}
 .mpg-hero{position:relative;height:clamp(340px,100vw,520px);background:#0b0e0c;overflow:hidden;cursor:pointer}
 .mpg-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mpg-hero>img.ph{filter:blur(22px) brightness(.7);transform:scale(1.25)}
 .mpg-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 85% at 50% 36%,transparent 42%,rgba(4,7,5,.6) 100%)}
 .mpg-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,10,.65) 0,rgba(8,12,10,0) 24%,rgba(13,19,16,0) 36%,rgba(13,19,16,.8) 74%,var(--bg) 100%)}
 .mpg-bar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0}
-.mpg-play{position:absolute;z-index:3;left:50%;top:36%;transform:translate(-50%,-50%);width:68px;height:68px;padding:0 0 0 5px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(10,14,12,.36);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45)}
-.mpg-play:active{transform:translate(-50%,-50%) scale(.94)}
 .mpg-card{position:absolute;z-index:2;left:0;right:0;bottom:14px;text-align:center;padding:0 22px}
 .mpg-eyebrow{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.07em;color:rgba(238,241,236,.84);text-transform:uppercase}
 .mpg-eyebrow i{font-style:normal;opacity:.55}
@@ -1156,7 +1019,6 @@ body.gpg-lock{overflow:hidden}
 .mpg-genres+.mpg-crow{margin-top:0}
 .mpg-crow span{display:block;font:500 9.5px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dim)}
 .mpg-crow b{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;font-weight:600;color:var(--ink)}
-.mpg-rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px;padding:24px 10px 0}
 .mpg-ring{text-align:center;-webkit-tap-highlight-color:transparent}
 .mpg-ring[role=button]{cursor:pointer}
 .mpg-rw{position:relative;width:100%;max-width:66px;margin:0 auto}
@@ -1173,12 +1035,6 @@ body.gpg-lock{overflow:hidden}
 .mpg-ring.empty b{color:var(--muted-dim);font-size:20px}
 .mpg-ring.empty span{color:var(--muted)}
 .mpg-ring:active[role=button] .mpg-rw{transform:scale(.95)}
-.mpg-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;margin-top:22px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;background:rgba(13,19,16,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.mpg-nb{flex:none;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;line-height:1;cursor:pointer}
-.mpg-nchips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.mpg-nchips::-webkit-scrollbar{display:none}
-.mpg-nchips button{flex:none;font:600 12px "Inter",system-ui,sans-serif;color:var(--muted);background:transparent;border:1px solid transparent;border-radius:999px;padding:7px 12px;cursor:pointer}
-.mpg-nchips button:active{color:var(--ink);border-color:var(--line)}
 .mpg-sec{margin:28px 16px 0;scroll-margin-top:calc(58px + env(safe-area-inset-top,0px))}
 .mpg-h{display:flex;align-items:baseline;gap:9px;margin:0 0 13px;font:600 19px "Fraunces",serif;color:var(--ink)}
 .mpg-h::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--rust);align-self:center;flex:none}
@@ -1230,11 +1086,15 @@ body.gpg-lock{overflow:hidden}
 .gpg-lbt .mpg-lbr{display:flex;gap:8px;align-items:center}
 .gpg-lbt .mpg-lbr a{text-decoration:none}
 
+/* v3.3.2 — backdrop menu: just the images, 60% of the screen height, tap an image to save, tap outside to close */
+#bdModal .sheet{height:60vh;max-height:60vh;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0}
+#bdModal{padding:0;align-items:flex-end}
+#bdBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#bdBody>.bd-grid{max-height:none;margin-top:0}
 /* v3.3.1 — movie page: 16:9 hero with the title card under it, two wide score tiles, director in the cast strip, buttons per book */
 .mpg-hero{height:auto;aspect-ratio:16/9}
-.mpg-hero::before{background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(4,7,5,.45) 100%)}
-.mpg-hero::after{background:linear-gradient(180deg,rgba(8,12,10,.6) 0,rgba(8,12,10,0) 30%,rgba(13,19,16,0) 78%,rgba(13,19,16,.55) 100%)}
-.mpg-play{top:50%;width:60px;height:60px;font-size:21px}
+.mpg-hero::before{display:none}
+.mpg-hero::after{background:linear-gradient(180deg,rgba(8,12,10,.5) 0,rgba(8,12,10,0) 26%),linear-gradient(0deg,var(--bg) 0,rgba(13,19,16,0) 11%)}
 .mpg-card{position:static;padding:16px 20px 0;text-align:center}
 .mpg-eyebrow{color:var(--muted)}
 .mpg-cert{border-color:var(--muted);color:var(--ink)}
@@ -1255,7 +1115,7 @@ body.gpg-lock{overflow:hidden}
 .mpg-sc.my .mpg-sct span{color:var(--brass)}
 .mpg-sc.empty .bg{stroke-dasharray:3 4}
 .mpg-sc.empty .mpg-rw b{color:var(--muted-dim);font-size:19px}
-.mpg-sc.imdb .mpg-sct span{color:#f5c518}
+.mpg-sc.imdb .mpg-sct span{color:var(--ink)}
 .gpg-lb.mpg-scm{background:rgba(0,0,0,.62)}
 .mpg-scw{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:18px}
 .mpg-scs{width:100%;max-width:380px;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 8px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
@@ -1273,7 +1133,6 @@ body.gpg-lock{overflow:hidden}
 .mpg-act.two{grid-template-columns:1fr 1fr}
 .mpg-act.three{grid-template-columns:1fr 1fr auto}
 .mpg-act.two .btn.danger,.mpg-act.three .btn.danger{background:#c0392f;border-color:#c0392f;color:#fff}
-.mpg-nav{display:none}
 </style>
 </head>
 <body>
@@ -1441,16 +1300,9 @@ body.gpg-lock{overflow:hidden}
 
 
 <!-- v1.10.0 — change a show's banner image -->
-<div class="modal" id="bdModal">
+<div class="modal" id="bdModal" onclick="if(event.target===this){ closeModal('bdModal'); bdCtx = null; }">
   <div class="sheet">
-    <h2 class="serif">Banner image</h2>
-    <div class="hint">Pick an image, then slide to choose which part the banner shows.</div>
     <div id="bdBody"></div>
-    <div class="actions">
-      <button class="btn" onclick="closeModal('bdModal')">Cancel</button>
-      <button class="btn brass" onclick="bdSave()">Save</button>
-    </div>
-    <div class="tmdb-credit">Images from TMDB.</div>
   </div>
 </div>
 
@@ -1536,7 +1388,7 @@ body.gpg-lock{overflow:hidden}
 /* ===== CODEMAP — notes for Claude, not for humans =====
 FILE: one index.html = <style> (versioned blocks "/* v2.x.x") · HTML shell + modals (xxxModal / xxxBody ids) · this classic script block (inline onclick needs globals) · the module script block at the end (Firebase; reaches the app only via window.__cloud* / window.__fs2).
 FIND: grep -n "// §" index.html lists every section; the list below gives each section's top-level names (functions, consts). Edit by name, never by line number.
-STATE (v3.0.0: a season is a calendar YEAR; S.goals = marathon lists): S = {games,movies,tv,anime (Season book), library:{cat:[]}, vault:{cat:[]} (Archive book), archive:[] (old season records), settings, sessionLog, seasonStart}. mode = "season"|"library"|"archive"; ALL_CATS / LIB_CATS = the 4 categories. Item defaults live in normalizeState.
+STATE (v3.0.0: a season is a calendar YEAR; S.goals = marathon lists): S = {games,movies,tv,anime (Season book), library:{cat:[]}, vault:{cat:[]} (Archive book), archive:[] (old season records), settings, sessionLog, seasonStart}. mode = "season"|"library"|"archive"; ALL_CATS /  = the 4 categories. Item defaults live in normalizeState.
 FLOW: persist() = stamp dates + save + cloud push + render(); render() -> renderCore() -> per-mode renderer. A re-render rebuilds #app, so open/closed state lives in JS vars (libOpenMovie, tvOpen, gmOpen, arcOpen, ...), never in the DOM. FLIP animation = elements with data-pid.
 GOTCHA: top-level let/const declared later in the file are not usable by code that runs at load (ensureSeason/performRollover run before most of the file). Keep load-time paths free of them.
 LAUNCHER: users/{uid}/launcherPlaytime/{igdbId} = {playedHours, src, updatedAt} shared running total (Expedition sets, launcher adds); users/{uid}/targets/{igdbId} written by buildTargets (launcher reads only).
@@ -1546,26 +1398,26 @@ DLC (v3.2.0): see §DLC. The cover wall no longer expands: gmToggle(id) opens th
 SEASON METER (v3.1.2): sfMeterHtml({cat,played,goal,top,bot}) = one bar in the page colour (games/movies/shows), 3 numbers above + 3 below; shows take the hero's colour (anime pink, show blue).
 V3.2.1 (fix update): DLC are covers of their own in the Library (dlcLibraryItems -> libBook in Library mode; dlcAsGame(g,d,true) sets _lib) and in the Archive list "Played DLCs" (dlcArcItems, ARC_LISTS.games "dlc"; arcMini routes a _dlc cover to gmToggle). A DLC is in Season when dlcLive(g,d): d.inSeason, or its game is in Season and d.pin !== "library" (d.pin = "library" = this one DLC stays in the Library); dlcInLibrary = unfinished, not abandoned, not live. dlcMove / dlcAbandon / dlcRestore. DLC can be abandoned (d.abandoned, d.abandonGoal). dlcSync no longer holds an Archive game back: a finished game stays in the Archive, isSeasonItemDone(games) ignores DLC, old dlcHold games go home. DLC page: dlcParentSec (the game), gpgRow/gpgActRow button rows. Target editing: tgtEdit(gid,did) + #tgtModal (tgtSave/tgtReset). Archive game page: play-through column = arcLogPt (logMode "pt": only play-through steps + dates), Played = gmPlayEdit, last played = nothing. appConfirm({title,text,ok,danger},fn) + #cfmModal replace the browser confirm() for remove/abandon/delete asks (removeGame, arcRemove, dlcRemove take an optional after callback). abandonItem(cat,id,pre) asks, abandonDo does it (a Library game that is dropped moves to the Archive's abandoned list). The Season game hero has no bottom link row any more (Details page has the buttons).
 V3.2.2 (fix update): arcEvents gives a game dated only by lastActive its own entry even when its DLC have dates (was: game missing from the Years list and Season); DLC events carry {d}; yrData D.dlc + renderYears "DLCs" section (yr-ab yr-dlc) between finished and abandoned, covers from dlcArcObj(g,d). Fallback title span behind covers hidden by CSS :has(img) (dimmed .dlcp.fin covers showed it through). DLC own backdrop: d.backdropId/backdropY/backdropCustom/bdChecked, dlcAsGame/dlcArcObj use it with the game's as fallback; gpgHtml for a DLC page: saved -> its own core artworks/screenshots -> game's (_pbd); gpgBackdrop -> gmBackdrop(id, did) edits the DLC. DLC release dates: dlcStoreInfo (first_release_date, else the earliest release_dates), dlcBackfill (40 ids per IGDB call, once per DLC via bdChecked), also from gpgFetch core/rel and dlcListLoad. libRemainingMin / goalMinutes no longer add a game's DLC (DLC are covers of their own); Library stats count DLC covers. dlcDatesFix (runs once on first render, undo map localStorage expedition-pre322): finished DLC marked on the same day with the game finished 60+ days earlier get an estimated date (genDate); dpSave kind dlc sets dateSet; the DLC page finished tile edits the date (dlcDateEdit, dpFind).
+v3.3.2: backdrop picker = grid only (60% sheet, tap saves); Global score = mpgGlobal (IMDb/Letterboxd/TMDB/Trakt weighted by votes); Library games DLC filter = FLT_STORE.games.dlc; unused functions/CSS audited and removed (re-run an "only mentioned once" scan next time).
 MOVIE PAGE (v3.3.0): §MOVIE-PAGE. Tapping an Archive movie poster (shelf, Top 100 / lists, Years: arcMini) calls mpgOpen(id) at once; no Log/Details/Remove cell and no FLIP (movie minis have no data-pid; arcToggle is now only used by shows). Page = #mpgPage (own scroll, history state {mpg:1}, mpgStack for movie → movie via mpgGo, popstate in the module, mpgSkipUntil like gpgSkipUntil). Data: mpgFetch(it) → mpgCache[tmdbId] = {tm (one TMDB call with append_to_response), mdb (MDBList raw), omdb (cached 30 days in localStorage expedition-omdb-movies-v1), col (collection)}; nothing is stored on the movie except fresher MDBList scores (mpgSaveScores → applyMdbRatings). mpgHtml(it) draws everything; mpgPaint is called from render(). Region for where-to-watch/release dates/age rating = mpgReg() (localStorage expedition-mpg-region, default TR). Viewer for videos/images = #mpgLb (history state {mpgLb:1}); strips reuse gpgStripW/gpgStripTouch.
 MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/records from every load path (storage, import, backup restore, cloud); c2PushOnce deletes leftover manga cloud docs quietly.
  §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
-     uid, esc, KEY, VER_KEY, APP_VERSION, LIB_CATS, CAT, SERIES_ICON_SVG, ICON_SVG, ALL_CATS, iconBadge, $, setVisible, nameClipSpacer, nameFlowRoot, fmtN, fmtHM, NAMED_LIST_CATS, normalizeNamedList
+     uid, esc, KEY, VER_KEY, APP_VERSION, CAT, ICON_SVG, ALL_CATS, iconBadge, $, fmtN, fmtHM, NAMED_LIST_CATS, normalizeNamedList
  §FINISH-DATES — finishedDate / finishedYear stamping (finWalk)
      finWalk, finDateNow, finGameDone, finMovieDone, finGroupDone, finEachItem, stampRun, finishDatesUpgrade, stampFinishDates
  §STATE — normalizeState (item defaults, migration), load, S, Season/Library/Archive containers
      normGoals
  §SHOWS-ONE — v3.0.5 one record per show. Library = every season of it (✓ finished, ▶ in Season), Season = the ones you moved there,
-     S, showsReconcile, load, showsFixMsg, showKeyOf, showGrpNum, showGrpName, showFin, showPieces, showAllGroups, showOwnerOf, showsYearDone, normalizeState, activeTab, editId, mode, libTab, modalTarget, libSearchQ, arrFor, todayStr, toISODate, quarterStartFor, quarterEndFor, yearStartFor, yearEndFor, seasonLabel, seasonLabelDedup, quarterLabel, quarterLabelDedup, allDlcCleared
+     S, showsReconcile, load, showsFixMsg, showKeyOf, showGrpNum, showGrpName, showFin, showPieces, showAllGroups, showOwnerOf, showsYearDone, normalizeState, activeTab, mode, libTab, libSearchQ, arrFor, todayStr, toISODate, quarterStartFor, yearStartFor, yearEndFor, seasonLabel, seasonLabelDedup, quarterLabel, allDlcCleared
  §SEASON-ROLLOVER — quarter maths, seasonSnapshot, performRollover, ensureSeason, persist, stateSave, logAction, touchItem
      seasonSnapshot, performRollover, ensureSeason, persist, stateSave, logAction, touchItem, groupRangeLabel, splitSimple, splitEpisodicForRollover, verCmp, stateWarned, adoptStored, seedLastActive, byActive, closeModal, daysLeft, seasonLengthDays
  §MINUTES — per-category minute helpers, totals, scrub of finished meta
      gameMin, dlcMin, movieMin, episodicMin, MIN_FN, isSeasonItemDone, scrubFinishedMeta, scrubFinishedSeasonItems, categoryTotals, categoryTotalsBase, movieExtraMin, goalsSync, combinedTotals, toast
  §ABANDON-MOVE — abandon/restore, moveItem + partial moves (split/merge of seasons, arcs)
-     moveItem, describeAbandon, abandonItem, restoreItem, moveModalCtx, openMoveModal, confirmMove, splitAndMoveEpisodic, mergeIntoSibling, removeGeneric, abandonedCard
- §TABS-MODES — switchTab/switchMode/switchLibTab, tab bar
+     moveItem, describeAbandon, abandonItem, restoreItem, moveModalCtx, openMoveModal, confirmMove, splitAndMoveEpisodic, mergeIntoSibling, §TABS-MODES — switchTab/switchMode/switchLibTab, tab bar
      switchTab, switchMode, switchLibTab, TAB_ORDER, playPageTransition, renderModeToggle, renderTabBar
  §SEASON-OPS — Season-side ops: games (finish, remove), movies, episodic remove
-     finishGameEarly, expandGoalIfNeeded, finishDlcEarly, removeGame, dlcCleared, combinedGamePct, removeMovie, markWatched, removeEpisodic
+     finishGameEarly, expandGoalIfNeeded, removeGame, dlcCleared, markWatched, removeEpisodic
  §TMDB — MediaDB providers (tmdb), TMDB search/add modal, key forms, match tool, settings html for keys
      MediaDB, TMDB_BASE, TMDB_IMG, TMDB_CREDIT, tmdbNormalize, tmdbCtx, tmdbResults, matchCtx, tmdbKeyFormHtml, saveTmdbKey, tmdbSettingsHtml, mdbSettingsHtml, clearTmdbKey, omdbKey, omdbSettingsHtml, saveOmdbKey, clearOmdbKey, refreshTmdbModals, accountBodyHtml, retryKeyEntry, renderTmdbModal, renderMatchModal, tmdbErrorHtml, tmdbResultHtml, openTmdbSearch, tmdbQueryChanged, runTmdbSearch, ownedWhere, normTitle, tmdbOwned, ownedFind, ownedTappable, ownedTap, ownedLabel, tmdbPick, tmdbAddDirect, unlinkedQueue, applyTmdbToItem, openMatchModal, matchItemFor, matchCurrent, matchAuto, matchSearch, matchSkip, matchNotFound, matchReview, matchPick
  §SESSION-MODAL — movie session log modal
@@ -1577,13 +1429,12 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
  §DAILY-BACKUP — IndexedDB daily backup (bk*)
      BK_DB, bkInfo, bkOpen, bkGet, bkPut, bkCount, bkPaint, bkRun, bkRestore, bkHtml, openAccountModal
  §SORT-SEASON — old season sorting helpers
-     setSort, splitSorted, sortDropdown
+     splitSorted, 
  §SEASON-OVERVIEW — statbar, Overview page, archive (season record) cards
-     statbar, activeDlcCount, paceBoxHtml, archiveDetailHtml, toggleArchiveExpand, currentSeasonCardHtml, archiveCardHtml
- §SEASON-GAMES — Season games page (hero, wall)
-     GHERO_KEY, gmDone, pickGameHero, sfMeterHtml, seasonGamesHeader, gmTagText, gmHeroOpenId, gmHeroToggle, gmHeroHtml, gmSeasonFinish, gmSeasonToLibrary, gmSeasonAbandon, gmSeasonRemove, gmRestore, gmDlcFinish, renderGames
+     statbar, §SEASON-GAMES — Season games page (hero, wall)
+     GHERO_KEY, gmDone, pickGameHero, sfMeterHtml, seasonGamesHeader, gmTagText, gmHeroOpenId, gmHeroToggle, gmHeroHtml, gmSeasonFinish, gmRestore, renderGames
  §SEASON-MOVIES — Season movies page (hero, shelf)
-     HERO_KEY, pickMovieHero, seasonMoviesHeader, heroLoading, heroLoad, heroEntry, heroTagText, movieHeroHtml, pdSfMove, pdSfRemove, heroFill, miniPosterCard, pdSfWatched, pdSfLog, pdSfRestore, pdSfAbandon, renderMovies, seasonNothingLeft, renderEpisodicTab
+     HERO_KEY, pickMovieHero, seasonMoviesHeader, heroLoading, heroLoad, heroEntry, heroTagText, movieHeroHtml, pdSfMove, pdSfRemove, heroFill, pdSfWatched, pdSfLog, pdSfAbandon, renderMovies, seasonNothingLeft, renderEpisodicTab
  §ADD-FAB — v2.8.0 the page's "+ Add …" button is shown as one floating button above the tab bar
      addFabSrc, updateAddFab, addFabGo
  §RENDER — render(), renderCore(), restoreScroll
@@ -1591,9 +1442,9 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
  §LIBRARY-BOOK — itemMinutes, libRemainingMin, movie poster cards + detail block, rating colours, posterGridHtml
      itemMinutes, libRemainingMin, posterGridHtml, fmtHrMin, libraryOpenFn, posterSeen, movieInfoText, posterImgHtml, ratingClass, moviePosterCard, movieDetailBlock, btnH
  §IGDB-GAMES — IGDB api, add game, DLC, Data menu, cover wall (gm*), rating/OpenCritic (oc*), backdrop picker
-     igdbBase, igdbLast, igdbApi, igdbErr, igdbImg, igdbQ, gmNorm, GM_MONTHS, gmFmtDate, igdbDateParts, igdbSearch, gmKind, igdbSeries, igdbGameData, igdbApply, igdbSettingsHtml, saveIgdbProxy, clearIgdbProxy, gmAllGames, gmHave, gmTimer, gmAddTarget, gmAdd, openGameSearch, gmTyped, gmRunSearch, gmPick, gmHoursOk, gmDlcNext, igdbDlcs, gmDlcCtx, gmDlcRender, gmDataRender, gmDlcToggle, gmDlcAll, gmDlcSkip, gmDlcDone, gmDlcScan, gmDlcRowHtml, gmDlcGoalSave, gmDlcGoalStart, gmDlcRemove, gmBatch, gmSkipped, gmUnmatched, openGameDataModal, gmMatchRun, gmPendPick, gmPendSkip, gmOpen, gmBegin, gmEnd, gmReset, gmMore, gmFb, gmAnchor, gmPlate, gmCellHtml, gmBackdropHtml, gmInfoHtml
+     igdbBase, igdbLast, igdbApi, igdbErr, igdbImg, igdbQ, gmNorm, GM_MONTHS, gmFmtDate, igdbDateParts, igdbSearch, gmKind, igdbSeries, igdbGameData, igdbApply, igdbSettingsHtml, saveIgdbProxy, clearIgdbProxy, gmAllGames, gmHave, gmTimer, gmAddTarget, gmAdd, openGameSearch, gmTyped, gmRunSearch, gmPick, gmHoursOk, gmDlcNext, igdbDlcs, gmDlcCtx, gmDlcRender, gmDataRender, gmDlcToggle, gmDlcAll, gmDlcSkip, gmDlcDone, gmDlcScan, gmBatch, gmSkipped, gmUnmatched, gmMatchRun, gmPendPick, gmPendSkip, gmOpen, gmReset, gmFb, gmAnchor, gmPlate, gmCellHtml, gmBackdropHtml, gmInfoHtml
  §VIEW-FIELD — scroll/animation helpers: vf, gmHold, vfFollow, gm open/close animation
-     vf, gmHold, vfFollow, gmPad, GM_FOLLOW, vfCenterY, gmSetPad, vfSettle, gmStopScroll, gmScrollTo, vfRect, GM_ROOM, gmItemIds, gmBlockHtml, gmBackdrop, gmWallHtml, gmWallEl, gmRects, gmFlip, gmGhost, gmOpenAnim, gmCloseAnim, gmSwitch, gmToggle, gmLibraryHtml, gmJump, gmToggleMore, gmGoalStart, gmGoalSave, gmMove, gmRemove, gmRate, gmRateId, GM_SRC_LABEL, gmIsGame, gmScores, gmRatingInfo, gmSyncRating, gmRateTag, gmRateRender, gmRatePick, gmRateMeta, ocBase, OC_DAY_KEY, ocLast, ocToday, ocSearchesToday, ocCountSearch, ocApi, ocErr, ocScoreOf, ocFindId, ocFetchGame, OC_RETRY_NONE, ocWants, ocQueue, ocPaint, ocSaveLater, ocBackfill, gmOcRefetch, ocSettingsHtml, saveOcProxy, clearOcProxy, gmBdCtx, gmBdRender, gmBdPick, gmBdSetY, gmBdSave
+     vf, gmHold, vfFollow, gmPad, GM_FOLLOW, vfCenterY, gmSetPad, vfSettle, gmStopScroll, gmScrollTo, vfRect, gmItemIds, gmBlockHtml, gmBackdrop, gmWallHtml, gmRects, gmFlip, gmGhost, gmOpenAnim, gmCloseAnim, gmSwitch, gmToggle, gmLibraryHtml, gmJump, gmRate, gmRateId, GM_SRC_LABEL, gmIsGame, gmScores, gmRatingInfo, gmSyncRating, gmRateRender, gmRatePick, gmRateMeta, ocBase, OC_DAY_KEY, ocLast, ocToday, ocSearchesToday, ocCountSearch, ocApi, ocErr, ocScoreOf, ocFindId, ocFetchGame, OC_RETRY_NONE, ocWants, ocQueue, ocPaint, ocSaveLater, ocBackfill, ocSettingsHtml, saveOcProxy, clearOcProxy, gmBdCtx, gmBdRender, gmBdPick, gmBdSetY, gmBdSave
  §LIBRARY-LIST — libraryList (dispatch per category + archive shelf)
      libraryList
  §POSTER-DETAIL — pdToggle, FLIP animation (pdCaptureRects/pdPlayFlip), TMDB extras cache (pdCache)
@@ -1603,33 +1454,32 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
  §RATINGS-MDB — MDBList scores, ratingFor/itemRating, ratings tool
      ratingFor, itemRating, MDB_LABELS, mdbLabel, autoRating, globalRatingSrc, ratingHidden, rateBadge, applyMdbRatings, mdbFetchItem, mdbAutoFetch, mdbErrorText, saveMdbKey, clearMdbKey, rtRun, rtQueue, openRatingsModal, renderRatingsModal, rtStop, rtStart
  §RATING-MENU — pick which site score a title shows
-     ratingEditId, allRated, titleById, isTvItem, ratingSourceKeys, ratingChipsHtml, ratingPick, openRatingMenu
+     ratingEditId, titleById, isTvItem, ratingSourceKeys, ratingChipsHtml, ratingPick, openRatingMenu
  §SORT-MENU — SORT_CTX, sort modal
-     SORT_CTX, SORT_OPTS, SORT_DIR_LABELS, SORT_ICON, DATA_ICON, sfSort, sfSortDir, libSortKey, sortCtxName, sortBtnHtml, openSortMenu, renderSortModal, sortPick, sortDirPick
+     SORT_CTX, SORT_OPTS, SORT_DIR_LABELS, SORT_ICON, sfSort, sfSortDir, libSortKey, sortCtxName, sortBtnHtml, openSortMenu, renderSortModal, sortPick, sortDirPick
  §DATA-MENU — Data modal for movies/shows
-     dataCat, dataCount, openDataModal, renderDataModal, dataGo
+     dataCat, renderDataModal, dataGo
  §SETTINGS — settings + API keys modal
-     ratingSrcOptions, settingsBodyHtml, setGlobalRatingSrc, openApiModal, apiBodyHtml, openSettingsModal
+     settingsBodyHtml, openApiModal, apiBodyHtml, openSettingsModal
  §TV-LIBRARY — TV/anime Library banner cards, episode cache (t:<tmdbId>), tvFetchAll, banner picker
-     tvFetchAll, SHOW_CATS, isShowCat, allShows, libCatOf, nounFor, GENERIC_SEASON, tmdbSeasonAired, tmdbGroups, groupTypeFor, groupsWord, grpNum, tvOpen, tvInflight, TV_STALE_MS, sleep, tvEntry, tvItemsFor, tvNeedsFetch, tvEpScore, tvSeasonAvg, applyTvRatings, omdbSeason, tvMapEpisodes, tvEpAt, tvHeal, tvHealTried, tvSeasonRows, tvRefetchTried, tvEnsure, tvEnsureBackdrops, tvQueue, tvBatchStart, tvSyncSeasons, tvBodies, tvChip, tvOpenHeight, tvCard, tvToggle, tvBodyHtml, tvStampDirty, tvSeasonsHtml, tvPickSeason, tvSeasonWatched, tvSeasonRemove, openBackdropPicker, tvMove, tvRemove, bdCtx, renderBdModal, bdLoadImages, bdPick, bdSetY, bdSave
+     tvFetchAll, SHOW_CATS, isShowCat, allShows, libCatOf, nounFor, GENERIC_SEASON, tmdbSeasonAired, tmdbGroups, groupTypeFor, groupsWord, grpNum, tvOpen, tvInflight, TV_STALE_MS, sleep, tvEntry, tvItemsFor, tvNeedsFetch, tvEpScore, tvSeasonAvg, applyTvRatings, omdbSeason, tvMapEpisodes, tvEpAt, tvHeal, tvHealTried, tvSeasonRows, tvRefetchTried, tvEnsure, tvEnsureBackdrops, tvQueue, tvBatchStart, tvSyncSeasons, tvBodies, tvChip, tvOpenHeight, tvCard, tvToggle, tvBodyHtml, tvStampDirty, tvSeasonsHtml, tvPickSeason, tvSeasonWatched, tvSeasonRemove, openBackdropPicker, tvMove, tvRemove, bdCtx, renderBdModal, bdLoadImages, bdPick, bdSave
  §SEASON-TV — Season TV/anime page (sx*)
-     sxDoneOpen, sxInit, sxEnsured, sxPickShow, sxSeasonsLabel, sxHeaderHtml, sxNextGid, sxBandHtml, sxToggle, sxToggleShow, sxHeroHtml, sxWatched, sxTilesHtml, sxTap, sxSeasonCard, sxToLibrary, sxToggleSeason, sxDoneRow, sxToggleDone, sxClearedEntries, sxClearedHtml, sxShelfToggle, sxShowHtml, sxWholeToLibrary, showCatOf, renderSeasonTv, sxEnsureData
+     sxDoneOpen, sxInit, sxEnsured, sxPickShow, sxSeasonsLabel, sxHeaderHtml, sxNextGid, sxBandHtml, sxToggle, sxToggleShow, sxHeroHtml, sxWatched, sxTilesHtml, sxTap, sxSeasonCard, sxToLibrary, sxToggleSeason, sxToggleDone, sxShelfToggle, sxShowHtml, sxWholeToLibrary, showCatOf, renderSeasonTv, sxEnsureData
  §FILTER — Library/Archive filter (movies, games): sliders, FLT_STORE
      FLT_STORE, FLT_BLANK, FLT_KEY, fltSave, fltLoad, fltCat, fltCtx, fltStore, fltDefs, fltValues, gmUpcoming, gmDateKey, gmNextSet, libFilterCount, libFilterPass, fltSectionHtml, fltGamesExtraHtml, fltRelSet, fltSerToggle, fltRelPaint, fltAfterChange, fltUpdateCount, fltPaint, openFilterModal, fltReset, fltIdxAt, fltSet, pdMove, pdRemove, PD_CACHE_KEY, pdCache, pdCacheSave, pdBodies, pdFill, pdLoadExtras
  §LIBRARY-RENDER — libSortValue, libCompare, renderLibraryTab
-     libSort, libSortValue, libCompare, renderLibraryTab, libSortDir, setLibSort, toggleLibSortDir
- §SWIPE-PWA — swipe tabs, service worker, modal backdrop close
+     libSort, libSortValue, libCompare, renderLibraryTab, libSortDir, §SWIPE-PWA — swipe tabs, service worker, modal backdrop close
      movieById, allMovies, posterViewerOpen
  §MY-SCORE — plain number rating (v2.7.0), myrOpen/Save
      myrOpen, myS100, rateMig, myrFind, myrEligible, myrRow, myrCtx, myrGet, myrClear, myrSave
  §ARCHIVE-BOOK — vault helpers: vaultAdd, vaultImport, arc date text, myrCorner
-     vaultAdd, vaultImport, myrCorner, libBook, inVault, MON3, arcDateText, arcYearsText, arcFinShort, arcFinLong, arcDateKey, srchRank, vvT1, vvApply, vvSync, gmLibInfo, seasonRateRow
+     vaultAdd, vaultImport, myrCorner, libBook, inVault, MON3, arcDateText, arcFinShort, arcDateKey, srchRank, vvT1, vvApply, vvSync, gmLibInfo, seasonRateRow
  §ARCHIVE-ADD — split dialog when adding TV/anime to the Archive
      splitCtx, splitOpen, splitRender, splitTap, splitSet, splitOk
  §PLAYTIME — v2.5.0 account playtime is a shared running total: Expedition sets it (Library/Archive), the launcher adds the time it records
      PLAY_SRC, lpSnapReady, gmBaseHours, arcPlays, lpPushMeta, lpOutSave, lpSend, gmPlayInfo, lpSaveCache, lpSending, gmSetPlay, lpForget, gmEnsurePlay, lpMaterialize, playId, gmPlayEdit, gmPlaySave, gmPlayReset
  §LAST-ACTIVE — v2.5.0 "last played/watched/read" = item.lastActive (ms). Archive titles without one get a stable pseudo-random date (hash of the id), lastEst = true
-     ARC_LO, hash01, arcKnownYear, arcGuessTs, arcLastLabel, sortLab, arcMinutes
+     hash01, arcLastLabel, sortLab, arcMinutes
  §ARCHIVE-SHELF — v2.5.0 Archive games + movies: 5 per row; tap a poster → a Log / Details / Remove cell takes its place and the poster slides right
      arcOpen, arcFind, arcImgFb, arcGameImg, arcMini, arcToggle, arcBtns, arcShelfHtml, arcShelfBlock
  §LOG-DETAILS — v2.5.0 Archive Log menu (rating, playtime, play-throughs, last played), Details menu, Remove
@@ -1639,19 +1489,17 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
  §MOVIE-PAGE — v3.3.0 the movie page (Archive movies)
      mpgOpenId, mpgCache, mpgFind, mpgOwn, mpgMdbGet, mpgOmdb, mpgFetch, mpgSaveScores, MPG_SRC, mpgScores, mpgSrcUrl, mpgRing, mpgCert, mpgVideos, mpgImgs, mpgCrew, mpgHtml, mpgPaint, mpgPaintSoon, mpgOpen, mpgGo, mpgPop, mpgCloseNow, mpgClose, mpgBackBtn, mpgBackdrop, mpgReg, setRegion, mpgScoreMenu, mpgToSeason, mpgToLib, mpgTap, mpgRemove, mpgPlay, mpgShot, mpgLbDraw, mpgUseBackdrop
  §ARCHIVE-DATES — v2.5.1 finish dates: it.runs[] (games/movies), group.finishedDate (tv/anime), dlc.finishedDate; it.lastActive = last finish. Generator balances hours across quarters (arcGenFor); only for isGen titles
-     arcGenFor, isGen, ordn, dtTs, tsDt, fmtDt, arcRelTs, arcRuns, arcView, arcPlayedH, arcHours, arcQuarters, arcEvents, grpTs, arcMigrateRuns, arcStampLast, arcRegen, arcDlcDate, playDlc, dlcPlayEdit, dlcDrop, arcDlcFind, arcDlcOnce, arcPlaysSet, regenBtn, arcDatesHtml, dpOpen, arcItemDateRow, grpDateRow, dpCtx, dpRender, dpPick, dpFix, dpStep, dpList, dpSave
+     arcGenFor, isGen, ordn, dtTs, tsDt, fmtDt, arcRelTs, arcRuns, arcView, arcPlayedH, arcHours, arcQuarters, arcEvents, grpTs, arcMigrateRuns, arcStampLast, arcRegen, arcDlcDate, playDlc, dlcPlayEdit, dlcDrop, arcDlcFind, arcDlcOnce, arcPlaysSet, regenBtn, arcDatesHtml, dpOpen, arcItemDateRow, grpDateRow, dpCtx, dpRender, dpPick, dpFix, dpSave
  §ANALYSIS-LISTS — v2.6.0: Season overview, Library + Archive stats pages (tab "stats"), Archive lists (arcList), phone Back button
-     arcList, LIB_TABS, libTabsSync, fmtH, anBar, anCols, anSec, anStat, renderOverview, yrOpen, renderYears, seasonYearCard, yrBooks, yrBest, yrWrap, arcCoverUrl, yrData, YR_TABS, catTot, ovOpenCat, renderLibraryStats, archiveReleaseCard, renderArchiveStats, ARC_LISTS, arcListName, arcListItems, arcListCard, arcListStats, arcListOpen, arcListsPage, arcListHead, arcListClose, arcTopPage, catOfShow, arcPartial, arcShowsPage, logShows, arcGrpPlays, YR_SORTS, yrWrapMap, yrRate, yrVal, yrCmp, yrCard, yrOpenYear, yrClose, yrTab, libStampAdded, lockSync, detBackdrop, gmNet, arcRunH, syncRunHours, arcReplay, arcReplayBtn, mergeReplayDupes, foldReplays
+     arcList, LIB_TABS, libTabsSync, fmtH, anBar, anCols, anSec, anStat, renderOverview, yrOpen, renderYears, seasonYearCard, yrBooks, yrBest, yrWrap, arcCoverUrl, yrData, YR_TABS, catTot, ovOpenCat, renderLibraryStats, archiveReleaseCard, renderArchiveStats, ARC_LISTS, arcListName, arcListItems, arcListCard, arcListStats, arcListOpen, arcListsPage, arcListHead, arcListClose, arcTopPage, arcPartial, arcShowsPage, logShows, arcGrpPlays, YR_SORTS, yrWrapMap, yrRate, yrVal, yrCmp, yrCard, yrOpenYear, yrClose, yrTab, libStampAdded, lockSync, detBackdrop, gmNet, arcRunH, syncRunHours, arcReplay, arcReplayBtn, mergeReplayDupes, foldReplays
  §GOALS — v3.0.0 Goals page (marathon lists of games / movies) in Season and Library; list menu, add-titles menu, drag reorder, move between books
-     GL_KIND, glCol, glA, GL_CHECK, goalOpenId, goalOpen, goalList, goalFind, goalRefRow, goalMinutes, goalPace, goalStats, goalDaysChip, glRing, goalImg, glPoster, goalSave, goalNormOrder, renderGoals, goalNew, goalCard, goalRender, goalClosed, goalPickClosed, goalToggle, goalToggleEdit, goalNameSet, goalNameBlur, goalKind, goalKindState, goalRemove, goalDelete, goalMove, goalRowHtml, goalDrag, goalAddOpen, goalReorder, goalPickRender, goalPickDone, ySyncOnce, yearSync, relBusy, relBackfill, rateSoon, seasonRunsExpand, SHOWS_CHK_KEY, showsLs, showSkip, showsNewBusy, showsCheckNew
+     GL_KIND, glCol, glA, GL_CHECK, goalOpenId, goalOpen, goalList, goalFind, goalRefRow, goalMinutes, goalPace, goalStats, goalDaysChip, glRing, goalImg, glPoster, goalSave, goalNormOrder, renderGoals, goalNew, goalCard, goalRender, goalClosed, goalPickClosed, goalToggle, goalToggleEdit, goalNameSet, goalNameBlur, goalKind, goalKindState, goalRemove, goalDelete, goalMove, goalRowHtml, goalDrag, goalAddOpen, goalReorder, goalPickRender, goalPickDone, ySyncOnce, yearSync, relBusy, relBackfill, rateSoon, SHOWS_CHK_KEY, showsLs, showSkip, showsNewBusy, showsCheckNew
 ===== END CODEMAP ===== */
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.3.1"; // single source of truth for the version tag in the header
-const LIB_CATS = ["games","movies","tv","anime"]; // categories available inside the Library book
+const APP_VERSION = "3.3.2"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
-const SERIES_ICON_SVG = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4c-1.4-1.1-3.2-1.6-5.8-1.6v10.8c2.6 0 4.4.5 5.8 1.6 1.4-1.1 3.2-1.6 5.8-1.6V3.8c-2.6 0-4.4.5-5.8 1.6z"/><path d="M10 5.4v10.8"/></svg>`;
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
   games:   {color:"#4f9e8f", text:"#0c1613", label:"Games"},
@@ -1685,24 +1533,8 @@ const $ = id => document.getElementById(id);
 // v1.7.4 — hide/show a modal field block by id; used to strip the now-
 // irrelevant options (release date, series) out of a Season title's
 // edit menu once it's finished, since that data is auto-scrubbed anyway.
-const setVisible = (id, show) => { const el = $(id); if(el) el.style.display = show ? "" : "none"; };
 const uid = () => Math.random().toString(36).slice(2,9);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-// v1.2.1: v1.2.0 truncated long titles with "…" once a stamp was showing —
-// turns out that hides too much of the name. Instead, float an invisible
-// spacer the size of the stamp(s) at the start of the title text; normal CSS
-// float-wrap makes the text flow around it for the first line or so, then use
-// the full width once it clears the stamp's height. display:flow-root on the
-// title keeps that float from bleeding into the meta line underneath it.
-// Active items with no stamp yet are untouched — plain full-width wrapping.
-function nameClipSpacer(done, dlcStamp){
-  if(!done) return "";
-  const w = dlcStamp ? 108 : 58;
-  return `<span style="float:right;width:${w}px;height:32px"></span>`;
-}
-function nameFlowRoot(done){
-  return done ? ' style="display:flow-root"' : "";
-}
 const fmtN = n => Number.isInteger(n) ? String(n) : n.toFixed(1);
 const fmtHM = mins => Math.floor(mins/60) + "h " + Math.round(mins%60) + "m";
 
@@ -2005,7 +1837,7 @@ function normalizeState(raw){
       tv: normSimple(rawLib.tv,"tv"),
       anime: normSimple(rawLib.anime,"anime"),
     },
-    settings: { tmdbKey: String((raw.settings && raw.settings.tmdbKey) || ""), mdbKey: String((raw.settings && raw.settings.mdbKey) || ""), ratingSrc: String((raw.settings && raw.settings.ratingSrc) || "merged"), omdbKey: String((raw.settings && raw.settings.omdbKey) || ""), igdbProxy: String((raw.settings && raw.settings.igdbProxy) || ""), ocProxy: String((raw.settings && raw.settings.ocProxy) || ""), region: String((raw.settings && raw.settings.region) || "TR") },
+    settings: { tmdbKey: String((raw.settings && raw.settings.tmdbKey) || ""), mdbKey: String((raw.settings && raw.settings.mdbKey) || ""), omdbKey: String((raw.settings && raw.settings.omdbKey) || ""), igdbProxy: String((raw.settings && raw.settings.igdbProxy) || ""), ocProxy: String((raw.settings && raw.settings.ocProxy) || ""), region: String((raw.settings && raw.settings.region) || "TR") },
     goals: normGoals(raw.goals), yearV: raw.yearV || 0,
     finishDatesV: raw.finishDatesV || 0, dateGenV: raw.dateGenV || 0, addedV: raw.addedV || 0, dupV: raw.dupV || 0, arcDlcV: raw.arcDlcV || 0,
     updatedAt: raw.updatedAt || 0,
@@ -2026,11 +1858,10 @@ stateSave();
 // v3.1.0 — manga is gone: forget any leftover manga setting on this device (remembered tab, sort, MangaDex address…)
 try{ Object.keys(localStorage).filter(k => /manga|mangadex|anilist/i.test(k)).forEach(k => localStorage.removeItem(k)); }catch(e){}
 let activeTab = (t => (t === "tv" || t === "anime") ? "shows" : t === "manga" ? "overview" : t)(localStorage.getItem("expedition-tab") || "overview");
-let editId = null, sessionCtx = null;
+let sessionCtx = null;
 // v1.3.0 — Library book: a second, standalone backlog alongside the season one.
 let mode = localStorage.getItem("expedition-mode") || "season"; // "season" | "library"
 let libTab = (t => (t === "tv" || t === "anime") ? "shows" : t === "manga" ? "games" : t)(localStorage.getItem("expedition-libtab") || "games");
-let modalTarget = "season"; // which book the currently-open modal reads/writes: "season" | "library"
 let libSearchQ = "";
 function arrFor(cat, target){ return target==="library" ? S.library[cat] : (target==="archive" ? S.vault[cat] : S[cat]); }
 // v1.4.0: only Games keep the full Y/M/D release date — every other category
@@ -2039,7 +1870,6 @@ function arrFor(cat, target){ return target==="library" ? S.library[cat] : (targ
 function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function toISODate(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function quarterStartFor(date){ const qm = Math.floor(date.getMonth()/3)*3; return new Date(date.getFullYear(), qm, 1); }
-function quarterEndFor(startDate){ return new Date(startDate.getFullYear(), startDate.getMonth()+3, 0); }
 // v3.0.0 — a season is a whole calendar year now (Jan 1 – Dec 31)
 function yearStartFor(date){ return new Date(date.getFullYear(), 0, 1); }
 function yearEndFor(startDate){ return new Date(startDate.getFullYear(), 11, 31); }
@@ -2054,12 +1884,6 @@ function quarterLabel(dateStr){
   const d = dateStr ? new Date(dateStr+"T00:00:00") : new Date();
   const q = Math.floor(d.getMonth()/3)+1;
   return d.getFullYear()+" Q"+q;
-}
-function quarterLabelDedup(startStr){
-  let label = quarterLabel(startStr);
-  const dupes = S.archive.filter(a=>a.label===label || a.label.startsWith(label+" · ")).length;
-  if(dupes>0) label = label + " · " + (dupes+1);
-  return label;
 }
 function allDlcCleared(g){ const d=g.dlcs||[]; return d.length>0 && d.every(dlcCleared); }
 
@@ -2512,17 +2336,6 @@ function splitAndMoveEpisodic(category, id, fromMode, toMode, selectedGroupIds){
   persist();
   toast(toMode==="library" ? "Moved the picked ones to Library." : "Moved the picked ones to Season.");
 }
-function removeGeneric(category, id){
-  if(category==="games") return removeGame(id);
-  if(category==="movies") return removeMovie(id);
-  return removeEpisodic(category, id);
-}
-function abandonedCard(category, item){
-  return `<article class="entry abandoned-entry">
-    <div class="entry-top"><div><div class="entry-name serif">${esc(item.name)}</div><div class="entry-meta mono">${esc(item.abandonNote||"")}</div></div></div>
-    <div class="entry-foot" style="margin-top:10px"><span></span><div class="foot-links"><button onclick="restoreItem('${category}','${item.id}')">Restore</button><button onclick="removeGeneric('${category}','${item.id}')">Remove</button></div></div>
-  </article>`;
-}
 
 // §TABS-MODES — switchTab/switchMode/switchLibTab, tab bar
 /* ---------- tabs ---------- */
@@ -2615,11 +2428,6 @@ function expandGoalIfNeeded(g){
   while(pl >= g.goal){ g.goal = Math.round((g.goal+2)*10)/10; added += 2; }
   return `Play time exceeded the target, ${added} hours added.`;
 }
-function finishDlcEarly(gameId, dlcId){
-  const g = S.games.find(x=>x.id===gameId); const d = g && g.dlcs.find(x=>x.id===dlcId); if(!d) return;
-  d.goal = Math.max(0.01, Math.ceil((d.played||0)*100)/100); d.finished = true;
-  persist(); toast("DLC marked finished.");
-}
 function removeGame(id, target="season", after){
   appConfirm({ title: "Remove this game?", text: "It is deleted with everything stored on it. This can't be undone." }, () => {
     const gone = gmAllGames().find(g=>g.id===id);
@@ -2631,22 +2439,7 @@ function removeGame(id, target="season", after){
   });
 }
 function dlcCleared(d){ return !!d.finished || !!d.abandoned || (d.goal>0 && d.played>=d.goal); }
-function combinedGamePct(g){
-  const dlcs = g.dlcs||[];
-  if(!dlcs.length) return null;
-  let totalGoal = g.goal||0, totalPlayed = Math.min(g.goal||0, g.played||0);
-  dlcs.forEach(d=>{ totalGoal += d.goal||0; totalPlayed += Math.min(d.goal||0, d.played||0); });
-  if(totalGoal<=0) return null;
-  return Math.min(100, totalPlayed/totalGoal*100);
-}
 /* ============ MOVIES ============ */
-function removeMovie(id, target="season"){
-  appConfirm({ title: "Remove this movie?", text: "This can't be undone." }, () => {
-    if(target==="library") S.library.movies = S.library.movies.filter(x=>x.id!==id);
-    else S.movies = S.movies.filter(x=>x.id!==id);
-    persist();
-  });
-}
 function markWatched(id){
   const m = S.movies.find(x=>x.id===id);
   const delta = m.length - m.watched;
@@ -3752,7 +3545,6 @@ function openAccountModal(){
 
 // §SORT-SEASON — old season sorting helpers
 /* ---------- sort ---------- */
-function setSort(cat, v){ localStorage.setItem("expedition-sort-"+cat, v); render(); }
 function splitSorted(cat, list, fn){
   const sort = localStorage.getItem("expedition-sort-"+cat) || "rdesc";
   const withStats = list.filter(x=>!x.abandoned).map(item=>{
@@ -3770,15 +3562,6 @@ function splitSorted(cat, list, fn){
   const completed = withStats.filter(x=>x.done).sort((a,b)=>(a.item.name||"").localeCompare(b.item.name||""));
   return { incomplete: incomplete.map(x=>x.item), completed: completed.map(x=>x.item) };
 }
-function sortDropdown(cat){
-  const sort = localStorage.getItem("expedition-sort-"+cat) || "rdesc";
-  return `<select onchange="setSort('${cat}',this.value)">
-    <option value="rdesc" ${sort==="rdesc"?"selected":""}>Most remaining</option>
-    <option value="rask" ${sort==="rask"?"selected":""}>Least remaining</option>
-    <option value="pdesc" ${sort==="pdesc"?"selected":""}>Most cleared</option>
-    <option value="pask" ${sort==="pask"?"selected":""}>Least cleared</option>
-  </select>`;
-}
 
 // §SEASON-OVERVIEW — statbar, Overview page, archive (season record) cards
 /* ---------- tab renderers ---------- */
@@ -3790,84 +3573,8 @@ function statbar(cat, totals, extra){
     <span><b>${totals.count-totals.done}</b> active${extraHtml} <span class="dot">·</span> <b>${fmtHM(Math.round(remain))}</b> left <span class="dot">·</span> <b>${pct.toFixed(0)}%</b> cleared</span>
   </div>`;
 }
-// v1.6.0 — the small counts shown in each stat bar next to "active"
-function activeDlcCount(){
-  return (S.games||[]).filter(g=>!g.abandoned).reduce((a,g)=> a + (g.dlcs||[]).filter(d=>!dlcCleared(d)).length, 0);
-}
 
-function paceBoxHtml(combined, d){
-  if(!S.seasonStart) return "";
-  const elapsed = Math.max(1, Math.round((new Date(todayStr()+"T00:00:00")-new Date(S.seasonStart+"T00:00:00"))/86400000)+1);
-  const actualDaily = combined.played>0 ? combined.played/elapsed : 0;
-  const remain = Math.max(0, combined.goal-combined.played);
-  const neededDaily = (d>0 && remain>0) ? remain/d : null;
-  if(!actualDaily && neededDaily===null) return "";
-  let status = "";
-  if(neededDaily!==null && combined.played>0){
-    status = actualDaily>=neededDaily
-      ? `<div class="pace-status good">✓ On track</div>`
-      : `<div class="pace-status behind">⚠ Behind pace</div>`;
-  }
-  return `<div class="pace-box">
-    ${combined.played>0 ? `<div class="pace-row"><span>So far</span><b>${fmtHM(Math.ceil(actualDaily))}/day</b></div>` : ""}
-    ${neededDaily!==null ? `<div class="pace-row"><span>Needed</span><b>${fmtHM(Math.ceil(neededDaily))}/day</b></div>` : ""}
-    ${status}
-  </div>`;
-}
 
-function archiveDetailHtml(games, movies, episodic, abandoned){
-  const group = (title, items) => items.length ? `<div class="archive-detail-group"><b>${title}</b>${items.map(x=>`<div class="archive-detail-item">${esc(x)}</div>`).join("")}</div>` : "";
-  let html = "";
-  html += group("Games cleared", games.map(g=>g.name));
-  html += group("Movies watched", movies.map(m=>m.name));
-  html += group("Seasons/arcs finished", episodic.map(e=>e.rangeLabel ? `${e.name} ${e.rangeLabel}` : `${e.name} (${CAT[e.category].label})`)); // older archives won't have rangeLabel
-  if(abandoned.length){
-    html += `<div class="archive-detail-group"><b>Abandoned</b>${abandoned.map(x=>`<div class="archive-detail-item muted">${esc(x.name)} — ${esc(x.note||"")}</div>`).join("")}</div>`;
-  }
-  if(!games.length && !movies.length && !episodic.length && !abandoned.length){
-    html = `<div class="archive-detail-item muted">Nothing finished yet.</div>`;
-  }
-  return html;
-}
-function toggleArchiveExpand(id){
-  const el = document.getElementById(id); if(!el) return;
-  const closing = el.classList.contains("open");
-  if(closing) gmSetPad(gmPad + el.getBoundingClientRect().height);   // it is about to shrink: hold the page height so the view isn't pulled up
-  el.classList.toggle("open");
-  setTimeout(() => { vfFollow([el]); if(closing) setTimeout(vfSettle, GM_FOLLOW + 60); }, 380);   // once its own transition has finished
-}
-function currentSeasonCardHtml(snap){
-  const label = quarterLabel(S.seasonStart) + " · In Progress";
-  const daysIn = S.seasonStart ? Math.max(1, Math.round((new Date(todayStr()+"T00:00:00")-new Date(S.seasonStart+"T00:00:00"))/86400000)+1) : 0;
-  const finishedH = Math.round(snap.finishedMin/60*10)/10;
-  const units = snap.episodic.reduce((a,e)=>a+e.units,0);
-  const expandId = "cur-season-expand";
-  return `<div class="archive-card live" onclick="toggleArchiveExpand('${expandId}')">
-    <div class="archive-top"><span class="archive-label serif">${esc(label)}</span><span class="archive-days mono">${daysIn}d so far</span></div>
-    <div class="archive-stats">
-      <span>${snap.games.length} game${snap.games.length===1?"":"s"}</span>
-      <span>${snap.movies.length} movie${snap.movies.length===1?"":"s"}</span>
-      <span>${units} season/arc${units===1?"":"s"}</span>
-      <span>${fmtN(finishedH)}h finished</span>
-    </div>
-    <div class="archive-expand" id="${expandId}">${archiveDetailHtml(snap.games, snap.movies, snap.episodic, snap.abandoned)}</div>
-  </div>`;
-}
-function archiveCardHtml(a){
-  const expandId = "arc-"+a.id;
-  const episodic = a.episodic || [];
-  const units = episodic.reduce((s,e)=>s+e.units,0);
-  return `<div class="archive-card" onclick="toggleArchiveExpand('${expandId}')">
-    <div class="archive-top"><span class="archive-label serif">${esc(a.label)}</span><span class="archive-days mono">${a.days}d</span></div>
-    <div class="archive-stats">
-      <span>${a.games.length} game${a.games.length===1?"":"s"}</span>
-      <span>${a.movies.length} movie${a.movies.length===1?"":"s"}</span>
-      <span>${units} season/arc${units===1?"":"s"}</span>
-      <span>${fmtN(a.finishedHours)}h finished</span>
-    </div>
-    <div class="archive-expand" id="${expandId}">${archiveDetailHtml(a.games, a.movies, episodic, a.abandoned)}</div>
-  </div>`;
-}
 
 // §SEASON-GAMES — Season games page (hero, wall)
 /* ---------- v1.17.0 — Season Games page ----------
@@ -3932,18 +3639,7 @@ function gmHeroHtml(g){
 }
 // The buttons on the game panels and the hero. Each one closes the open game first, so the cover slides to its new place.
 function gmSeasonFinish(id){ gmOpen = null; if(dlcFindById(id)) return dlcFinish(id); finishGameEarly(id); }   // v3.2.0 — a DLC cover finishes through dlcFinish
-function gmSeasonToLibrary(id){ gmOpen = null; const g = S.games.find(x => x.id === id); if(g) (g.dlcs || []).forEach(d => { if(!d.finished){ d.inSeason = false; delete d.pin; } }); moveItem("games", id, "season", "library"); }
-function gmSeasonAbandon(id){   // asks first: if you say no, the game stays open as it was
-  const was = gmOpen; gmOpen = null; abandonItem("games", id);
-  const g = S.games.find(x => x.id === id); if(g && !g.abandoned) gmOpen = was;
-}
-function gmSeasonRemove(id){
-  if(dlcFindById(id)) return dlcRemove(id);
-  const was = gmOpen; gmOpen = null; removeGame(id, "season");
-  if(S.games.some(x => x.id === id)) gmOpen = was;
-}
 function gmRestore(id){ gmOpen = null; restoreItem("games", id); }
-function gmDlcFinish(gid, did){ finishDlcEarly(gid, did); }
 function renderGames(){
   gmAnchor = {}; gmPad = 0;
   let html = seasonGamesHeader();
@@ -4020,9 +3716,8 @@ function movieHeroHtml(m){
       ${m.watched > 0 ? `<div class="sf-prog" style="${accent}"><div class="gauge"><div class="gauge-fill" style="width:${pct}%"></div></div><div class="sf-prog-t">${fmtHM(m.length - m.watched)} left · ${pct.toFixed(0)}% watched</div></div>` : ""}
       <div class="sf-btns" style="${accent}">
         <button class="btn accent" onclick="markWatched('${m.id}')">✓ Mark watched</button>
-        <button class="btn" onclick="openSessionModal('movies','${m.id}')">Log session</button>
+        <button class="btn" onclick="pdToggle('${m.id}')">Details</button>
       </div>
-      <div class="sf-links"><button onclick="openBackdropPicker('${m.id}','movie')">Change backdrop</button><button onclick="pdSfMove('${m.id}')">To Library</button><button onclick="abandonItem('movies','${m.id}')">Abandon</button><button onclick="pdSfRemove('${m.id}')">Remove</button></div>
     </div>
   </section>`;
 }
@@ -4061,16 +3756,9 @@ function heroFill(m){
   const tag = document.getElementById("heroTag");
   if(tag) tag.textContent = heroTagText(m);
 }
-function miniPosterCard(m, idx, gone){
-  const open = libOpenMovie === m.id;
-  return `<div class="sf-mini" onclick="pdToggle('${m.id}')">
-    <div class="pposter"><div class="pph"><span>${esc(m.name)}</span></div>${posterImgHtml(m, idx, "w342")}${m._mark ? `<div class="mark" title="${m._mark} watch">↻ ${m._mark}</div>` : ""}${gone ? '<div class="sf-check" style="background:var(--rust)">✕</div>' : '<div class="sf-check">✓</div>'}${myrCorner(m)}</div>
-  </div>`;
-}
 function pdSfMove(id){ libOpenMovie = null; moveItem("movies", id, "season", "library"); }
 function pdSfWatched(id){ libOpenMovie = null; markWatched(id); }
 function pdSfLog(id){ openSessionModal("movies", id); }
-function pdSfRestore(id){ libOpenMovie = null; restoreItem("movies", id); }
 function pdSfRemove(id){
   appConfirm({ title: "Remove this movie?", text: "This can't be undone." }, () => {
     pdWithFlip(() => { libOpenMovie = null; S.movies = S.movies.filter(x => x.id !== id); persist(); });
@@ -4538,29 +4226,11 @@ function gmDlcScan(quiet){
   if(!gmDlcQueue.length) return quiet ? null : toast("Every matched game has already been checked.");
   toast(`Checking ${gmDlcQueue.length} game${gmDlcQueue.length === 1 ? "" : "s"} for DLC…`); gmDlcNext();
 }
-function gmDlcRowHtml(g, d){
-  if(gmDlcEdit === d.id) return `<div class="gm-dlc"><span>${esc(d.name)}</span><input id="gmDlcIn" type="number" min="0" step=".5" inputmode="decimal" value="${d.goal || ""}" placeholder="Hours" onclick="event.stopPropagation()"><button class="btn small accent" onclick="gmDlcGoalSave('${g.id}','${d.id}')">Save</button><button class="btn small ghost" onclick="gmDlcEdit=null;render()">Cancel</button></div>`;
-  const pl = d.played > 0 ? fmtN(Math.round(d.played * 10) / 10) + "h / " : "";
-  const sea = S.games.includes(g), cl = dlcCleared(d);
-  return `<div class="gm-dlc"><span>${esc(d.name)}</span><span>${sea && cl ? "✓ " : ""}${pl}${d.goal ? fmtN(d.goal) + "h" : "no target"}</span>${sea && !cl && d.goal ? `<button class="btn small ghost" onclick="gmDlcFinish('${g.id}','${d.id}')">Finish</button>` : ""}<button class="btn small ghost" onclick="gmDlcGoalStart('${d.id}')">Edit</button><button class="btn small ghost danger" onclick="gmDlcRemove('${g.id}','${d.id}')">×</button></div>`;
-}
-function gmDlcGoalStart(did){ gmDlcEdit = did; render(); setTimeout(() => { const el = $("gmDlcIn"); if(el){ el.focus(); el.select(); } }, 30); }
-function gmDlcGoalSave(gid, did){
-  const g = gmAllGames().find(x => x.id === gid), d = g && g.dlcs.find(x => x.id === did), v = +$("gmDlcIn").value;
-  if(!d || !(v > 0)) return toast("Enter hours above 0.");
-  if(!d.finished && v <= (d.played || 0)) return toast(`Target must be above the ${fmtN(Math.round(d.played * 10) / 10)}h already played.`);
-  d.goal = v; gmDlcEdit = null; persist();
-}
-function gmDlcRemove(gid, did){
-  const g = gmAllGames().find(x => x.id === gid); if(!g) return;
-  appConfirm({ title: "Remove this DLC?", text: "This can't be undone." }, () => { g.dlcs = g.dlcs.filter(x => x.id !== did); g.hasDlc = g.dlcs.length > 0; persist(); });
-}
 
 /* ---- Data menu: match the games you already have, refresh them all ---- */
 let gmBatch = null, gmPending = [];
 const gmSkipped = new Set();
 const gmUnmatched = () => gmAllGames().filter(g => !g.igdbId && !gmSkipped.has(g.id)).length;
-function openGameDataModal(){ gmDataRender(); $("gmDataModal").classList.add("show"); }
 function gmDataRender(){
   const all = gmAllGames(), matched = all.filter(g => g.igdbId).length, un = gmUnmatched(), run = gmBatch && gmBatch.running;
   let h = !igdbBase() ? `<div class="hint">Add your IGDB worker first: Settings → API keys.</div>` : `<div class="hint"><b>${matched}</b> of ${all.length} games matched to IGDB.</div>`;
@@ -4616,11 +4286,7 @@ function gmPendSkip(gid){ gmSkipped.add(gid); gmPending = gmPending.filter(p => 
 
 /* ---- the cover wall ---- */
 let gmOpen = null, gmBusy = false, gmGoalEdit = null, gmRenderPending = false, gmTok = 0, gmBusyT = 0;
-// v2.4.3 — the busy flag can no longer get stuck: every animation has a token, a failsafe timer, and a redraw that waited for it runs afterwards
-function gmBegin(){ gmBusy = true; const tok = ++gmTok; clearTimeout(gmBusyT); gmBusyT = setTimeout(() => { if(tok === gmTok){ gmEnd(tok); render(); } }, 1800); return tok; }
-function gmEnd(tok){ if(tok != null && tok !== gmTok) return; gmBusy = false; clearTimeout(gmBusyT); if(gmRenderPending){ gmRenderPending = false; render(); } }
 function gmReset(){ gmTok++; gmBusy = false; clearTimeout(gmBusyT); gmRenderPending = false; }
-const gmMore = new Set();
 function gmFb(img){   // cover failed to load: try the next source, last resort is the backdrop with the title on top
   const l = (img.dataset.fb || "").split("|").filter(Boolean), cell = img.closest(".gm-cell");
   if(!l.length){ img.remove(); if(cell) cell.classList.add("named"); return; }
@@ -4699,7 +4365,7 @@ function vf(beforeSel, afterSel, focus){   // a toggle calls this just before it
   vfNext = { top: el ? el.getBoundingClientRect().top : null, after: afterSel || beforeSel, focus: focus || null };
 }
 
-const GM_ROOM = 200, GM_REVEAL = 400, GM_FADE = 300, GM_INFO = 300, GM_EASE = "cubic-bezier(.22,.8,.24,1)";
+const GM_REVEAL = 400, GM_FADE = 300, GM_INFO = 300, GM_EASE = "cubic-bezier(.22,.8,.24,1)";
 let gmItemIds = [], gmCol = {};
 function gmWallHtml(secs){   // one grid (sections: [{label?, items}]): the open game's backdrop block sits where the game was, everything else flows around it
   gmItemIds = []; gmCol = {};
@@ -4711,7 +4377,6 @@ function gmWallHtml(secs){   // one grid (sections: [{label?, items}]): the open
   }).join("")).join("");
   return `<div class="gm-wall" id="gmWall">${body}</div>`;
 }
-const gmWallEl = () => document.getElementById("gmWall");
 /* v3.2.0 — the cover wall no longer expands: a tap opens the game page (a DLC cell opens its DLC page) */
 function gmToggle(id){
   id = String(id).split("~")[0];   // a second finish of the same title is a cell with id "x~1"
@@ -4730,16 +4395,6 @@ function gmLibraryHtml(items){
   return gmWallHtml([{ items }]) + rail;
 }
 function gmJump(L){ const el = document.getElementById("gmL_" + L); if(el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-function gmToggleMore(id){ if(gmMore.has(id)) gmMore.delete(id); else gmMore.add(id); render(); }
-function gmGoalStart(id){ gmGoalEdit = id; render(); setTimeout(() => { const el = $("gmGoalIn"); if(el){ el.focus(); el.select(); } }, 30); }
-function gmGoalSave(id){
-  const g = gmAllGames().find(x => x.id === id), v = +$("gmGoalIn").value;
-  if(!g || !(v > 0)) return toast("Enter hours above 0.");
-  if(!g.finished && v <= gmNet(g)) return toast(`Target must be above the ${fmtN(Math.round(gmNet(g) * 10) / 10)}h already played.`);
-  g.goal = v; gmGoalEdit = null; persist();
-}
-function gmMove(id){ gmOpen = null; moveItem("games", id, "library", "season"); }
-function gmRemove(id){ removeGame(id, mode === "archive" ? "archive" : "library"); }
 let gmRateId = null;
 /* ---------- v2.1.0 — game scores: OpenCritic first, IGDB second, your own when neither has one ---------- */
 const GM_SRC_LABEL = { oc: "OpenCritic", igdb: "IGDB", meta: "Metacritic", own: "Your own" };
@@ -4754,7 +4409,6 @@ function gmRatingInfo(g, igdbLive){
   return { value: null, src: null, pinned: false };
 }
 function gmSyncRating(g){ g.rating = gmRatingInfo(g).value; }   // item.rating stays the plain stored copy of what shows
-function gmRateTag(g){ const i = gmRatingInfo(g); return i.value != null && i.src ? ` <span class="gm-hint">${GM_SRC_LABEL[i.src]}</span>` : ""; }
 function gmRate(id){   // tap the game's score: pick which one it shows (v3.1.2: four buttons and a Metacritic number, nothing else)
   const g = gmAllGames().find(x => x.id === id); if(!g) return;
   gmRateId = id; $("gmRateMeta").value = g.metaScore != null ? g.metaScore : ""; gmRateRender();
@@ -4886,17 +4540,6 @@ async function ocBackfill(manual){
   }
   window.__ocLast = r;
 }
-async function gmOcRefetch(searchAgain){
-  const g = gmAllGames().find(x => x.id === gmRateId); if(!g) return;
-  if(!ocBase()) return toast(ocErr({ message: "no-proxy" }));
-  if(ocRun) return toast("A fetch is already running. Try again when it finishes.");
-  ocRun = { single: g.id, done: 0, total: 1 }; gmRateRender();
-  try{
-    const r = await ocFetchGame(g, !!searchAgain);
-    toast(r === "ok" ? `OpenCritic score: ${g.ocScore}.` : r === "none" ? "OpenCritic has no match for this game." : "OpenCritic has the game but no score yet.");
-  }catch(e){ toast(ocErr(e)); }
-  ocRun = null; persist(); ocPaint();
-}
 function ocSettingsHtml(){
   const has = !!ocBase();
   return `<div class="tmdb-settings">
@@ -4999,28 +4642,6 @@ function pdWithFlip(fn){ fn(); }   // render() animates by itself now
 function pdToggle(id){   // v3.3.1 — a Library / Season movie poster opens the movie page at once (the old expand panel is gone)
   id = String(id).split("~")[0];
   return mpgOpen(id, (S.library.movies || []).some(x => x.id === id) ? "library" : (S.movies || []).some(x => x.id === id) ? "season" : "archive");
-}
-function pdToggleOld(id){
-  id = String(id).split("~")[0];
-  if(pdBusy) return;
-  const wasOpen = libOpenMovie != null;
-  const go = () => {
-    libOpenMovie = libOpenMovie === id ? null : id;
-    pdAnimateIn = !!libOpenMovie;
-    vf(`[data-pid="${id}"]`, null, libOpenMovie ? [".pd-block"] : [`[data-pid="${id}"]`]);
-    render();
-    pdAnimateIn = false;
-    pdBusy = false;
-    if(libOpenMovie){
-      const it = movieById(libOpenMovie);
-      if(it){ delete pdErr[it.tmdbId]; pdLoadExtras(it); }
-    }
-  };
-  if(wasOpen){
-    pdBusy = true;
-    document.querySelectorAll(".pd-info,.pd-bar,.pd-foot").forEach(e => { e.classList.remove("pd-enter"); e.classList.add("pd-leave"); });
-    setTimeout(go, 150);
-  } else go();
 }
 // §POSTER-VIEWER — pinch-zoom poster viewer (pv*)
 /* ---------- v1.8.4 — full-screen poster viewer ----------
@@ -5179,7 +4800,7 @@ function autoRating(item){
   if(r.imdb != null) return r.imdb;
   return r.tmdb != null ? r.tmdb : null;
 }
-function globalRatingSrc(){ return (S.settings && S.settings.ratingSrc) || "merged"; }
+function globalRatingSrc(){ return "merged"; }   // v3.3.2 — no setting any more; a title can still pick its own source from its rating circle
 // The score a title shows, worked out live from its stored per-source scores: its own pick,
 // else the global source, else merged → IMDb → TMDB. Titles with no source data keep the
 // plain number stored in item.rating (TMDB's score from when it was added).
@@ -5310,7 +4931,6 @@ async function rtStart(force){
 /* ---------- v1.9.1 — the rating menu: pick which site's score this title shows ----------
    v1.10.0: shows use it too — their scores are the average of the episodes' scores. */
 let ratingEditId = null;
-function allRated(){ return allMovies().concat(allShows()); }
 function titleById(id){ return movieById(id) || allShows().find(x => x.id === id) || null; }
 function isTvItem(it){ return !!it && Array.isArray(it.groups); }
 function ratingSourceKeys(r){
@@ -5361,7 +4981,6 @@ function ratingPick(k){
 const SORT_OPTS = [["name","Name"],["date","Date"],["rating","Rating"],["length","Length"]];
 const SORT_DIR_LABELS = { name:["A → Z","Z → A"], date:["Oldest first","Newest first"], rating:["Lowest first","Highest first"], length:["Shortest first","Longest first"], release:["Oldest first","Newest first"], finish:["Earliest first","Latest first"], global:["Lowest first","Highest first"] };
 const SORT_ICON = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5v13M6 16.5l-2.6-2.6M6 16.5l2.6-2.6M14 16.5v-13M14 3.5l-2.6 2.6M14 3.5l2.6 2.6"/></svg>`;
-const DATA_ICON = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="5" rx="6" ry="2.5"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg>`;
 let sfSort = localStorage.getItem("expedition-sfsort") || "length";        // Season Movies — default keeps the old "most remaining first"
 if(sfSort === "hype") sfSort = "rating";
 let sfSortDir = localStorage.getItem("expedition-sfsortdir") || "desc";
@@ -5395,8 +5014,6 @@ function sortDirPick(d){ const c = SORT_CTX[sortCtxName]; c.set(c.get().key, d);
 // §DATA-MENU — Data modal for movies/shows
 /* ---------- v1.9.1 — "Data" menu: TMDB links + ratings in one button (v1.10.0: Movies and TV) ---------- */
 let dataCat = "movies", tvBatch = null;
-function dataCount(cat){ return isShowCat(cat) ? unlinkedQueue(cat).length + tvQueue(false, cat).length : unlinkedQueue("movies").length + rtQueue(false).length; }
-function openDataModal(cat){ dataCat = cat || "movies"; tvBatch = null; renderDataModal(); $("dataModal").classList.add("show"); }
 function renderDataModal(){
   const tv = isShowCat(dataCat), an = dataCat === "anime", w = an ? "anime" : "show", wp = an ? "anime" : "shows";
   $("dataTitle").textContent = tv ? (an ? "Anime data" : "Show data") : "Movie data";
@@ -5424,19 +5041,8 @@ function dataGo(which){ closeModal("dataModal"); if(which === "match") openMatch
 
 // §SETTINGS — settings + API keys modal
 /* ---------- v1.9.1 — Settings (header gear) ---------- */
-function ratingSrcOptions(){
-  const set = new Set(["merged", "imdb", "letterboxd", "tmdb"]);
-  allRated().forEach(m => Object.keys(m.ratings || {}).forEach(k => set.add(k)));
-  const rest = [...set].filter(k => k !== "merged").sort((a, b) => mdbLabel(a).localeCompare(mdbLabel(b)));
-  return ["merged"].concat(rest);
-}
 function settingsBodyHtml(){
-  const cur = globalRatingSrc();
-  return `<div class="set-sec"><div class="set-head"><b>Ratings</b></div>
-      <div class="hint" style="margin:4px 0 0">Which site's score every title shows. You can still override a single title by tapping its rating circle.</div>
-      <div class="rate-chips">${ratingSrcOptions().map(k => `<button class="rate-chip${k === cur ? " on" : ""}" onclick="setGlobalRatingSrc('${esc(k)}')">${esc(mdbLabel(k))}</button>`).join("")}</div>
-      <div class="hint" style="margin:10px 0 0">A title with no score from that site falls back to Merged, then IMDb, then TMDB.</div></div>
-    <div class="set-sec"><div class="set-head"><b>Region</b></div>
+  return `<div class="set-sec"><div class="set-head"><b>Region</b></div>
       <div class="hint" style="margin:4px 0 8px">The country used for where to watch, release dates and age ratings on every movie page.</div>
       <select class="mpg-sel" onchange="setRegion(this.value)" aria-label="Region">${mpgRegionOptions()}</select></div>
     <div class="set-sec"><button class="data-row" onclick="openApiModal()"><div><b>API keys</b><span>${["tmdbKey","mdbKey","omdbKey","igdbProxy","ocProxy"].filter(k => S.settings[k]).length} of 5 saved · TMDB, MDBList, OMDb, IGDB, OpenCritic</span></div><i>›</i></button></div>`;
@@ -5444,17 +5050,6 @@ function settingsBodyHtml(){
 function apiBodyHtml(){ return tmdbSettingsHtml() + mdbSettingsHtml() + omdbSettingsHtml() + igdbSettingsHtml() + ocSettingsHtml(); }
 function openApiModal(){ $("apiBody").innerHTML = apiBodyHtml(); $("apiModal").classList.add("show"); }
 function openSettingsModal(){ $("settingsBody").innerHTML = settingsBodyHtml(); $("settingsModal").classList.add("show"); }
-function setGlobalRatingSrc(k){
-  const movies = allRated();
-  const own = movies.filter(m => m.ratingSrc && m.ratingSrc !== k);
-  if(k === globalRatingSrc() && !own.length) return;
-  if(own.length && !confirm(`${own.length} title${own.length===1?" has its":"s have their"} own source picked. Switch ${own.length===1?"it":"them"} to ${mdbLabel(k)} too?`)) return;
-  movies.forEach(m => { m.ratingSrc = null; });
-  S.settings.ratingSrc = k;
-  persist();
-  $("settingsBody").innerHTML = settingsBodyHtml();
-  toast(`Showing ${mdbLabel(k)} scores.`);
-}
 
 // §TV-LIBRARY — TV/anime Library banner cards, episode cache (t:<tmdbId>), tvFetchAll, banner picker
 /* ---------- v1.10.0 — TV Library: banner cards ----------
@@ -5931,23 +5526,19 @@ async function bdLoadImages(c){
 function renderBdModal(){
   if(!bdCtx) return;
   const list = bdImgs[bdCtx.key];
-  const prev = bdCtx.path ? `<img alt="" src="${TMDB_IMG}w780${bdCtx.path}" style="object-position:50% ${bdCtx.y}%">` : "";
   const grid = !(bdCtx.key in bdImgs) ? `<div class="tvc-note">Loading images…</div>`
     : (list === null ? `<div class="tvc-note">Couldn't load the images. Check your connection and try again.</div>`
     : (!list.length ? `<div class="tvc-note">TMDB has no other images for this title.</div>`
     : `<div class="bd-grid">${list.map(f => `<div class="bd-th${f === bdCtx.path ? " on" : ""}" onclick="bdPick('${f}')"><img alt="" loading="lazy" src="${TMDB_IMG}w300${f}"></div>`).join("")}</div>`));
-  $("bdBody").innerHTML = `<label>Preview</label><div class="bd-prev" id="bdPrev">${prev}</div>
-    <label>Position</label><input class="bd-range" type="range" min="0" max="100" value="${bdCtx.y}" oninput="bdSetY(this.value)">
-    <label>Images</label>${grid}`;
+  $("bdBody").innerHTML = grid;
 }
-function bdPick(f){ bdCtx.path = f; renderBdModal(); }
-function bdSetY(v){ bdCtx.y = +v; const im = document.querySelector("#bdPrev img"); if(im) im.style.objectPosition = `50% ${v}%`; }
+function bdPick(f){ if(!bdCtx) return; bdCtx.path = f; bdSave(); }   // v3.3.2 — picking an image saves it and closes the menu
 function bdSave(){
   if(!bdCtx) return closeModal("bdModal");
   (bdCtx.kind === "movie" ? [titleById(bdCtx.id)].filter(Boolean) : tvItemsFor(bdCtx.tmdbId)).forEach(x => { x.backdropPath = bdCtx.path || null; x.backdropY = bdCtx.y; });
   closeModal("bdModal"); bdCtx = null;
   persist();
-  toast("Banner updated.");
+  toast("Backdrop updated.");
 }
 
 // §SEASON-TV — Season TV/anime page (sx*)
@@ -6071,34 +5662,6 @@ function sxSeasonCard(item, row, g, entry, isNext, finished){
     ${grid}
   </div>`;
 }
-function sxDoneRow(item, row, g, entry){
-  const open = sxDoneOpen.has(g.id);
-  const eps = (row.n != null && entry && entry.eps[row.n]) || [], avg = tvSeasonAvg(eps, item);
-  const head = `<div class="sx-done" onclick="sxToggleDone('${g.id}')"><span class="ok">✓</span><span><b>${esc(row.label)}</b> · ${g.watched}/${g.total}</span><span class="sp"></span>${g.myRating ? `<span>mine <em class="${ratingClass(g.myRating.s * 10)}">${g.myRating.s}</em></span>` : ""}${avg != null ? `<span>avg <em class="${ratingClass(avg)}">${avg}</em></span>` : ""}</div>`;
-  return open ? head + sxSeasonCard(item, row, g, entry, false, true) : head;
-}
-// v2.8.0 — finished seasons/arcs, one poster each (a fully watched show is simply all its seasons here)
-function sxClearedEntries(){
-  const out = [];
-  S.tv.concat(S.anime).filter(x => !x.abandoned).forEach(it => {
-    const rows = tvSeasonRows(it, tvEntry(it));
-    (it.groups || []).forEach(g => { if(g.total > 0 && g.watched >= g.total) out.push({ it, g, row: rows.find(r => r.gid === g.id), ts: grpTs(g) }); });
-  });
-  return out.sort((a, b) => b.ts - a.ts);
-}
-function sxClearedHtml(){
-  const list = sxClearedEntries(); if(!list.length) return "";
-  let h = `<div class="marginalia sf-sec">cleared · ${list.length} ${list.some(x => x.row && x.row.arc) ? "arc" : "season"}${list.length === 1 ? "" : "s"}</div><div class="sf-shelf">` + list.map(({ it, g, row }) => {
-    const poster = (row && row.s && row.s.poster) || it.posterPath, lab = row && row.n != null ? "S" + row.n : String(g.name || "").slice(0, 9);
-    return `<div class="sf-mini${sxShelfOpen === g.id ? " open" : ""}" onclick="sxShelfToggle('${g.id}')"><div class="pposter"><div class="pph"><span>${esc(it.name)}</span></div>${poster ? `<img alt="" loading="lazy" src="${TMDB_IMG}w342${poster}" onload="this.classList.add('in')" onerror="this.remove()">` : ""}<div class="vnum">${esc(lab)}</div><div class="sf-check">✓</div>${g.myRating ? `<div class="myr myr-c ${ratingClass(g.myRating.s * 10)}"><b class="serif">${g.myRating.s}</b></div>` : ""}</div></div>`;
-  }).join("") + `</div>`;
-  const open = list.find(x => x.g.id === sxShelfOpen);
-  if(open){
-    const { it, g, row } = open, entry = tvEntry(it), eps = (row && row.n != null && entry && entry.eps[row.n]) || [], avg = tvSeasonAvg(eps, it), t = grpTs(g);
-    h += `<div class="sx-panel"><div class="pn serif">${esc(it.name)} · ${esc(row ? row.label : g.name)}</div><div class="ps">Cleared · ${g.total} episode${g.total === 1 ? "" : "s"}${t ? " · " + fmtDt(tsDt(t)) : ""}${avg != null ? ` · avg ${avg}` : ""}</div>${seasonRateRow(it, g)}</div>`;
-  }
-  return h;
-}
 function sxShowHtml(item, nextGid, isHero){
   const entry = tvEntry(item), rows = tvSeasonRows(item, entry), open = sxShowOpen.has(item.id);
   let body = "";
@@ -6214,8 +5777,8 @@ function sxToLibrary(id, gid){ splitAndMoveEpisodic(showCatOf(id), id, "season",
    gets stored is the value range, so it stays correct as titles come and go.
    Titles with no value for a filter (no year, not rated…) only show while that
    filter is untouched. Filters live for the session and aren't synced. */
-const FLT_BLANK = cat => cat === "games" ? { y:null, r:null, l:null, rel:1, ser:false } : { y:null, r:null, l:null };
-const FLT_STORE = { movies: FLT_BLANK("movies"), games: FLT_BLANK("games") };   // rel: 0 released, 1 both, 2 upcoming
+const FLT_BLANK = cat => cat === "games" ? { y:null, r:null, l:null, rel:1, ser:false, dlc:1 } : { y:null, r:null, l:null };
+const FLT_STORE = { movies: FLT_BLANK("movies"), games: FLT_BLANK("games") };   // rel: 0 released, 1 both, 2 upcoming; dlc: 0 games only, 1 games + DLCs, 2 DLCs only (Library)
 const FLT_KEY = () => "expedition-flt-" + (mode === "archive" ? "archive" : "library");   // v2.4.4 — Library and Archive each remember their own filters on this device
 function fltSave(){ try{ localStorage.setItem(FLT_KEY(), JSON.stringify(FLT_STORE)); }catch(e){} }
 function fltLoad(){
@@ -6223,7 +5786,7 @@ function fltLoad(){
   ["movies", "games"].forEach(c => {
     const v = (o && o[c]) || {}, r = FLT_BLANK(c);
     ["y", "r", "l"].forEach(k => { if(Array.isArray(v[k]) && v[k].length === 2 && v[k].every(Number.isFinite)) r[k] = v[k]; });
-    if(c === "games"){ if([0, 1, 2].includes(v.rel)) r.rel = v.rel; r.ser = !!v.ser; }
+    if(c === "games"){ if([0, 1, 2].includes(v.rel)) r.rel = v.rel; if([0, 1, 2].includes(v.dlc)) r.dlc = v.dlc; r.ser = !!v.ser; }
     FLT_STORE[c] = r;
   });
 }
@@ -6261,7 +5824,7 @@ function gmNextSet(){
 }
 function libFilterCount(cat){
   const f = FLT_STORE[cat]; if(!f) return 0;
-  return ["y","r","l"].filter(k => f[k]).length + (cat === "games" ? (f.rel !== 1 ? 1 : 0) + (f.ser ? 1 : 0) : 0);
+  return ["y","r","l"].filter(k => f[k]).length + (cat === "games" ? (f.rel !== 1 ? 1 : 0) + (f.ser ? 1 : 0) + (mode === "library" && f.dlc !== 1 ? 1 : 0) : 0);
 }
 function libFilterPass(item, cat){
   cat = cat || fltCat;
@@ -6272,6 +5835,7 @@ function libFilterPass(item, cat){
     if(v == null || v < f[k][0] || v > f[k][1]) return false;
   }
   if(cat === "games"){
+    if(mode === "library" && f.dlc !== 1 && (f.dlc === 0 ? item._dlc : !item._dlc)) return false;
     if(f.rel !== 1){ const up = gmUpcoming(item); if(f.rel === 0 ? up : !up) return false; }
     if(f.ser && item.igdbSeries && !gmNextSet().has(item.id)) return false;
   }
@@ -6288,7 +5852,12 @@ function fltSectionHtml(k){
 }
 function fltGamesExtraHtml(){
   const f = FLT_STORE.games, miss = (S.library.games || []).filter(g => g.igdbId && !g.seriesChecked).length;
-  return `<div class="flt-sec">
+  const dlcSec = mode === "library" ? `<div class="flt-sec">
+    <div class="flt-head"><span>Games and DLCs</span><b id="fltDlcVal"></b></div>
+    <input type="range" class="flt-range" min="0" max="2" step="1" value="${f.dlc}" oninput="fltDlcSet(this.value)">
+    <div class="flt-ends"><span>Games</span><span>Games + DLCs</span><span>DLCs</span></div>
+  </div>` : "";
+  return dlcSec + `<div class="flt-sec">
     <div class="flt-head"><span>Release status</span><b id="fltRelVal"></b></div>
     <input type="range" class="flt-range" min="0" max="2" step="1" value="${f.rel}" oninput="fltRelSet(this.value)">
     <div class="flt-ends"><span>Released</span><span>Both</span><span>Upcoming</span></div>
@@ -6298,6 +5867,8 @@ function fltGamesExtraHtml(){
     <div class="flt-none">Shows only the earliest game of each IGDB series that is still in your Library or Season. Games with no series always show.${miss ? ` ${miss} game${miss === 1 ? " has" : "s have"} no series info yet.` : ""}</div>
   </div>`;
 }
+function fltDlcPaint(){ const el = $("fltDlcVal"); if(el) el.textContent = ["Games only", "Games + DLCs", "DLCs only"][FLT_STORE.games.dlc]; }
+function fltDlcSet(v){ FLT_STORE.games.dlc = +v; fltDlcPaint(); fltAfterChange(); }
 function fltRelPaint(){ const el = $("fltRelVal"); if(el) el.textContent = ["Released only", "Released + upcoming", "Upcoming only"][FLT_STORE.games.rel]; }
 function fltAfterChange(){
   fltSave();
@@ -6339,7 +5910,7 @@ function openFilterModal(cat){
   fltCtx = { vals, idx };
   $("fltHint").textContent = `Drag the handles to narrow the range. Each slider only steps through values you actually have in ${CAT[fltCat].label}.`;
   $("fltBody").innerHTML = ["y","r","l"].map(fltSectionHtml).join("") + (fltCat === "games" ? fltGamesExtraHtml() : "");
-  ["y","r","l"].forEach(fltPaint); fltRelPaint();
+  ["y","r","l"].forEach(fltPaint); fltRelPaint(); fltDlcPaint();
   fltUpdateCount();
   $("filterModal").classList.add("show");
 }
@@ -6446,8 +6017,6 @@ async function pdLoadExtras(item){
 let libSort = localStorage.getItem("expedition-libsort") || "name";       // name | date | rating | length
 let libSortDir = localStorage.getItem("expedition-libsortdir") || "asc";  // asc | desc — order of items
 if(libSort === "hype") libSort = "rating";   // v1.14.0 — old saved choice
-function setLibSort(v){ libSort=v; localStorage.setItem("expedition-libsort",v); renderLibraryTab(libTab); }
-function toggleLibSortDir(){ libSortDir = libSortDir==="asc"?"desc":"asc"; localStorage.setItem("expedition-libsortdir",libSortDir); renderLibraryTab(libTab); }
 function libSortValue(category, item, key){
   if(mode === "archive"){ if(key === "rating") { const s = myS100(item); return s == null ? -1 : s; } if(key === "length") return arcMinutes(category, item); if(key === "date") return arcDateKey(item); }
   if(key==="rating"){
@@ -6677,11 +6246,7 @@ function arcDateText(it, long){   // v2.5.0 — the date shown is the last day t
   const d = new Date(t);
   return d.getDate() + " " + (long ? GM_MONTHS[d.getMonth()] : MON3[d.getMonth()]) + " " + d.getFullYear();
 }
-function arcYearsText(it){
-  const y = arcKnownYear(it); return y ? String(y) : "unknown";
-}
 const arcFinShort = (cat, it) => arcDateText(it, false);
-const arcFinLong = (cat, it) => arcDateText(it, true);
 function arcDateKey(it){ return it.lastActive > 0 ? it.lastActive : 0; }
 function myrCorner(it, extra){   // the score plate on a cover (Archive)
   if(it.abandoned) return "";
@@ -6886,20 +6451,8 @@ function gmPlayReset(){
 }
 
 // §LAST-ACTIVE — v2.5.0 "last played/watched/read" = item.lastActive (ms). Archive titles without one get a stable pseudo-random date (hash of the id), lastEst = true
-const ARC_LO = new Date(2016, 0, 1).getTime(), ARC_HI = new Date(2026, 5, 30, 23, 59).getTime();
+const ARC_HI = new Date(2026, 5, 30, 23, 59).getTime();
 function hash01(str){ let h = 2166136261; for(let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; return (h >>> 0) / 4294967296; }
-function arcKnownYear(it){
-  const ys = [];
-  (it.groups || []).forEach(g => { if(g.finishedYear) ys.push(+g.finishedYear); });
-  (it.arcYears || []).forEach(y => { if(y) ys.push(+y); });
-  return ys.length ? Math.max(...ys) : 0;
-}
-function arcGuessTs(id, year){
-  let lo = ARC_LO, hi = ARC_HI;
-  if(year > 0){ lo = new Date(year, 0, 1).getTime(); hi = Math.max(lo, Math.min(new Date(year, 11, 31, 23, 59).getTime(), Date.now())); }
-  const d = new Date(lo + hash01("last|" + id) * (hi - lo)); d.setHours(12, 0, 0, 0);
-  return d.getTime();
-}
 /* v2.5.1 date system: see §ARCHIVE-DATES */
 const arcLastLabel = cat => cat === "games" ? "Last played" : "Last watched";
 const sortLab = o => (o[0] === "date" && mode === "archive") ? arcLastLabel(libTab) : o[1];
@@ -7812,6 +7365,13 @@ function mpgScores(it, c){   // { key: { v: 0-100, votes, value, url } }
   const sv = it.ratings || {}; Object.keys(sv).forEach(k => { if(k !== "merged") add(String(k).toLowerCase(), sv[k], 0, null); });   // what the Ratings tool stored earlier fills the gaps
   return out;
 }
+const MPG_GLOBAL = ["imdb", "letterboxd", "tmdb", "trakt"];   // v3.3.2 — the four public-audience sites behind the Global score
+function mpgGlobal(sc){   // vote-weighted mean of those four: a site with 10x the votes counts 10x. → { v, votes } or null
+  const L = MPG_GLOBAL.map(k => sc[k]).filter(Boolean); if(!L.length) return null;
+  const w = L.filter(x => x.votes > 0), tv = w.reduce((a, x) => a + x.votes, 0);
+  if(!tv) return { v: Math.round(L.reduce((a, x) => a + x.v, 0) / L.length), votes: 0 };
+  return { v: Math.round(w.reduce((a, x) => a + x.v * x.votes, 0) / tv), votes: tv };
+}
 function mpgSrcUrl(k, s, ids, title){
   if(s && s.url && gpgUrl(s.url)) return s.url;
   const q = encodeURIComponent(title || "");
@@ -7858,11 +7418,10 @@ function mpgMiniStrip(list, curTid){
 function mpgScoreMenu(){   // the small menu behind the IMDb tile: every other score, each opens its site
   const it = mpgOpenId && mpgFind(mpgOpenId); if(!it) return;
   const c = it.tmdbId ? mpgCache[String(it.tmdbId)] : null, sc = mpgScores(it, c), ids = mpgIds(c), name = it.name || "";
-  let avg = c && c.mdb && [c.mdb.score_average, c.mdb.scoreaverage, c.mdb.scoreAverage].map(Number).find(v => v > 0); if(!avg && it.ratings && it.ratings.merged) avg = it.ratings.merged;
-  const keys = MPG_ORDER.filter(k => sc[k] && k !== "imdb").concat(Object.keys(sc).filter(k => !MPG_ORDER.includes(k)).sort());
+  const keys = MPG_ORDER.filter(k => sc[k]).concat(Object.keys(sc).filter(k => !MPG_ORDER.includes(k)).sort());
   const row = (v, label, sub, u) => `<div class="mpg-scr ${ratingClass(v)}${u ? " tap" : ""}"${u ? ` role="button" onclick="mpgOut('${esc(u)}')"` : ""}><b>${v}</b><span>${label}${sub ? `<i>${sub}</i>` : ""}</span>${u ? "<u>↗</u>" : ""}</div>`;
-  const rows = (avg ? row(Math.min(100, Math.round(avg)), "Average", "all sites together", "") : "") + keys.map(k => { const s = sc[k], u = mpgSrcUrl(k, s, ids, name); return row(s.v, esc(MPG_SRC[k] || mdbLabel(k)), s.votes > 1 ? mpgVotes(s.votes) + " votes" : (s.value ? esc(s.value) : ""), u); }).join("");
-  mpgLb = { mode: "scores", html: rows || `<div class="gpg-note mpg-dim" style="margin:6px 0">No other scores yet.</div>` }; mpgLbDraw(); try{ history.pushState({ mpgLb: 1 }, ""); }catch(e){}
+  const rows = keys.map(k => { const s = sc[k], u = mpgSrcUrl(k, s, ids, name); return row(s.v, esc(MPG_SRC[k] || mdbLabel(k)), s.votes > 1 ? mpgVotes(s.votes) + " votes" : (s.value ? esc(s.value) : ""), u); }).join("");
+  mpgLb = { mode: "scores", html: rows || `<div class="gpg-note mpg-dim" style="margin:6px 0">No scores yet.</div>` }; mpgLbDraw(); try{ history.pushState({ mpgLb: 1 }, ""); }catch(e){}
 }
 function mpgIds(c){ const tm = c && c.tm; return { tmdb: tm ? String(tm.id) : "", imdb: (tm && ((tm.external_ids && tm.external_ids.imdb_id) || tm.imdb_id)) || "" }; }
 function mpgHtml(it){
@@ -7870,7 +7429,7 @@ function mpgHtml(it){
   const loading = !!(c && c.st === "loading"), name = it.name || (tm && tm.title) || "";
   const bdp = it.backdropPath || (tm && tm.backdrop_path) || (ex && ex.backdrop) || "", bd = mpgImg(bdp, "w1280"), pst = mpgImg(it.posterPath || (tm && tm.poster_path), "w500");
   const ids = { tmdb: tid, imdb: (tm && ((tm.external_ids && tm.external_ids.imdb_id) || tm.imdb_id)) || "" };
-  const vids = mpgVideos(tm), trailer = vids.findIndex(v => v.type === "Trailer");
+  const vids = mpgVideos(tm);
   const year = (tm && tm.release_date && tm.release_date.slice(0, 4)) || (it.releaseDate && it.releaseDate.y) || "", runtime = (tm && tm.runtime > 0 ? tm.runtime : 0) || (it.length > 0 ? it.length : 0);
   const cert = mpgCert(tm, mpgReg()), tag = ((tm && tm.tagline) || (ex && ex.tagline) || "").trim();
   const status = tm && tm.status && tm.status !== "Released" ? tm.status : "";
@@ -7878,7 +7437,7 @@ function mpgHtml(it){
   const eyebrow = [cert ? `<span class="mpg-cert" title="Age rating in ${esc(mpgRegName(cert.cc))}">${esc(cert.c)}</span>` : "", year ? esc(year) : "", runtime ? esc(fmtHrMin(runtime)) : "", status ? esc(status) : ""].filter(Boolean).join(`<i>·</i>`);
   const hero = `<div class="mpg-hero" onclick="mpgBackdrop()">${(bd || pst) ? `<img class="${bd ? "" : "ph"}" alt="" src="${esc(bd || pst)}"${bd && it.backdropY != null ? ` style="object-position:50% ${it.backdropY}%"` : ""} onerror="this.remove()">` : ""}
     <div class="mpg-bar"><button class="gpg-pill" onclick="event.stopPropagation();mpgBackBtn()">← Back</button></div>
-    ${trailer >= 0 ? `<button class="mpg-play" aria-label="Play the trailer" onclick="event.stopPropagation();mpgPlay(${trailer})">▶</button>` : ""}</div>
+</div>
     <div class="mpg-card">${eyebrow ? `<div class="mpg-eyebrow">${eyebrow}</div>` : ""}<h1>${esc(name)}</h1>${tag ? `<div class="mpg-tag">${esc(tag)}</div>` : ""}</div>`;
   /* poster + genres, director, starring (the rest of the credits live in Crew) */
   const dir = mpgCrew(tm, ["Director"]), cast = (tm && tm.credits && tm.credits.cast) || [], star = cast.slice(0, 4).map(x => x.name);
@@ -7894,10 +7453,9 @@ function mpgHtml(it){
     : it.abandoned ? tile(null, "My score", ["—", "dropped"], "", "")
     : done ? tile(null, "My score", ["＋", "tap to rate"], `myrOpen('${it.id}')`, "my")
     : tile(null, "My score", ["—", "not watched yet"], "", "");
-  const others = Object.keys(sc).filter(k => k !== "imdb").length || (c && c.mdb && (c.mdb.score_average > 0)) || (it.ratings && it.ratings.merged);
-  const imdb = sc.imdb, imdbSub = imdb ? (imdb.votes > 1 ? mpgVotes(imdb.votes) + " votes" : "IMDb") : "";
-  const rT = imdb ? tile(imdb.v, "IMDb", [0, (imdbSub ? imdbSub + " · " : "") + (others ? "tap for more ›" : "")], others || ids.imdb ? "mpgScoreMenu()" : "", "imdb")
-    : tile(null, "IMDb", [loading ? "…" : "—", loading ? "loading scores" : others ? "no IMDb score · tap for more ›" : "no score yet"], others ? "mpgScoreMenu()" : "", "imdb");
+  const gl = mpgGlobal(sc), anySc = Object.keys(sc).length > 0;
+  const rT = gl ? tile(gl.v, "Global", [0, (gl.votes > 1 ? mpgVotes(gl.votes) + " votes" : "IMDb · Letterboxd · TMDB · Trakt")], "mpgScoreMenu()", "imdb")
+    : tile(null, "Global", [loading ? "…" : "—", loading ? "loading scores" : anySc ? "tap for all scores ›" : "no score yet"], anySc ? "mpgScoreMenu()" : "", "imdb");
   const ringsHtml = `<div class="mpg-sc2">${myT}${rT}</div>`;
   /* synopsis */
   const ov = ((tm && tm.overview) || (ex && ex.overview) || "").trim();
@@ -7937,7 +7495,7 @@ function mpgHtml(it){
   const initials = nm => String(nm || "").split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
   const crewAll = (tm && tm.credits && tm.credits.crew) || [], dirs = [], seen = {};
   crewAll.forEach(x => { if(x.job === "Director" && !seen[x.id]){ seen[x.id] = 1; dirs.push(x); } });
-  const pp = (p, isDir) => `<div class="mpg-pp${isDir ? " dir" : ""}"><div class="mpg-pi">${p.profile_path ? `<img alt="" loading="lazy" src="${esc(mpgImg(p.profile_path, "w185"))}" onload="gpgStripFlag(this)" onerror="this.remove()">` : ""}<span>${esc(initials(p.name))}</span>${isDir ? `<u>Director</u>` : ""}</div><b>${esc(p.name)}</b><i>${esc(isDir ? "Director" : (p.character || ""))}</i></div>`;
+  const pp = (p, isDir) => `<div class="mpg-pp${isDir ? " dir" : ""}"><div class="mpg-pi">${p.profile_path ? `<img alt="" loading="lazy" src="${esc(mpgImg(p.profile_path, "w185"))}" onload="gpgStripFlag(this)" onerror="this.remove()">` : ""}<span>${esc(initials(p.name))}</span></div><b>${esc(p.name)}</b><i>${esc(isDir ? "Director" : (p.character || ""))}</i></div>`;
   const castList = dirs.map(p => pp(p, true)).concat(cast.slice(0, 60).map(p => pp(p, false)));
   const castStrip = castList.length ? gpgStripW(castList.join("")) : "";
   const KEY_JOBS = [["Director", ["Director"]], ["Screenplay", ["Screenplay"]], ["Writer", ["Writer"]], ["Story", ["Story", "Novel", "Characters"]], ["Producers", ["Producer"]], ["Executive producers", ["Executive Producer"]], ["Music", ["Original Music Composer"]], ["Cinematography", ["Director of Photography"]], ["Editing", ["Editor"]], ["Production design", ["Production Design"]], ["Costume design", ["Costume Design"]], ["Casting", ["Casting"]], ["Visual effects", ["Visual Effects Supervisor"]], ["Stunts", ["Stunt Coordinator"]]];
@@ -8096,7 +7654,7 @@ function mpgLbDraw(){
   let lb = $("mpgLb"); if(!lb){ lb = document.createElement("div"); lb.id = "mpgLb"; lb.className = "gpg-lb"; document.body.appendChild(lb); }
   const s = mpgLb; if(!s){ mpgLbHide(); return; }
   lb.classList.add("show"); lb.classList.toggle("mpg-scm", s.mode === "scores");
-  if(s.mode === "scores"){ lb.innerHTML = `<div class="mpg-scw" onclick="if(event.target===this)mpgLbClose()"><div class="mpg-scs"><div class="mpg-sch"><b>Other scores</b><button class="gpg-pill" onclick="mpgLbClose()">Close</button></div>${s.html}</div></div>`; return; }
+  if(s.mode === "scores"){ lb.innerHTML = `<div class="mpg-scw" onclick="if(event.target===this)mpgLbClose()"><div class="mpg-scs"><div class="mpg-sch"><b>All scores</b><button class="gpg-pill" onclick="mpgLbClose()">Close</button></div>${s.html}</div></div>`; return; }
   if(s.mode === "vid"){
     lb.innerHTML = `<div class="gpg-lbt"><span class="mpg-lbn">${esc(s.v.name || s.v.type || "")}</span><span class="mpg-lbr"><a class="gpg-pill" href="https://www.youtube.com/watch?v=${esc(s.v.key)}" target="_blank" rel="noopener">YouTube ↗</a><button class="gpg-pill" onclick="mpgLbClose()">Close</button></span></div><div class="mpg-vf"><iframe src="https://www.youtube-nocookie.com/embed/${esc(s.v.key)}?autoplay=1&playsinline=1&rel=0" title="${esc(s.v.name || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe></div>`;
     return;
@@ -8279,8 +7837,6 @@ function dpRender(){
   document.querySelectorAll("#dpBody .dp-wheel").forEach(l => { const el = l.querySelector(".on"); if(el) l.scrollTop = el.offsetTop - l.clientHeight / 2 + el.offsetHeight / 2; });
 }
 function dpFix(){ const c = dpCtx, y0 = new Date(c.lo).getFullYear(), y1 = new Date(c.hi).getFullYear(); c.y = Math.max(y0, Math.min(y1, c.y)); c.d = Math.min(c.d, new Date(c.y, c.m, 0).getDate()); }
-function dpStep(k, dir){ const c = dpCtx; if(k === "m") c.m = (c.m + dir + 11) % 12 + 1; else if(k === "d"){ const n = new Date(c.y, c.m, 0).getDate(); c.d = (c.d + dir + n - 1) % n + 1; } else c.y += dir; dpFix(); dpRender(); }
-function dpList(k){ dpCtx.col = dpCtx.col === k ? null : k; dpRender(); }
 function dpPick(k, v){ dpCtx[k] = v; dpCtx.col = null; dpFix(); dpRender(); }
 function dpSave(){
   const c = dpCtx, f = c && dpFind(c.id); if(!f) return closeModal("dpModal");
@@ -8485,7 +8041,6 @@ function arcListClose(){
 }
 window.addEventListener("popstate", () => { if(gpgOpenId || Date.now() < gpgSkipUntil || mpgOpenId || Date.now() < mpgSkipUntil) return; if(arcList.games || arcList.movies || yrOpen != null){ arcList.games = arcList.movies = null; yrOpen = null; arcOpen = null; render(); window.scrollTo(0, 0); } });   // the phone's Back button leaves the list
 /* ---- v2.7.0: Archive shows page, show log, Years page ---- */
-const catOfShow = it => SHOW_CATS.find(c => (S.vault[c] || []).includes(it) || (S[c] || []).includes(it)) || "tv";
 function arcPartial(it){   // some seasons are in the Archive but the rest still waits in the Library or Season
   if(Array.isArray(it.groups)) return showPieces(it).some(p => p.book !== "vault" && (p.it.groups || []).length);   // v3.0.5 — shows: one record, so ask the record
   return false;
@@ -9011,19 +8566,6 @@ function rateSoon(id, gid){ setTimeout(() => { try{ if(gid){ const o = showOwner
     const f0 = myrFind(id); if(f0 && f0.it.replayOf){ const o = myrFind(f0.it.replayOf); if(o) id = o.it.id; }
     if(myrFind(id)) myrOpen(id, gid || null); }catch(e){} }, 280); }   // v3.0.7 — another play / watch: the score lives on the original title; the menu opens with your current score (keep it or change it), never a second score
 
-// v3.0.2 — a title finished more than once this season shows once per finish (↻ 2nd, ↻ 3rd …), like the Archive years lists
-function seasonRunsExpand(list){
-  const cy = new Date((S.seasonStart || todayStr()) + "T00:00:00").getFullYear(), out = [];
-  list.forEach(it => {
-    const rs = arcRuns(it).map((r, i) => ({ i, y: new Date(dtTs(r)).getFullYear() })).filter(x => x.y === cy);
-    if(!rs.length){ out.push(it); return; }
-    rs.forEach((x, k) => {
-      if(k === 0 && x.i === 0){ out.push(it); return; }
-      const w = Object.create(it); if(k > 0) w.id = it.id + "~" + x.i; w._src = it; w._mark = ordn(x.i + 1); out.push(w);
-    });
-  });
-  return out;
-}
 
 // v3.0.5 — a new season of a show you follow lands in the Library by itself (TMDB is asked at most every 3 days per show)
 const SHOWS_CHK_KEY = "expedition-shows-chk", SHOWS_SKIP_KEY = "expedition-shows-skip";
