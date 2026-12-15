@@ -1147,10 +1147,6 @@ body.gpg-lock{overflow:hidden}
 .spg-panel{margin-top:14px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line-soft)}
 .spg-ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .spg-ph b{font-size:19px;font-weight:600;min-width:0;overflow-wrap:anywhere}
-.spg-ph span{flex:none;font:500 10.5px "IBM Plex Mono",monospace;color:var(--muted)}
-.spg-pm2{margin-top:4px;font-size:12px;color:var(--muted)}
-.spg-panel .season-grid{margin-top:12px}
-.spg-panel .stat.gpg-tap{cursor:pointer}
 .spg-bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:16px;padding:0 2px;overflow-x:auto;scrollbar-width:none}
 .spg-bar{flex:1 0 7px;max-width:28px;border-radius:3px 3px 0 0;background:var(--rc,var(--line));cursor:pointer;opacity:.92}
 .spg-bar.none{height:6px!important;background:var(--line)}
@@ -1167,29 +1163,53 @@ body.gpg-lock{overflow:hidden}
 .spg-eth s{position:absolute;right:3px;bottom:3px;z-index:2;text-decoration:none;width:16px;height:16px;border-radius:50%;background:#58b774;color:#08140c;font:700 10px/16px "Inter",sans-serif;text-align:center}
 .spg-et{min-width:0;flex:1}
 .spg-et b{display:block;font-size:13px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spg-ep.open .spg-et b{white-space:normal;overflow:visible;overflow-wrap:anywhere}
 .spg-et i{display:block;margin-top:2px;font-style:normal;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .spg-es{flex:none;min-width:38px;text-align:center;padding:6px 0;border-radius:8px;font:700 13px "IBM Plex Mono",monospace;background:var(--rc);color:var(--rct)}
 .spg-es.none{background:transparent;color:var(--muted-dim);border:1px dashed var(--line)}
 .spg-eb{padding:0 10px 12px}
 .spg-eb>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:10px;background:#161d19}
 .spg-eb p{margin:0 0 4px;font-size:13px;line-height:1.6;white-space:pre-line}
-.spg-mapw{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:10px;border-radius:12px;background:var(--panel);border:1px solid var(--line-soft)}
-.spg-map{display:grid;gap:3px;width:max-content}
+.spg-mapw{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:10px 0;border-radius:12px;background:var(--panel);border:1px solid var(--line-soft)}
+.spg-map{display:grid;gap:3px;width:max-content;padding:0 10px}
 .spg-map i{display:block;height:22px;border-radius:4px;background:var(--line-soft);font:700 9.5px/22px "IBM Plex Mono",monospace;font-style:normal;text-align:center;color:var(--muted-dim);cursor:pointer}
 .spg-map i[class*="rc-"]{background:var(--rc);color:var(--rct)}
 .spg-map i.h{background:none;height:16px;line-height:16px;font-weight:500;font-size:9px;color:var(--muted);cursor:default}
-.spg-map i.h.l{position:sticky;left:0;z-index:1;height:22px;line-height:22px;font-size:10.5px;background:var(--panel);cursor:pointer}
+.spg-map i.h.l,.spg-map i.h.l0{position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:-10px 0 0 var(--panel),3px 0 0 var(--panel),0 3px 0 var(--panel),0 -3px 0 var(--panel),3px 3px 0 var(--panel),3px -3px 0 var(--panel)}
+.spg-map i.h.l{height:22px;line-height:22px;font-size:10.5px;cursor:pointer}
 .spg-map i.h.l.on{color:var(--brass)}
 .spg-map i.x{background:none;cursor:default}
 .spg-map i.e0{background:transparent;border:1px dashed var(--line)}
-.spg-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font:500 10px "IBM Plex Mono",monospace;color:var(--muted)}
-.spg-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--rc);vertical-align:-1px}
 .spg-dot{margin-left:6px;text-transform:none;letter-spacing:0;color:var(--brass)}
 .spg-avg{display:grid;grid-template-columns:30px 1fr 34px;gap:10px;align-items:center;margin-top:9px;cursor:pointer;font:600 11px "IBM Plex Mono",monospace;color:var(--muted)}
 .spg-trk{position:relative;height:10px;border-radius:6px;background:var(--line-soft)}
 .spg-trk i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--rc)}
 .spg-trk u{position:absolute;top:-4px;width:3px;height:18px;border-radius:2px;background:var(--brass);box-shadow:0 0 0 2px var(--panel2,var(--bg));text-decoration:none}
 .spg-avg b{text-align:right;color:var(--rcx)}
+/* v3.4.1 — season panel: control tiles under the name, key numbers above the description */
+.spg-ctl{display:grid;grid-template-columns:.95fr 1.1fr 1.2fr;gap:8px;margin-top:12px}
+.spg-c{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:11px 6px 9px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-align:center;-webkit-tap-highlight-color:transparent}
+.spg-c[role=button]{cursor:pointer}
+.spg-c>span{font:500 9.5px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.spg-c>b{font:700 22px/1.1 "IBM Plex Mono",monospace;color:var(--ink)}
+.spg-c>i{font-style:normal;font-size:10px;color:var(--muted-dim,var(--muted))}
+.spg-c.sc{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,var(--bg))}
+.spg-c.sc>b{font-size:30px;color:var(--rcx)}
+.spg-c.sc.empty{border-style:dashed;border-color:var(--line);background:var(--bg)}
+.spg-c.sc.empty>b{color:var(--brass)}
+.spg-c.dt>b{font:600 14px/1.25 "Inter",sans-serif;padding:6px 0 4px;color:var(--brass)}
+.spg-c.dt{border-color:var(--brass-line,var(--line))}
+.spg-pm{display:flex;align-items:center;justify-content:center;gap:3px;margin:2px 0}
+.spg-pm b{min-width:28px;font:700 20px "IBM Plex Mono",monospace;color:var(--ink)}
+.spg-pm button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px/1 "Inter",sans-serif;cursor:pointer;padding:0}
+.spg-pm button:active{background:var(--line)}
+.spg-note{margin-top:10px;padding:9px 12px;border-radius:11px;background:var(--bg);border:1px solid var(--line-soft);font-size:12.5px;color:var(--muted)}
+.spg-info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.spg-info>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border-radius:12px;background:var(--bg);border:1px solid var(--line-soft);min-width:0}
+.spg-info b{text-transform:none;font:700 18px/1.1 "IBM Plex Mono",monospace;color:var(--ink);white-space:nowrap}
+.spg-info span{font:500 9.5px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.spg-info>div.sc{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 16%,var(--bg))}
+.spg-info>div.sc b{color:var(--rcx)}
 .mpg-scs{width:100%;max-width:380px;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 8px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .mpg-sch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.mpg-sch b{font:600 16px "Fraunces",serif}
 .mpg-scr{display:flex;align-items:center;gap:13px;padding:9px 0;border-top:1px solid var(--line-soft)}
@@ -1471,7 +1491,7 @@ SEASON METER (v3.1.2): sfMeterHtml({cat,played,goal,top,bot}) = one bar in the p
 V3.2.1 (fix update): DLC are covers of their own in the Library (dlcLibraryItems -> libBook in Library mode; dlcAsGame(g,d,true) sets _lib) and in the Archive list "Played DLCs" (dlcArcItems, ARC_LISTS.games "dlc"; arcMini routes a _dlc cover to gmToggle). A DLC is in Season when dlcLive(g,d): d.inSeason, or its game is in Season and d.pin !== "library" (d.pin = "library" = this one DLC stays in the Library); dlcInLibrary = unfinished, not abandoned, not live. dlcMove / dlcAbandon / dlcRestore. DLC can be abandoned (d.abandoned, d.abandonGoal). dlcSync no longer holds an Archive game back: a finished game stays in the Archive, isSeasonItemDone(games) ignores DLC, old dlcHold games go home. DLC page: dlcParentSec (the game), gpgRow/gpgActRow button rows. Target editing: tgtEdit(gid,did) + #tgtModal (tgtSave/tgtReset). Archive game page: play-through column = arcLogPt (logMode "pt": only play-through steps + dates), Played = gmPlayEdit, last played = nothing. appConfirm({title,text,ok,danger},fn) + #cfmModal replace the browser confirm() for remove/abandon/delete asks (removeGame, arcRemove, dlcRemove take an optional after callback). abandonItem(cat,id,pre) asks, abandonDo does it (a Library game that is dropped moves to the Archive's abandoned list). The Season game hero has no bottom link row any more (Details page has the buttons).
 V3.2.2 (fix update): arcEvents gives a game dated only by lastActive its own entry even when its DLC have dates (was: game missing from the Years list and Season); DLC events carry {d}; yrData D.dlc + renderYears "DLCs" section (yr-ab yr-dlc) between finished and abandoned, covers from dlcArcObj(g,d). Fallback title span behind covers hidden by CSS :has(img) (dimmed .dlcp.fin covers showed it through). DLC own backdrop: d.backdropId/backdropY/backdropCustom/bdChecked, dlcAsGame/dlcArcObj use it with the game's as fallback; gpgHtml for a DLC page: saved -> its own core artworks/screenshots -> game's (_pbd); gpgBackdrop -> gmBackdrop(id, did) edits the DLC. DLC release dates: dlcStoreInfo (first_release_date, else the earliest release_dates), dlcBackfill (40 ids per IGDB call, once per DLC via bdChecked), also from gpgFetch core/rel and dlcListLoad. libRemainingMin / goalMinutes no longer add a game's DLC (DLC are covers of their own); Library stats count DLC covers. dlcDatesFix (runs once on first render, undo map localStorage expedition-pre322): finished DLC marked on the same day with the game finished 60+ days earlier get an estimated date (genDate); dpSave kind dlc sets dateSet; the DLC page finished tile edits the date (dlcDateEdit, dpFind).
 v3.3.2: backdrop picker = grid only (60% sheet, tap saves); Global score = mpgGlobal (IMDb/Letterboxd/TMDB/Trakt weighted by votes); Library games DLC filter = FLT_STORE.games.dlc; unused functions/CSS audited and removed (re-run an "only mentioned once" scan next time).
-SHOW PAGE (v3.4.0): §SHOW-PAGE (spg*). Tapping an Archive show (Archive Shows page, Years lists: arcMini) calls spgOpen(id,"archive",gid) at once; arcToggle/arcBtns/yrRate are gone, arcShelfHtml draws plain posters for all three categories (no cell, no FLIP; only game covers keep data-pid). Page = #spgPage (class "mpg spg": same shell CSS as the movie page; own scroll, history {spg:1}, spgStack, spgSkipUntil; popstate checks mpgSkipUntil first because the video/image/score viewer is the shared #mpgLb, opened with mpgLb={...,show:true}). Data: spgFetch(it) → spgCache[tmdbId] = {tm (one TMDB call), ss {n: season with episodes, 15 seasons per append_to_response call}, mdb (MDBList /tmdb/show via mpgMdbGet(tid,"show")), omdb (mpgOmdb)}; memory only. spgRows(it,tm) = one row per TMDB season with the group of the books that belongs to it (grpNum / name / same-count order), state fin|sea|lib|"" ; episode score spgEpV = IMDb from tvEntry cache else TMDB vote. Selected season = spgSel (opened from a Years entry: spgSelGid). Sections: ribbon, score tiles, next episode, Seasons (deck + spgPanel: bars, episode rows, rate/date/plays through myrOpen/dpOpen/arcGrpPlays on the owner piece), Episode map (spgMapHtml: heat map + season averages with my score), Archive entry, cast/crew/media/reviews/similar/watch/details/links.
+SHOW PAGE (v3.4.1 changes: specials (season 0) are never listed or counted; tapping the open season poster hides its panel (spgHide, spgPick toggles, spgShow always opens); season panel = name, three control tiles (.spg-ctl: My score / Finished / Watched ±), key numbers (.spg-info), description, bars, episodes; map labels are sticky with a solid backing; no colour legend; crew shown as lines per role): §SHOW-PAGE (spg*). v3.4.0: Tapping an Archive show (Archive Shows page, Years lists: arcMini) calls spgOpen(id,"archive",gid) at once; arcToggle/arcBtns/yrRate are gone, arcShelfHtml draws plain posters for all three categories (no cell, no FLIP; only game covers keep data-pid). Page = #spgPage (class "mpg spg": same shell CSS as the movie page; own scroll, history {spg:1}, spgStack, spgSkipUntil; popstate checks mpgSkipUntil first because the video/image/score viewer is the shared #mpgLb, opened with mpgLb={...,show:true}). Data: spgFetch(it) → spgCache[tmdbId] = {tm (one TMDB call), ss {n: season with episodes, 15 seasons per append_to_response call}, mdb (MDBList /tmdb/show via mpgMdbGet(tid,"show")), omdb (mpgOmdb)}; memory only. spgRows(it,tm) = one row per TMDB season with the group of the books that belongs to it (grpNum / name / same-count order), state fin|sea|lib|"" ; episode score spgEpV = IMDb from tvEntry cache else TMDB vote. Selected season = spgSel (opened from a Years entry: spgSelGid). Sections: ribbon, score tiles, next episode, Seasons (deck + spgPanel: bars, episode rows, rate/date/plays through myrOpen/dpOpen/arcGrpPlays on the owner piece), Episode map (spgMapHtml: heat map + season averages with my score), Archive entry, cast/crew/media/reviews/similar/watch/details/links.
 MOVIE PAGE (v3.3.0): §MOVIE-PAGE. Tapping an Archive movie poster (shelf, Top 100 / lists, Years: arcMini) calls mpgOpen(id) at once; no Log/Details/Remove cell and no FLIP (movie minis have no data-pid; arcToggle is now only used by shows). Page = #mpgPage (own scroll, history state {mpg:1}, mpgStack for movie → movie via mpgGo, popstate in the module, mpgSkipUntil like gpgSkipUntil). Data: mpgFetch(it) → mpgCache[tmdbId] = {tm (one TMDB call with append_to_response), mdb (MDBList raw), omdb (cached 30 days in localStorage expedition-omdb-movies-v1), col (collection)}; nothing is stored on the movie except fresher MDBList scores (mpgSaveScores → applyMdbRatings). mpgHtml(it) draws everything; mpgPaint is called from render(). Region for where-to-watch/release dates/age rating = mpgReg() (localStorage expedition-mpg-region, default TR). Viewer for videos/images = #mpgLb (history state {mpgLb:1}); strips reuse gpgStripW/gpgStripTouch.
 MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/records from every load path (storage, import, backup restore, cloud); c2PushOnce deletes leftover manga cloud docs quietly.
  §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
@@ -1573,7 +1593,7 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.4.0"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.4.1"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -7734,7 +7754,7 @@ function mpgUseBackdrop(){
 //   and every episode (still, air date, runtime, score, overview, crew, guest stars), an episode map (heat map of every episode score) and a season-average chart with your own scores on it.
 //   Data: spgFetch(it) → spgCache[tmdbId] = { tm (one TMDB call with append_to_response), ss {seasonNumber: TMDB season with episodes}, mdb, omdb, ... }. Memory only; nothing new is saved on the show.
 //   Episode scores: IMDb from the device cache of the Season/Library pages (tvEntry, filled by tvEnsure with the OMDb key) first, else TMDB's own vote.
-let spgOpenId = null, spgLast = "", spgSkipUntil = 0, spgT = null, spgYTo = null, spgStack = [], spgSel = null, spgSelGid = null, spgEpOpen = null;
+let spgOpenId = null, spgLast = "", spgSkipUntil = 0, spgT = null, spgYTo = null, spgStack = [], spgSel = null, spgSelGid = null, spgEpOpen = null, spgHide = false;
 const spgCache = {};   // tmdbId → { tm, ss: {n: season}, mdb, omdb, errs: [], fatal: "", mdbErr: "", run, st: "loading" | "done" | "failed" }
 function spgFind(id){ const f = arcFind(id); return f && isShowCat(f.cat) ? f.it : null; }
 function spgOwn(tid){   // is this TMDB show in one of the books? → { it, where } (the Archive piece first)
@@ -7778,7 +7798,7 @@ function spgFetch(it){
   return c;
 }
 async function spgSeasons(c, tid){   // every season with its episodes: up to 15 seasons per request (TMDB's append_to_response)
-  const nums = ((c.tm && c.tm.seasons) || []).filter(s => s.season_number > 0 || s.episode_count > 0).map(s => s.season_number);
+  const nums = ((c.tm && c.tm.seasons) || []).filter(s => s.season_number > 0).map(s => s.season_number);
   for(let i = 0; i < nums.length; i += 15){
     const part = nums.slice(i, i + 15);
     try{
@@ -7814,7 +7834,7 @@ function spgRows(it, tm){
   const state = (g, book) => g ? (showFin(g, book) ? "fin" : book === "season" ? "sea" : book === "library" ? "lib" : "") : "";
   let rows;
   if(tm && Array.isArray(tm.seasons) && tm.seasons.length){
-    rows = tm.seasons.filter(s => s.season_number > 0 || s.episode_count > 0).map(s => ({ n: s.season_number, s, g: null, owner: null, book: "" }));
+    rows = tm.seasons.filter(s => s.season_number > 0).map(s => ({ n: s.season_number, s, g: null, owner: null, book: "" }));
     rows.sort((a, b) => (a.n === 0 ? 1e6 : a.n) - (b.n === 0 ? 1e6 : b.n));
     const byN = {}; rows.forEach(r => { byN[r.n] = r; });
     const rest = [];
@@ -7850,7 +7870,7 @@ function spgCard(r, sel){
   const g = r.g, my = g && g.myRating ? +g.myRating.s : null, poster = r.s && r.s.poster_path ? mpgImg(r.s.poster_path, "w185") : "", cnt = r.s && r.s.episode_count > 0 ? r.s.episode_count : (g ? g.total : 0);
   const yr = r.s && r.s.air_date ? r.s.air_date.slice(0, 4) : "";
   const badge = r.st === "fin" ? `<u class="fin">✓</u>` : r.st === "sea" ? `<u class="sea">▶</u>` : r.st === "lib" ? `<u class="lib">LIB</u>` : "";
-  return `<div class="spg-sd${r.n === sel ? " on" : ""}" onclick="spgPick(${r.n})"><div class="spg-sdp">${poster ? `<img alt="" loading="lazy" src="${esc(poster)}" onload="gpgStripFlag(this)" onerror="this.remove()">` : ""}<span>${esc(spgLabel(r))}</span>${badge}${my != null ? `<em class="${ratingClass(my * 10)}">${my}</em>` : ""}</div><b>${esc(spgShort(r))}</b><i>${cnt ? cnt + " ep" : "—"}${yr ? " · " + yr : ""}</i></div>`;
+  return `<div class="spg-sd${r.n === sel && !spgHide ? " on" : ""}" onclick="spgPick(${r.n})"><div class="spg-sdp">${poster ? `<img alt="" loading="lazy" src="${esc(poster)}" onload="gpgStripFlag(this)" onerror="this.remove()">` : ""}<span>${esc(spgLabel(r))}</span>${badge}${my != null ? `<em class="${ratingClass(my * 10)}">${my}</em>` : ""}</div><b>${esc(spgShort(r))}</b><i>${cnt ? cnt + " ep" : "—"}${yr ? " · " + yr : ""}</i></div>`;
 }
 function spgEpRow(it, c, r, ep, i, v){
   const n = r.n, k = n + ":" + ep.episode_number, open = spgEpOpen === k, g = r.g;
@@ -7875,19 +7895,22 @@ function spgPanel(it, c, rows, sel){
   const vals = eps.map(ep => spgEpV(it, sel, ep)), sc = vals.filter(Boolean), avg = sc.length ? Math.round(sc.reduce((a, x) => a + x.v, 0) / sc.length) : null;
   const run = eps.reduce((a, ep) => a + (ep.runtime > 0 ? ep.runtime : 0), 0);
   const first = eps.find(e => e.air_date), last = eps.slice().reverse().find(e => e.air_date);
-  const head = `<div class="spg-ph"><b class="serif">${esc(label)}</b><span>${esc((r.s && r.s.air_date ? r.s.air_date.slice(0, 4) : "") + (r.st === "fin" ? " · in your Archive" : r.st === "sea" ? " · in your Season" : r.st === "lib" ? " · in your Library" : ""))}</span></div>`
-    + `<div class="spg-pm2">${[eps.length ? eps.length + " episodes" : (r.s && r.s.episode_count ? r.s.episode_count + " episodes" : ""), run > 0 ? fmtHrMin(run) : "", first && last ? (first.air_date === last.air_date ? mpgDate(first.air_date) : mpgDate(first.air_date) + " → " + mpgDate(last.air_date)) : ""].filter(Boolean).map(esc).join(" · ")}</div>`;
-  /* what the books say about this season */
-  let own = "";
+  const head = `<div class="spg-ph"><b class="serif">${esc(label)}</b></div>`;
+  /* the three things you do with a finished season, right under its name; for other seasons a status note */
   const arcOwn = g && r.owner && arcFind(r.owner.id);
+  let own = "";
   if(g && r.st === "fin" && arcOwn){
-    const t = grpTs(g), plays = g.plays == null ? 1 : g.plays, my = g.myRating ? +g.myRating.s : null;
-    own = `<div class="season-grid">${stat(my != null ? my : "＋", my != null ? "My score" : "Tap to rate", `myrOpen('${r.owner.id}','${g.id}')`)}${stat(avg != null ? avg : "—", "Episode score", "")}${stat(t ? fmtDt(tsDt(t)) : "unknown", "Finished · edit", `dpOpen('${r.owner.id}','grp','${g.id}')`)}</div>`
-      + `<div class="dt-row"><span>Times watched: <b>${plays}</b></span><button class="btn" onclick="arcGrpPlays('${r.owner.id}','${g.id}',-1)">−</button><button class="btn" onclick="arcGrpPlays('${r.owner.id}','${g.id}',1)">+</button></div>`;
+    const t = grpTs(g), plays = g.plays == null ? 1 : g.plays, my = g.myRating ? +g.myRating.s : null, oid = r.owner.id;
+    own = `<div class="spg-ctl"><div class="spg-c sc ${my != null ? ratingClass(my * 10) : "empty"}" role="button" onclick="myrOpen('${oid}','${g.id}')"><span>My score</span><b>${my != null ? my : "＋"}</b><i>${my != null ? "tap to edit" : "tap to rate"}</i></div>`
+      + `<div class="spg-c dt" role="button" onclick="dpOpen('${oid}','grp','${g.id}')"><span>Finished</span><b>${t ? esc(fmtDt(tsDt(t))) : "unknown"}</b><i>tap to edit</i></div>`
+      + `<div class="spg-c pl"><span>Watched</span><div class="spg-pm"><button onclick="arcGrpPlays('${oid}','${g.id}',-1)" aria-label="One less">−</button><b>${plays}×</b><button onclick="arcGrpPlays('${oid}','${g.id}',1)" aria-label="One more">+</button></div><i>times</i></div></div>`;
   }else{
     const note = !g ? "Not in your books." : r.st === "sea" ? `In your Season book · ${g.watched || 0} of ${g.total || 0} episodes watched.` : r.st === "lib" ? "Waiting in your Library." : "Finished.";
-    own = `<div class="season-grid">${stat(avg != null ? avg : "—", "Episode score", "")}${stat(eps.length || (r.s && r.s.episode_count) || "—", "Episodes", "")}${stat(run > 0 ? fmtHrMin(run) : "—", "Runtime", "")}</div><div class="gpg-note mpg-dim" style="margin-top:10px">${esc(note)}</div>`;
+    own = `<div class="spg-note">${esc(note)}</div>`;
   }
+  /* key numbers of the season, above its description */
+  const nEp = eps.length || (r.s && r.s.episode_count) || 0;
+  const info = `<div class="spg-info"><div><b>${nEp || "—"}</b><span>Episodes</span></div><div><b>${run > 0 ? esc(fmtHrMin(run)) : "—"}</b><span>Runtime</span></div><div class="${avg != null ? "sc " + ratingClass(avg) : ""}"><b>${avg != null ? avg : "—"}</b><span>Episode score</span></div></div>`;
   const ov = (sd && sd.overview || "").trim();
   const desc = ov ? `<div class="mpg-desc" style="margin-top:12px"><p>${esc(ov)}</p></div>` : "";
   /* score bars: one per episode, tap one to open it below */
@@ -7899,17 +7922,17 @@ function spgPanel(it, c, rows, sel){
       + `<div class="spg-bl"><span class="${ratingClass(best.v)}">▲ E${eps[bi].episode_number} · ${best.v}</span><span class="${ratingClass(worst.v)}">▼ E${eps[wi].episode_number} · ${worst.v}</span></div>`;
   }
   let list = "";
-  if(eps.length) list = `<div class="spg-eps">${eps.map((ep, i) => spgEpRow(it, c, r, ep, i, vals[i])).join("")}</div>${sc.length ? `<div class="gpg-note mpg-dim" style="font-size:11px">Episode scores: IMDb when your Season or Library pages have loaded them, otherwise TMDB's own vote.</div>` : ""}`;
+  if(eps.length) list = `<div class="spg-eps">${eps.map((ep, i) => spgEpRow(it, c, r, ep, i, vals[i])).join("")}</div>`;
   else list = `<div class="gpg-note mpg-dim">${!it.tmdbId ? "Not linked to TMDB, so there is no episode list." : c && c.st === "loading" ? "Loading episodes…" : c && c.fatal ? esc(c.fatal) : "TMDB has no episode list for this one yet."}</div>`;
-  return `<div class="spg-panel">${head}${own}${desc}${bars}${list}</div>`;
+  return `<div class="spg-panel">${head}${own}${info}${desc}${bars}${list}</div>`;
 }
 function spgMapHtml(it, c, rows){   // the episode map: one row per season, one cell per episode, coloured by score
   const R = rows.map(r => { const sd = c && c.ss ? c.ss[r.n] : null, eps = sd && Array.isArray(sd.episodes) ? sd.episodes : []; return { r, eps, vals: eps.map(ep => spgEpV(it, r.n, ep)) }; }).filter(x => x.eps.length);
   if(!R.length || !R.some(x => x.vals.some(Boolean))) return "";
   const max = Math.min(220, Math.max(...R.map(x => x.eps.length)));
-  let cells = `<i class="h"></i>` + Array.from({ length: max }, (_, i) => `<i class="h">${(i + 1) % 5 === 0 || i === 0 ? i + 1 : ""}</i>`).join("");
+  let cells = `<i class="h l0"></i>` + Array.from({ length: max }, (_, i) => `<i class="h">${(i + 1) % 5 === 0 || i === 0 ? i + 1 : ""}</i>`).join("");
   R.forEach(x => {
-    cells += `<i class="h l${x.r.n === spgSel ? " on" : ""}" onclick="spgPick(${x.r.n})">${esc(spgShort(x.r))}</i>`;
+    cells += `<i class="h l${x.r.n === spgSel && !spgHide ? " on" : ""}" onclick="spgShow(${x.r.n})">${esc(spgShort(x.r))}</i>`;
     for(let i = 0; i < max; i++){
       const ep = x.eps[i], v = x.vals[i];
       cells += !ep ? `<i class="x"></i>` : v ? `<i class="${ratingClass(v.v)}" onclick="spgMapGo(${x.r.n},${ep.episode_number})">${v.v}</i>` : `<i class="e0" onclick="spgMapGo(${x.r.n},${ep.episode_number})"></i>`;
@@ -7919,13 +7942,12 @@ function spgMapHtml(it, c, rows){   // the episode map: one row per season, one 
   const best = all.reduce((a, x) => !a || x.v > a.v ? x : a, null), worst = all.reduce((a, x) => !a || x.v < a.v ? x : a, null);
   const mean = all.length ? Math.round(all.reduce((a, x) => a + x.v, 0) / all.length) : null;
   const tag = x => `S${x.n}·E${x.ep.episode_number} · ${esc(x.ep.name || "")}`;
-  const legend = `<div class="spg-leg">${[["rc-red", "<60"], ["rc-orange", "60"], ["rc-yellow", "70"], ["rc-lime", "80"], ["rc-green", "85"], ["rc-blue", "90"], ["rc-purple", "95+"]].map(a => `<span><i class="${a[0]}"></i>${a[1]}</span>`).join("")}</div>`;
   const avgRows = R.filter(x => x.vals.some(Boolean)).map(x => {
     const sc = x.vals.filter(Boolean), a = Math.round(sc.reduce((s, v) => s + v.v, 0) / sc.length), my = x.r.g && x.r.g.myRating ? +x.r.g.myRating.s : null;
-    return `<div class="spg-avg" onclick="spgPick(${x.r.n})"><span>${esc(spgShort(x.r))}</span><div class="spg-trk ${ratingClass(a)}"><i style="width:${a}%"></i>${my != null ? `<u style="left:calc(${my * 10}% - 1px)"></u>` : ""}</div><b class="${ratingClass(a)}">${a}</b></div>`;
+    return `<div class="spg-avg" onclick="spgShow(${x.r.n})"><span>${esc(spgShort(x.r))}</span><div class="spg-trk ${ratingClass(a)}"><i style="width:${a}%"></i>${my != null ? `<u style="left:calc(${my * 10}% - 1px)"></u>` : ""}</div><b class="${ratingClass(a)}">${a}</b></div>`;
   }).join("");
   const bestSeason = R.filter(x => x.vals.some(Boolean)).map(x => { const sc = x.vals.filter(Boolean); return { r: x.r, a: sc.reduce((s, v) => s + v.v, 0) / sc.length }; }).sort((a, b) => b.a - a.a)[0];
-  return `<div class="spg-mapw spg-keep"><div class="spg-map" style="grid-template-columns:34px repeat(${max},26px)">${cells}</div></div>${legend}`
+  return `<div class="spg-mapw spg-keep"><div class="spg-map" style="grid-template-columns:34px repeat(${max},26px)">${cells}</div></div>`
     + `<div class="gpg-sub" style="margin-top:18px">Season averages <span class="spg-dot">gold tick = your score</span></div><div class="spg-avgs">${avgRows}</div>`
     + `<div style="margin-top:12px">${mean != null ? gpgKv("Average of all episodes", String(mean)) : ""}${bestSeason && R.length > 1 ? gpgKv("Best season", esc(spgLabel(bestSeason.r)) + ` <i class="gpg-dim">· ${Math.round(bestSeason.a)}</i>`) : ""}${best ? gpgKv("Highest episode", `${tag(best)} <i class="gpg-dim">· ${best.v}</i>`) : ""}${worst && worst !== best ? gpgKv("Lowest episode", `${tag(worst)} <i class="gpg-dim">· ${worst.v}</i>`) : ""}</div>`;
 }
@@ -7950,7 +7972,7 @@ function spgHtml(it){
   const cred = `<div class="spg-cred">${genres.length ? `<div class="mpg-genres">${genres.map(g => `<span>${esc(g)}</span>`).join("")}</div>` : ""}${row(creators.length > 1 ? "Creators" : "Created by", creators.join(", "))}${row(nets.length > 1 ? "Networks" : "Network", nets.slice(0, 3).join(", "))}${row("Starring", star.length ? star.join(", ") : ((ex && ex.cast) || []).join(", "))}</div>`;
   /* season ribbon: one segment per season, as wide as its episodes */
   const cnt = k => real.filter(r => r.st === k).length, none = real.filter(r => !r.st).length;
-  const ribbon = real.length ? `<div class="spg-rib">${real.map(r => `<i class="${r.st}" style="flex:${Math.max(1, (r.s && r.s.episode_count) || (r.g && r.g.total) || 1)}" onclick="spgPick(${r.n});spgJump('sea')"></i>`).join("")}</div><div class="spg-ribl">${[["fin", cnt("fin"), "in Archive"], ["sea", cnt("sea"), "in Season"], ["lib", cnt("lib"), "in Library"], ["", none, "not added"]].filter(a => a[1]).map(a => `<span><i class="${a[0]}"></i>${a[1]} ${a[2]}</span>`).join("")}</div>` : "";
+  const ribbon = real.length ? `<div class="spg-rib">${real.map(r => `<i class="${r.st}" style="flex:${Math.max(1, (r.s && r.s.episode_count) || (r.g && r.g.total) || 1)}" onclick="spgShow(${r.n});spgJump('sea')"></i>`).join("")}</div><div class="spg-ribl">${[["fin", cnt("fin"), "in Archive"], ["sea", cnt("sea"), "in Season"], ["lib", cnt("lib"), "in Library"], ["", none, "not added"]].filter(a => a[1]).map(a => `<span><i class="${a[0]}"></i>${a[1]} ${a[2]}</span>`).join("")}</div>` : "";
   /* two wide score tiles: My score (the average of your seasons) and Global */
   const sc = spgScores(c), my = myS100(it), rated = rows.filter(r => r.g && r.g.myRating).length;
   const tile = (v, label, sub, click, cls) => `<div class="mpg-sc ${v != null ? ratingClass(v) : "empty"}${cls ? " " + cls : ""}"${click ? ` role="button" onclick="${click}"` : ""}>${v != null ? mpgRing(v, "", "", "", "") : `<div class="mpg-rw"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="26"/></svg><b>${esc(String(sub[0]))}</b></div>`}<div class="mpg-sct"><span>${label}</span><i>${sub[1]}</i></div></div>`;
@@ -7969,7 +7991,7 @@ function spgHtml(it){
     : `<div class="mpg-descw"><div class="mpg-desc mpg-dim">${loading ? "Loading from TMDB…" : it.tmdbId && (!MediaDB.providers.tmdb.key() || (c && c.fatal)) ? "The description could not be loaded." : it.tmdbId ? "TMDB has no description for this one." : "Not linked to TMDB, so there is nothing to show yet."}</div></div>`;
   /* seasons */
   const deck = rows.length ? gpgStripW(rows.map(r => spgCard(r, sel)).join(""), " spg-deck") : `<div class="gpg-note mpg-dim">${loading ? "Loading seasons…" : "No seasons to show."}</div>`;
-  const seasons = deck + spgPanel(it, c, rows, sel);
+  const seasons = deck + (spgHide ? "" : spgPanel(it, c, rows, sel));
   const mapHtml = spgMapHtml(it, c, rows);
   /* your Archive entry */
   const all = showAllGroups(it), fin = all.filter(x => showFin(x.g, x.book)), epsF = fin.reduce((a, x) => a + (x.g.total > 0 ? x.g.total : (x.g.watched || 0)), 0), hrs = epsF * (it.epLen || 0) / 60;
@@ -7996,7 +8018,7 @@ function spgHtml(it){
   const crew = (tm && tm.aggregate_credits && tm.aggregate_credits.crew) || [];
   const jobK = (x, jobs) => { let m = 0; (x.jobs || []).forEach(j => { if(jobs.includes(j.job)) m = Math.max(m, j.episode_count || 0); }); return m; };
   const KEY_JOBS = [["Directors", ["Director"]], ["Writers", ["Writer", "Teleplay", "Story", "Screenplay"]], ["Executive producers", ["Executive Producer"]], ["Producers", ["Producer"]], ["Music", ["Original Music Composer", "Music"]], ["Cinematography", ["Director of Photography"]], ["Editing", ["Editor"]], ["Production design", ["Production Design"]], ["Casting", ["Casting"]]];
-  const crewRows = KEY_JOBS.map(([lab, jobs]) => { const a = crew.filter(x => (x.jobs || []).some(j => jobs.includes(j.job))).map(x => ({ n: x.name, k: jobK(x, jobs) })).sort((a, b) => b.k - a.k); return a.length ? gpgKv(lab, esc(a.slice(0, 4).map(x => x.n + (x.k > 1 ? ` (${x.k} ep)` : "")).join(", ") + (a.length > 4 ? ` +${a.length - 4}` : ""))) : ""; }).join("");
+  const crewRows = KEY_JOBS.map(([lab, jobs]) => { const a = crew.filter(x => (x.jobs || []).some(j => jobs.includes(j.job))).map(x => ({ n: x.name, k: jobK(x, jobs) })).sort((a, b) => b.k - a.k); return a.length ? `<div class="gpg-sub">${esc(lab)}</div><div class="mpg-list">${a.slice(0, 8).map(x => `<div><b>${esc(x.n)}</b><span>${x.k > 0 ? x.k + " ep" : ""}</span></div>`).join("")}</div>` : ""; }).join("");
   const depts = {}; crew.forEach(x => { (depts[x.department || "Other"] = depts[x.department || "Other"] || []).push(x); });
   const crewFold = crew.length ? `<details class="gpg-det"><summary>Full crew · ${crew.length}</summary>${Object.keys(depts).sort().map(d => `<div class="gpg-sub">${esc(d)}</div><div class="mpg-list">${depts[d].slice(0, 50).map(x => `<div><b>${esc(x.name)}</b><span>${esc(((x.jobs || [])[0] || {}).job || "")}${x.total_episode_count > 1 ? " · " + x.total_episode_count + " ep" : ""}</span></div>`).join("")}</div>`).join("")}</details>` : "";
   /* media */
@@ -8086,7 +8108,7 @@ function spgPaintSoon(){ if(spgT || !spgOpenId) return; spgT = setTimeout(() => 
 function spgStart(it){ if(it.tmdbId && MediaDB.providers.tmdb.key()){ spgFetch(it); tvEnsure(it); } }
 function spgOpen(id, where, gid){
   const it = spgFind(id); if(!it) return;
-  spgOpenId = id; spgStack = []; spgLast = ""; spgYTo = 0; spgSel = null; spgSelGid = gid || null; spgEpOpen = null;
+  spgOpenId = id; spgStack = []; spgLast = ""; spgYTo = 0; spgSel = null; spgSelGid = gid || null; spgEpOpen = null; spgHide = false;
   let el = $("spgPage"); if(!el){ el = document.createElement("div"); el.id = "spgPage"; el.className = "mpg spg"; document.body.appendChild(el); }
   el.classList.add("show"); el.scrollTop = 0; document.body.classList.add("gpg-lock");
   try{ history.pushState({ spg: 1 }, ""); }catch(e){}
@@ -8094,11 +8116,11 @@ function spgOpen(id, where, gid){
 }
 function spgGo(id){   // another show from inside the page (More like this): Back returns to this one
   const it = spgFind(id); if(!it || id === spgOpenId) return; const el = $("spgPage");
-  spgStack.push({ id: spgOpenId, y: el ? el.scrollTop : 0, sel: spgSel }); spgOpenId = id; spgLast = ""; spgYTo = 0; spgSel = null; spgSelGid = null; spgEpOpen = null;
+  spgStack.push({ id: spgOpenId, y: el ? el.scrollTop : 0, sel: spgSel }); spgOpenId = id; spgLast = ""; spgYTo = 0; spgSel = null; spgSelGid = null; spgEpOpen = null; spgHide = false;
   try{ history.pushState({ spg: 1 }, ""); }catch(e){}
   spgPaint(true); spgStart(it);
 }
-function spgPop(){ const p = spgStack.pop(); if(!p) return spgCloseNow(); if(!spgFind(p.id)) return spgPop(); spgOpenId = p.id; spgLast = ""; spgYTo = p.y; spgSel = p.sel; spgSelGid = null; spgEpOpen = null; spgPaint(true); const it = spgFind(p.id); if(it) spgStart(it); }
+function spgPop(){ const p = spgStack.pop(); if(!p) return spgCloseNow(); if(!spgFind(p.id)) return spgPop(); spgOpenId = p.id; spgLast = ""; spgYTo = p.y; spgSel = p.sel; spgSelGid = null; spgEpOpen = null; spgHide = false; spgPaint(true); const it = spgFind(p.id); if(it) spgStart(it); }
 function spgCloseNow(){   // no history work here: used when the phone's Back button already moved it
   spgOpenId = null; spgStack = []; spgLast = ""; spgEpOpen = null;
   const el = $("spgPage"); if(el){ el.classList.remove("show"); el.innerHTML = ""; }
@@ -8117,10 +8139,14 @@ window.addEventListener("popstate", () => {
   if(Date.now() < mpgSkipUntil) return;   // the video / image / score viewer was just closed by this same Back press
   if(spgOpenId){ if(spgStack.length) spgPop(); else spgCloseNow(); spgSkipUntil = Date.now() + 600; }
 });
-function spgPick(n){ spgSel = n; spgSelGid = null; spgEpOpen = null; spgPaint(true); }
+function spgPick(n){   // a season poster: tap to open its panel, tap the open one again to hide it
+  if(n === spgSel && !spgHide){ spgHide = true; spgEpOpen = null; } else { spgSel = n; spgHide = false; spgEpOpen = null; }
+  spgSelGid = null; spgPaint(true);
+}
+function spgShow(n){ spgSel = n; spgHide = false; spgSelGid = null; spgEpOpen = null; spgPaint(true); }   // ribbon / map / chart: always opens, never hides
 function spgEp(n, e){ const k = n + ":" + e; spgEpOpen = spgEpOpen === k ? null : k; spgPaint(true); }
 function spgMapGo(n, e){
-  spgSel = n; spgSelGid = null; spgEpOpen = n + ":" + e; spgPaint(true);
+  spgSel = n; spgHide = false; spgSelGid = null; spgEpOpen = n + ":" + e; spgPaint(true);
   const el = document.getElementById("spge-" + n + "-" + e); if(el) el.scrollIntoView({ block: "center" });
 }
 function spgJump(id){ const el = document.getElementById("spgs-" + id); if(el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }
