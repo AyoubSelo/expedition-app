@@ -1259,7 +1259,7 @@ body.gpg-lock{overflow:hidden}
 .ds-pm b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:11.5px;line-height:1.25;font-weight:500;color:var(--ink)}
 .ds-pm i{display:block;margin-top:1px;font-style:normal;font-size:10.5px;color:var(--muted)}
 .ds-own{position:absolute;right:4px;top:4px;z-index:3;text-decoration:none;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:rgba(10,14,12,.86);border:1px solid #58b774;color:#58b774;font:700 9px/16px "IBM Plex Mono",monospace;text-align:center}
-.ds-own.library{border-color:#8f7fc4;color:#a99bd8}.ds-own.season{border-color:#6fa87d;color:#6fa87d}
+.ds-own.library{border-color:#8f7fc4;color:#a99bd8}
 .ds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
 .ds-grid .ds-pm{width:auto}
 .ds-bar{display:flex;align-items:center;gap:12px;margin:0 0 14px}
@@ -1284,49 +1284,37 @@ body.gpg-lock{overflow:hidden}
 .ds-clr{flex:none;width:30px;height:30px;border-radius:15px;border:0;background:rgba(255,255,255,.07);color:var(--muted);font-size:12px;cursor:pointer;touch-action:manipulation}
 .ds-fbtn{position:relative;flex:none;width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
 .ds-fbtn em{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#5aa9d6;color:#0b1a22;font:700 10.5px/18px "IBM Plex Mono",monospace;font-style:normal;text-align:center}
-.ds-own{right:4px;left:auto}
-.ds-own.done,.ds-own.season,.ds-own.drop{border-color:rgba(255,255,255,.18);font-size:10px;line-height:16px;padding:0 3px;min-width:20px}
-.ds-own.drop{border-color:#c0392f}
-.ds-own.done,.ds-own.season{border-color:#58b774}
 .ds-pm.sm{width:84px}
 .ds-pm.sm b{font-size:10.5px}
-.ds-bl{display:flex;align-items:flex-start;gap:6px;margin:0 0 14px}
-.ds-rh + .ds-bl{margin-top:10px}
-.ds-bs{flex:none;width:76px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ds-bs b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:10.5px;line-height:1.25;font-weight:600;color:var(--ink)}
-.ds-bs .ds-pi{border-color:#5aa9d6}
-.ds-arr{flex:none;align-self:center;margin-top:-26px;color:#7dbfe6;font-size:20px;line-height:1;padding:0 1px}
-.ds-blr{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;padding:0 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.ds-blr::-webkit-scrollbar{display:none}
-.ds-cal{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 8px 8px;margin-top:8px}
-.ds-cal.sk{height:300px;animation:dsSk 1.4s linear infinite;background:linear-gradient(110deg,#141b17 30%,#1b241f 50%,#141b17 70%);background-size:200% 100%}
-.ds-cm{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px}
-.ds-cm b{font:600 15px "Fraunces",serif;color:var(--ink)}
-.ds-cm button{width:34px;height:34px;border-radius:17px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;touch-action:manipulation}
-.ds-cm button:disabled{opacity:.3}
-.ds-cw,.ds-cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.ds-cw span{text-align:center;font:600 10px "IBM Plex Mono",monospace;color:var(--muted-dim);padding-bottom:4px}
-.ds-cc{position:relative;aspect-ratio:3/4;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.025);border:1px solid transparent}
-.ds-cc>i{position:absolute;left:0;right:0;top:3px;text-align:center;font:600 10.5px "IBM Plex Mono",monospace;font-style:normal;color:var(--muted)}
-.ds-cc.past>i{opacity:.35}
-.ds-cc.today{border-color:var(--brass)}
-.ds-cc.has{cursor:pointer;background:#161d19}
-.ds-cc.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
-.ds-cc.has>i{color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000}
-.ds-cc.has>s{position:absolute;right:2px;bottom:2px;text-decoration:none;padding:1px 4px;border-radius:6px;background:rgba(10,14,12,.86);color:#9fd2ee;font:700 9px "IBM Plex Mono",monospace}
-.ds-cc.sel{border-color:#5aa9d6;box-shadow:0 0 0 1px #5aa9d6}
-.ds-cc.sel img{opacity:1}
-.ds-cd{margin-top:10px}
-.ds-cdh{font:600 13.5px "Inter",system-ui,sans-serif;color:var(--ink);margin:0 0 8px}
-.ds-cdh span{color:var(--muted);font-weight:500}
-.ds-cr{display:flex;align-items:center;gap:12px;padding:8px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ds-ci{position:relative;flex:none;width:46px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#161d19}
-.ds-ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ds-cr div:nth-child(2){flex:1;min-width:0}
-.ds-cr b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.25}
-.ds-cr i{display:block;margin-top:2px;font-style:normal;font-size:11.5px;color:var(--muted)}
-.ds-cr .ds-own{position:static;flex:none}
 .ds-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+/* v3.5.2 — marks (tick / play / cross / L), Coming soon grid, grey "Because you liked" frames, search note */
+.ds-own{display:flex;align-items:center;justify-content:center}
+.ds-own svg{display:block}
+.ds-own.done{border-color:#58b774;color:#58b774}
+.ds-own.play{border-color:#e0b43a;color:#f0cf6b}
+.ds-own.drop{border-color:#d9544a;color:#ea6b61}
+.ds-sub{margin:-2px 0 4px;font-size:11.5px;color:var(--muted)}
+.ds-g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;margin-top:8px}
+.ds-pc{min-width:0;cursor:pointer;container-type:inline-size;-webkit-tap-highlight-color:transparent}
+.ds-pp{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:#161d19;border:1px solid var(--line)}
+.ds-pc:active .ds-pp{border-color:var(--brass)}
+.ds-pp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ds-pp .ds-own{right:3px;top:3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px}
+.ds-pp .ds-own svg{width:9px;height:9px}
+.ds-pp .ds-t{font-size:9px;padding:3px}
+.ds-pinfo{margin-top:5px;padding:4px 2px;background:var(--panel2);border:1px solid var(--line-soft);border-radius:6px;text-align:center;white-space:nowrap;overflow:hidden;font-family:"IBM Plex Mono",monospace;font-size:clamp(6.5px,12cqw,10.5px);color:var(--muted)}
+.ds-pc.sk .ds-pp{background:linear-gradient(110deg,#141b17 30%,#1b241f 50%,#141b17 70%);background-size:200% 100%;animation:dsSk 1.4s linear infinite}
+.ds-exp{display:block;width:100%;margin-top:12px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 13px "Inter",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.ds-bl{position:relative;overflow:hidden;margin:10px 0 12px;padding:12px 8px 4px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.ds-lead{position:absolute;left:8px;top:12px;z-index:1;display:flex;align-items:center;gap:8px;height:126px;transition:transform .28s cubic-bezier(.22,.7,.2,1),opacity .28s ease;will-change:transform}
+.ds-bs{flex:none;width:84px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ds-bs .ds-pi{border-color:rgba(255,255,255,.22)}
+.ds-arr{flex:none;display:flex;align-items:center;color:var(--ink)}
+.ds-blr{position:relative;z-index:2;display:flex;gap:8px;overflow-x:auto;margin:0 -8px;padding:0 8px 4px 130px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ds-blr::-webkit-scrollbar{display:none}
+.ds-blr .ds-pm{flex:none}
+.ds-xrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:9px 12px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12.5px}
+.ds-xrow button{flex:none;background:none;border:0;color:#7dbfe6;font:600 12.5px "Inter",system-ui,sans-serif;cursor:pointer;padding:2px 0}
 </style>
 </head>
 <body>
@@ -1695,14 +1683,14 @@ MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/r
      arcList, LIB_TABS, libTabsSync, fmtH, anBar, anCols, anSec, anStat, renderOverview, yrOpen, renderYears, seasonYearCard, yrBooks, yrBest, yrWrap, arcCoverUrl, yrData, YR_TABS, catTot, ovOpenCat, renderLibraryStats, archiveReleaseCard, renderArchiveStats, ARC_LISTS, arcListName, arcListItems, arcListCard, arcListStats, arcListOpen, arcListsPage, arcListHead, arcListClose, arcTopPage, arcPartial, arcShowsPage, logShows, arcGrpPlays, YR_SORTS, yrWrapMap, yrRate, yrVal, yrCmp, yrCard, yrOpenYear, yrClose, yrTab, libStampAdded, lockSync, detBackdrop, gmNet, arcRunH, syncRunHours, arcReplay, arcReplayBtn, mergeReplayDupes, foldReplays
  §GOALS — v3.0.0 Goals page (marathon lists of games / movies) in Season and Library; list menu, add-titles menu, drag reorder, move between books
      GL_KIND, glCol, glA, GL_CHECK, goalOpenId, goalOpen, goalList, goalFind, goalRefRow, goalMinutes, goalPace, goalStats, goalDaysChip, glRing, goalImg, glPoster, goalSave, goalNormOrder, renderGoals, goalNew, goalCard, goalRender, goalClosed, goalPickClosed, goalToggle, goalToggleEdit, goalNameSet, goalNameBlur, goalKind, goalKindState, goalRemove, goalDelete, goalMove, goalRowHtml, goalDrag, goalAddOpen, goalReorder, goalPickRender, goalPickDone, ySyncOnce, yearSync, relBusy, relBackfill, rateSoon, SHOWS_CHK_KEY, showsLs, showSkip, showsNewBusy, showsCheckNew
-V3.5.0 / V3.5.1 DISCOVER (§DISCOVER, ds*): mode "discover" = fourth book (button modeBtnDiscover, tab bar Movies + Shows/Games "soon", no swipe). renderCore -> renderDiscover = dsPaint + dsLoadAll (once per region/day/hide-owned/hidden-count/top-100 signature). dsShell keeps the search bar (#dsQ, filter button #dsFb) OUTSIDE #dsBody so typing never loses the keyboard; dsPaint redraws only #dsBody from JS state (dsData/dsLoved/dsView/dsAll/dsCal), never from the DOM. Home (v3.5.1): For you, Popular now (DS_ROWS popular, discover sorted by popularity, English, released), the Coming soon calendar (dsCalHtml, dsData.soon, dsCal {ym,sel}), "Because you liked" (dsLovedHtml: dsDaily = 10 random of your top 100 Archive movies, date-seeded; dsSimilarFor = TMDB recommendations then similar). Main-page rules: dsMainOk (original_language en, released) + dsGate/dsVoteOk (>= DS_MIN_VOTES 10,000 votes IMDb+Letterboxd+TMDB+Trakt combined via MDBList mpgMdbGet, stored per title as vc:<id> 20-180 days; TMDB 3000+ passes, under 40 fails, MDBList down -> 300+ TMDB votes). Coming soon is exempt from the votes rule. Search (dsQ, dsSrc("search") -> /search/movie) and filter results (dsSrc("flt")) are NOT gated. Marks (dsMarkOf): archive/season = ✅, abandoned = ❌, library = L. Cache: dsPage(key,path,params,ttl,ctx) = IndexedDB expedition-discover kv {t,d} (stale shown at once, ctx.stale -> refetch with ctx.fresh; network error falls back to the old copy); dsTmCached (movie page TMDB data, 2 days, used by mpgFetch) and mpgMdbGet (1 day) use the same store; posters via dsImgTag/dsHydrate -> Cache Storage expedition-img-v1. Views: dsView {home|all|results|hidden} + dsStack, history state {ds:1}, popstate guarded by mpgSkipUntil. Title page: dsOpen(id) -> owned movie page, else dsMk virtual item dsVirt["ds"+id] and mpgOpen(id,"discover"); mpgHtml has a "discover" branch (dsToLib/dsToSeason/dsToArc -> dsAdd -> tmdbAddDirect, then the page carries on as the owned movie; dsPageHide). mpgTap opens a virtual page for any unowned movie. Not interested = localStorage expedition-ds-ni (device only); the filter sheet (#dsFltModal) holds Hide titles I own, Hidden titles and Surprise me. Settings has "Discover cache" (dsClearCache).
- §DISCOVER — v3.5.1 Discover book
-     dsVirt, dsLs, dsSv, DS_ROWS, dsPk, dsDb, dsKvGet, dsKvPut, dsKvPrune, dsPage, dsSlim, dsTmCached, dsVotes, dsVoteOk, dsGate, dsGateUntil, dsMainOk, dsImgTag, dsHydrate, dsImgLoad, dsImgPrune, dsIdle, dsClearCache, dsMarkOf, dsOwn, dsKeep, dsKept, dsReg, dsCollect, dsRowBuild, dsLoadRow, dsScored, dsRand, dsDaily, dsSimilarFor, dsLoadYou, dsLoadAll, dsRetry, dsDay, dsMarkHtml, dsCard, dsRowHtml, dsCalHtml, dsCalSel, dsCalMove, dsLovedHtml, dsHomeHtml, dsSrc, dsAllStart, dsAllMore, dsAllHtml, dsHiddenHtml, dsHtml, dsShell, dsEnsureSearch, dsPaint, dsPaintSoon, renderDiscover, dsQin, dsQRun, dsQclr, dsOpenView, dsPop, dsBack, dsMk, dsOpen, dsHide, dsUnhide, dsUnhideAll, dsToggleHide, dsPageHide, dsPageUnhide, dsAdd, dsFCount, dsFParams, dsFilterOpen, dsFltDraw, dsFApply, dsFHidden, dsFSurprise, dsSurprise
+V3.5.0 - V3.5.2 DISCOVER (§DISCOVER, ds*): mode "discover" = fourth book (button modeBtnDiscover, tab bar Movies + Shows/Games "soon", no swipe). renderCore -> renderDiscover = dsPaint + dsLoadAll (once per region/day/hide-owned/hidden-count/last-seen/top-100 signature). dsShell keeps the search bar (#dsQ, filter button #dsFb) OUTSIDE #dsBody so typing never loses the keyboard; dsPaint redraws only #dsBody from JS state (dsData/dsLoved/dsView/dsAll/dsSoonOpen/dsShowX), never from the DOM. Home (v3.5.2): For you = TMDB recommendations/similar of the LAST finished Archive movie (dsLastSeen: finMovieDone, real dates before isGen ones; falls back to the 2 before it when under 16), Popular now, Coming soon (dsSoonHtml: discover by global primary_release_date, next 180 days, English, 80 most popular put in release order, 5 per row, dsSoonOpen folds to 1 row / opens 5 rows, date caption in .ds-pinfo), "Because you liked" (dsLovedHtml: dsDaily = 10 random of your top 100 Archive movies, date-seeded; grey .ds-bl frame, one per row (not gold: gold is only the Archive Top 4); .ds-lead = poster + bold arrow positioned absolutely and moved by dsLeadSync at 0.4x of the strip's scrollLeft; the scroll listener is on #dsBody in capture mode). Main-page rules: dsMainOk (original_language en, released) + dsGate/dsVoteOk (>= DS_MIN_VOTES 10,000 votes IMDb+Letterboxd+TMDB+Trakt combined via MDBList mpgMdbGet, stored per title as vc:<id> 20-180 days; TMDB 3000+ passes, under 40 fails, MDBList down -> 300+ TMDB votes). Coming soon is exempt from the votes rule. Search (dsQ, dsSrc("search") -> /search/movie, checkX) hides documentaries (genre 99) and shorts (runtime 1-40 min, dsRuntime = /movie/<id> cached rt:<id>) until dsShowX; filter results are not gated. Marks (dsMarkOf/dsMarkHtml, DS_ICO): Library = L, Season not finished = yellow play, finished = green tick, abandoned = red cross. Cache: dsPage(key,path,params,ttl,ctx) = IndexedDB expedition-discover kv {t,d} (stale shown at once, ctx.stale -> refetch with ctx.fresh; network error falls back to the old copy); dsTmCached (movie page TMDB data, 2 days, used by mpgFetch) and mpgMdbGet (1 day) use the same store; posters via dsImgTag/dsHydrate -> Cache Storage expedition-img-v1. Views: dsView {home|all|results|hidden} + dsStack, history state {ds:1}, popstate guarded by mpgSkipUntil. Title page: dsOpen(id) -> owned movie page, else dsMk virtual item dsVirt["ds"+id] and mpgOpen(id,"discover"); mpgHtml has a "discover" branch (dsToLib/dsToSeason/dsToArc -> dsAdd -> tmdbAddDirect, then the page carries on as the owned movie; dsPageHide). mpgTap opens a virtual page for any unowned movie. Not interested = localStorage expedition-ds-ni (device only); the filter sheet (#dsFltModal) holds Hide titles I own, Hidden titles and Surprise me. Settings has "Discover cache" (dsClearCache).
+ §DISCOVER — v3.5.2 Discover book
+     dsVirt, dsLs, dsSv, DS_ROWS, dsPk, dsDb, dsKvGet, dsKvPut, dsKvPrune, dsPage, dsSlim, dsTmCached, dsVotes, dsVoteOk, dsGate, dsGateUntil, dsMainOk, dsImgTag, dsHydrate, dsImgLoad, dsImgPrune, dsIdle, dsClearCache, dsMarkOf, dsOwn, dsKeep, dsKept, dsReg, dsCollect, dsRowBuild, dsLoadRow, dsScored, dsRand, dsDaily, dsLastSeen, dsSimilarFor, dsLoadYou, dsLoadAll, dsRetry, dsDay, dsMarkHtml, dsCard, dsRowHtml, dsSoonHtml, dsSoonToggle, dsLovedHtml, dsLeadSync, dsHomeHtml, dsSrc, dsAllStart, dsAllMore, dsRuntime, dsRuntimes, dsIsX, dsToggleX, dsAllHtml, dsHiddenHtml, dsHtml, dsShell, dsEnsureSearch, dsPaint, dsPaintSoon, renderDiscover, dsQin, dsQRun, dsQclr, dsOpenView, dsPop, dsBack, dsMk, dsOpen, dsHide, dsUnhide, dsUnhideAll, dsToggleHide, dsPageHide, dsPageUnhide, dsAdd, dsFCount, dsFParams, dsFilterOpen, dsFltDraw, dsFApply, dsFHidden, dsFSurprise, dsSurprise
 ===== END CODEMAP ===== */
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.5.1"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.5.2"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -9290,9 +9278,9 @@ setTimeout(() => bkRun(false), 12000); setInterval(() => bkRun(false), 3600000);
   };
   window.addEventListener("scroll", () => { if(!tick){ tick = true; requestAnimationFrame(run); } }, { passive: true });
 })();
-// §DISCOVER — v3.5.1 the Discover book (Movies first). A fourth book next to Season / Library / Archive; browse only, nothing about a title is saved in the books or in Firebase until it is added.
-//   Home = search bar + filter button, "For you", "Popular now", the "Coming soon" calendar, and 10 "Because you liked" rows (10 random titles from your top 100 Archive movies, new picks every day).
-//   Main-page lists only (not search, not filter results): original language English, released, and at least DS_MIN_VOTES votes combined (IMDb + Letterboxd + TMDB + Trakt, read from MDBList and kept 20-180 days per title in the store). "Coming soon" is exempt from the votes rule (nothing unreleased has votes) but is English only.
+// §DISCOVER — v3.5.2 the Discover book (Movies first). A fourth book next to Season / Library / Archive; browse only, nothing about a title is saved in the books or in Firebase until it is added.
+//   Home = search bar + filter button, "For you" (movies like the LAST movie you finished), "Popular now", "Coming soon" (5-column grid, release order), and 10 "Because you liked" frames (10 random titles from your top 100 Archive movies, new picks every day; the lead poster slides away slowly as the row scrolls).
+//   Main-page lists only (not search, not filter results): original language English, released, and at least DS_MIN_VOTES votes combined (IMDb + Letterboxd + TMDB + Trakt, read from MDBList and kept 20-180 days per title in the store). "Coming soon" is exempt from the votes rule (nothing unreleased has votes) but is English only, uses the GLOBAL (primary) release date and shows a 5-per-row grid, 1 row folded / 5 rows opened.
 //   Every list page, every movie page's TMDB/MDBList data and every poster is cached ON THE DEVICE (IndexedDB "expedition-discover" store kv {t,d} for JSON, Cache Storage "expedition-img-v1" for posters) and shown at once, then refreshed in the background when older than the TTL.
 //   Tapping a poster opens the movie page (§MOVIE-PAGE) with mpgWhere "discover": the item is a virtual one in dsVirt (id "ds<tmdbId>"), the page shows Add to Library / Season / Archive and Not interested.
 //   "Not interested" = localStorage expedition-ds-ni {tmdbId: {n,p,t}} (device only, never synced). Options expedition-ds-opt (hide owned), filters expedition-ds-flt.
@@ -9303,8 +9291,8 @@ const DS_MIN_VOTES = 10000;
 const dsLs = (k, d) => { try{ const v = JSON.parse(localStorage.getItem(k) || "null"); return v && typeof v === "object" ? v : d; }catch(e){ return d; } };
 const dsSv = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 let dsNI = dsLs(DS_NI_KEY, {}), dsOpt = Object.assign({ hide: true }, dsLs(DS_OPT_KEY, {})), dsF = Object.assign({ g: [], yf: "", yt: "", ms: 0, rt: 0, lg: "", sort: "popularity.desc" }, dsLs(DS_F_KEY, {}));
-let dsView = { t: "home" }, dsStack = [], dsAll = null, dsT = null, dsLoadSig = "", dsIO = null, dsIdleDone = false, dsLoved = [], dsSoonAlt = false, dsQ = "", dsQT = null, dsCal = { ym: "", sel: "" }, dsRateUntil = 0;
-const dsData = {}, dsErr = {}, dsIdx = {}, dsUrl = {}, dsVcMem = {};   // dsData[rowKey] = items; dsIdx[tmdbId] = slim movie; dsUrl[url] = blob url of a cached poster; dsVcMem[tmdbId] = combined votes
+let dsView = { t: "home" }, dsStack = [], dsAll = null, dsT = null, dsLoadSig = "", dsIO = null, dsIdleDone = false, dsLoved = [], dsQ = "", dsQT = null, dsRateUntil = 0, dsSoonOpen = false, dsShowX = false;
+const dsData = {}, dsErr = {}, dsIdx = {}, dsUrl = {}, dsVcMem = {}, dsRt = {};   // dsData[rowKey] = items; dsIdx[tmdbId] = slim movie; dsUrl[url] = blob url of a cached poster; dsVcMem[tmdbId] = combined votes
 const DS_GENRES = [[28, "Action"], [12, "Adventure"], [16, "Animation"], [35, "Comedy"], [80, "Crime"], [99, "Documentary"], [18, "Drama"], [10751, "Family"], [14, "Fantasy"], [36, "History"], [27, "Horror"], [10402, "Music"], [9648, "Mystery"], [10749, "Romance"], [878, "Sci-Fi"], [53, "Thriller"], [10752, "War"], [37, "Western"]];
 const DS_LANGS = [["en", "English"], ["tr", "Turkish"], ["ja", "Japanese"], ["ko", "Korean"], ["fr", "French"], ["es", "Spanish"], ["de", "German"], ["it", "Italian"], ["hi", "Hindi"], ["ar", "Arabic"], ["zh", "Chinese"], ["ru", "Russian"]];
 const DS_SORTS = [["popularity.desc", "Most popular"], ["vote_average.desc", "Highest rated"], ["primary_release_date.desc", "Newest first"], ["primary_release_date.asc", "Oldest first"], ["vote_count.desc", "Most votes"]];
@@ -9313,9 +9301,8 @@ const dsPlus = n => { const d = new Date(); d.setDate(d.getDate() + n); return d
 const DS_ROWS = [
   { k: "popular", t: "Popular now", path: "/discover/movie", gated: true, daily: true,
     params: () => ({ sort_by: "popularity.desc", with_original_language: "en", "primary_release_date.lte": todayStr(), "vote_count.gte": "150" }) },
-  { k: "soon", t: "Coming soon", path: "/discover/movie", date: true, daily: true,
-    params: () => ({ region: mpgReg(), with_original_language: "en", with_release_type: "2|3|4", "release_date.gte": dsPlus(0), "release_date.lte": dsPlus(270), sort_by: "popularity.desc" }),
-    alt: () => ({ with_original_language: "en", "primary_release_date.gte": dsPlus(0), "primary_release_date.lte": dsPlus(270), sort_by: "popularity.desc" }) },
+  { k: "soon", t: "Coming soon", path: "/discover/movie", date: true, daily: true,   // no region: the global (primary) release date, not the Turkish cinema date
+    params: () => ({ with_original_language: "en", "primary_release_date.gte": dsPlus(0), "primary_release_date.lte": dsPlus(180), sort_by: "popularity.desc" }) },
 ];
 const dsPk = def => mpgReg() + (def.daily ? "|" + todayStr() : "");
 
@@ -9418,7 +9405,6 @@ function dsClearCache(){
 }
 
 /* ---- what to show ---- */
-function dsMarkOf(id){ const o = mpgOwn(id); return o ? (o.it.abandoned ? "drop" : o.where === "library" ? "library" : "done") : ""; }
 const dsOwn = id => { const o = mpgOwn(id); return o ? o.where : ""; };
 function dsKeep(m){ return !!m.poster_path && !dsNI[m.id] && (!dsOpt.hide || !dsOwn(m.id)); }
 const dsKept = l => (l || []).filter(dsKeep);
@@ -9437,9 +9423,7 @@ async function dsCollect(def, ctx, maxPg, enough, paramsFn, tag){
 }
 async function dsRowBuild(def, ctx){
   if(def.k !== "soon") return dsCollect(def, ctx, 4, 20, def.params);
-  dsSoonAlt = false;
-  let out = await dsCollect(def, ctx, 4, 400, def.params);
-  if(out.length < 8){ dsSoonAlt = true; out = await dsCollect(def, ctx, 4, 400, def.alt, "|alt"); }
+  const out = await dsCollect(def, ctx, 4, 400, def.params);   // the 80 most popular English releases of the next 6 months, then put in release order
   return out.filter(m => m.original_language === "en").sort((a, b) => String(a.release_date || "9").localeCompare(String(b.release_date || "9")));
 }
 async function dsLoadRow(def){
@@ -9456,34 +9440,42 @@ function dsDaily(){   // 10 of your top 100 movies, the same all day, new ones t
   for(let i = arr.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
   return arr.slice(0, 10);
 }
-async function dsSimilarFor(id, ctx){   // up to 10 titles like this one that pass the main-page rules
-  const pass = x => x.id !== id && dsMainOk(x) && !dsNI[x.id] && !(dsOpt.hide && dsOwn(x.id));
+function dsLastSeen(){   // finished Archive movies, the one you saw last first (dates the app made up for old titles count last)
+  return (S.vault.movies || []).filter(m => m.tmdbId && !m.abandoned && finMovieDone(m))
+    .map(m => ({ m, id: +m.tmdbId, ts: Math.max(0, ...arcEvents("movies", m).map(e => e.ts || 0), m.lastActive || 0), gen: isGen(m) ? 1 : 0 }))
+    .sort((a, b) => (a.gen - b.gen) || (b.ts - a.ts));
+}
+async function dsSimilarFor(id, ctx, o){   // up to o.n (10) titles like this one that pass the main-page rules
+  o = o || {}; const n = o.n || 10, ok = x => !(o.minAvg && x.vote_average < o.minAvg);
+  const pass = x => x.id !== id && dsMainOk(x) && ok(x) && !dsNI[x.id] && !(dsOpt.hide && dsOwn(x.id));
   const rec = await dsPage("rec|" + id, `/movie/${id}/recommendations`, Object.assign(dsBase(), { page: "1" }), DS_TTL.rec, ctx).then(d => d.r).catch(() => []);
-  const c1 = rec.map(dsReg).filter(pass); let out = await dsGateUntil(c1, 10);
-  if(out.length < 10){
+  const c1 = rec.map(dsReg).filter(pass); let out = await dsGateUntil(c1, n);
+  if(out.length < n){
     const sim = await dsPage("sim|" + id, `/movie/${id}/similar`, Object.assign(dsBase(), { page: "1" }), DS_TTL.rec, ctx).then(d => d.r).catch(() => []), seen = new Set(c1.map(x => x.id));
-    out = out.concat(await dsGateUntil(sim.map(dsReg).filter(x => !seen.has(x.id) && pass(x)), 10 - out.length));
+    out = out.concat(await dsGateUntil(sim.map(dsReg).filter(x => !seen.has(x.id) && pass(x)), n - out.length));
   }
   return out;
 }
 async function dsLoadYou(){
-  const top = dsScored().filter(b => b.s >= 60).slice(0, 8), picks = dsDaily();
-  if(!top.length){ dsData.foryou = []; dsLoved = []; dsPaintSoon(); return; }
+  const seen = dsLastSeen().slice(0, 3), picks = dsDaily();
   dsLoved = picks.map(b => ({ k: "loved:" + b.m.tmdbId, id: +b.m.tmdbId, item: b.m, name: b.m.name, items: null }));
   dsPaintSoon();
-  const own = new Set(dsScored().map(b => +b.m.tmdbId));
-  const forYou = async fresh => {
-    const ctx = { fresh, stale: false };
-    const recs = await Promise.all(top.map(b => dsPage("rec|" + b.m.tmdbId, `/movie/${b.m.tmdbId}/recommendations`, Object.assign(dsBase(), { page: "1" }), DS_TTL.rec, ctx).then(d => d.r.map(dsReg)).catch(() => [])));
-    const sc = new Map();
-    top.forEach((b, bi) => recs[bi].forEach((x, i) => { if(own.has(x.id) || !dsMainOk(x) || (x.vote_count > 0 && x.vote_average < 6)) return; const e = sc.get(x.id) || { x, v: 0 }; e.v += Math.pow(b.s / 100, 2) * (1 - i / 40); sc.set(x.id, e); }));
-    const ranked = Array.from(sc.values()).sort((a, b) => (b.v + (b.x.vote_average || 0) / 20) - (a.v + (a.x.vote_average || 0) / 20)).map(e => e.x);
-    return { items: await dsGateUntil(ranked.slice(0, 90), 40), ctx };
-  };
-  (async () => {
-    try{ let r = await forYou(false); dsData.foryou = r.items; dsPaintSoon(); if(r.ctx.stale){ r = await forYou(true); dsData.foryou = r.items; dsPaintSoon(); } }
-    catch(e){ if(!dsData.foryou) dsData.foryou = []; dsPaintSoon(); }
-  })();
+  if(!seen.length) dsData.foryou = [];
+  else{
+    dsData.foryouBase = seen[0].m.name;
+    const forYou = async fresh => {   // movies like the last one you saw; if that gives too few, the one before it helps
+      const ctx = { fresh, stale: false }, out = [], ids = new Set();
+      for(const b of seen){
+        (await dsSimilarFor(b.id, ctx, { n: 24, minAvg: 6 })).forEach(m => { if(!ids.has(m.id)){ ids.add(m.id); out.push(m); } });
+        if(out.length >= 16) break;
+      }
+      return { items: out, ctx };
+    };
+    (async () => {
+      try{ let r = await forYou(false); dsData.foryou = r.items; dsPaintSoon(); if(r.ctx.stale){ r = await forYou(true); dsData.foryou = r.items; dsPaintSoon(); } }
+      catch(e){ if(!dsData.foryou) dsData.foryou = []; dsPaintSoon(); }
+    })();
+  }
   dsLoved.forEach(async l => {
     try{
       let ctx = { fresh: false, stale: false }, items = await dsSimilarFor(l.id, ctx); l.items = items; dsPaintSoon();
@@ -9493,7 +9485,7 @@ async function dsLoadYou(){
 }
 function dsLoadAll(force){
   if(!MediaDB.providers.tmdb.key()) return;
-  const sig = mpgReg() + "|" + todayStr() + "|" + dsOpt.hide + "|" + Object.keys(dsNI).length + "|" + dsScored().slice(0, 100).map(b => b.m.tmdbId + ":" + b.s).join(",");
+  const ls = dsLastSeen()[0], sig = mpgReg() + "|" + todayStr() + "|" + dsOpt.hide + "|" + Object.keys(dsNI).length + "|" + (ls ? ls.id : "") + "|" + dsScored().slice(0, 100).map(b => b.m.tmdbId + ":" + b.s).join(",");
   if(!force && sig === dsLoadSig) return; dsLoadSig = sig;
   DS_ROWS.forEach(dsLoadRow); dsLoadYou();
 }
@@ -9501,65 +9493,64 @@ function dsRetry(k){ dsErr[k] = ""; dsLoadSig = ""; dsLoadAll(); dsPaintSoon(); 
 
 /* ---- drawing ---- */
 const dsDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || "")); return m ? `${+m[3]} ${GM_MONTHS[+m[2] - 1].slice(0, 3)}${+m[1] !== new Date().getFullYear() ? " " + m[1] : ""}` : ""; };
-const DS_MARK = { done: "✅", drop: "❌", library: "L", season: "✅" };
-function dsMarkHtml(id){ const k = dsMarkOf(id); return k ? `<u class="ds-own ${k}">${DS_MARK[k]}</u>` : ""; }
+const DS_ICO = {
+  done: `<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 6.4l2.4 2.4 4.8-5.2"/></svg>`,
+  drop: `<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>`,
+  play: `<svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor"><path d="M3.7 2.2v7.6L9.9 6z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>`,
+};
+function dsMarkOf(id){   // library = L, in Season and not finished = play, finished = tick, dropped = cross
+  const o = mpgOwn(id); if(!o) return "";
+  if(o.it.abandoned) return "drop"; if(o.where === "library") return "library";
+  return o.where === "season" && !finMovieDone(o.it) ? "play" : "done";
+}
+function dsMarkHtml(id){ const k = dsMarkOf(id); return k ? `<u class="ds-own ${k}">${k === "library" ? "L" : DS_ICO[k]}</u>` : ""; }
 function dsCard(m, o){
   o = o || {}; const name = m.title || "";
   return `<div class="ds-pm${o.sm ? " sm" : ""}" onclick="dsOpen(${m.id})"><div class="ds-pi">${dsImgTag(m.poster_path ? TMDB_IMG + (o.grid ? "w342" : "w185") + m.poster_path : "")}<span class="ds-t">${esc(name)}</span>${dsMarkHtml(m.id)}</div><b>${esc(name)}</b><i>${esc((m.release_date || "").slice(0, 4))}</i></div>`;
 }
 const dsSkel = (n, o) => Array.from({ length: n || 8 }, () => `<div class="ds-pm${o ? " sm" : ""} sk"><div class="ds-pi"></div></div>`).join("");
-function dsRowHtml(k, title, items){
+function dsRowHtml(k, title, items, sub){
   const err = dsErr[k], list = dsKept(items).slice(0, 30);
   let body;
   if(items == null) body = err ? `<div class="ds-msg">${esc(err)} <button class="gpg-pill" onclick="dsRetry('${k}')">Retry</button></div>` : gpgStripW(dsSkel(), " ds-strip");
   else if(!list.length) body = `<div class="ds-msg">Nothing to show here right now.</div>`;
   else body = gpgStripW(list.map(m => dsCard(m)).join(""), " ds-strip");
-  return `<section class="ds-row" data-k="${esc(k)}"><div class="ds-rh"><b>${esc(title)}</b>${items != null && list.length ? `<button onclick="dsOpenView('all','${esc(k)}')">See all ›</button>` : ""}</div>${body}</section>`;
+  return `<section class="ds-row" data-k="${esc(k)}"><div class="ds-rh"><b>${esc(title)}</b>${items != null && list.length ? `<button onclick="dsOpenView('all','${esc(k)}')">See all ›</button>` : ""}</div>${sub ? `<div class="ds-sub">${esc(sub)}</div>` : ""}${body}</section>`;
 }
-/* the "Coming soon" calendar: a month grid, a poster in every day that has a release, and the titles of the picked day underneath */
-const dsPad = n => String(n).padStart(2, "0");
-function dsCalHtml(){
-  const items = dsData.soon, err = dsErr.soon;
-  const head = `<div class="ds-rh"><b>Coming soon</b></div>`;
-  if(items == null) return `<section class="ds-row">${head}${err ? `<div class="ds-msg">${esc(err)} <button class="gpg-pill" onclick="dsRetry('soon')">Retry</button></div>` : `<div class="ds-cal sk"></div>`}</section>`;
-  const by = {}; dsKept(items).forEach(m => { if(m.release_date) (by[m.release_date] = by[m.release_date] || []).push(m); });
-  const today = todayStr(), curYm = today.slice(0, 7), dates = Object.keys(by).sort(), lastYm = (dates.length ? dates[dates.length - 1] : today).slice(0, 7);
-  if(!dsCal.ym) dsCal.ym = (dates.find(d => d >= today) || today).slice(0, 7);   // opens on the month of the nearest release
-  if(dsCal.ym < curYm) dsCal.ym = curYm; if(dsCal.ym > lastYm) dsCal.ym = lastYm;
-  const Y = +dsCal.ym.slice(0, 4), M = +dsCal.ym.slice(5, 7), dim = new Date(Y, M, 0).getDate(), off = (new Date(Y, M - 1, 1).getDay() + 6) % 7;
-  if(!dsCal.sel || dsCal.sel.slice(0, 7) !== dsCal.ym || !by[dsCal.sel]) dsCal.sel = dates.find(d => d.slice(0, 7) === dsCal.ym && d >= today) || "";
-  let cells = ""; for(let i = 0; i < off; i++) cells += `<div class="ds-cc"></div>`;
-  for(let d = 1; d <= dim; d++){
-    const ds = `${dsCal.ym}-${dsPad(d)}`, l = by[ds];
-    cells += l ? `<div class="ds-cc has${ds === dsCal.sel ? " sel" : ""}${ds === today ? " today" : ""}" onclick="dsCalSel('${ds}')">${dsImgTag(l[0].poster_path ? TMDB_IMG + "w185" + l[0].poster_path : "")}<i>${d}</i>${l.length > 1 ? `<s>+${l.length - 1}</s>` : ""}</div>`
-      : `<div class="ds-cc${ds < today ? " past" : ""}${ds === today ? " today" : ""}"><i>${d}</i></div>`;
-  }
-  const sel = dsCal.sel && by[dsCal.sel], WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const panel = sel ? `<div class="ds-cdh">${WD[new Date(+dsCal.sel.slice(0, 4), +dsCal.sel.slice(5, 7) - 1, +dsCal.sel.slice(8, 10)).getDay()]} ${+dsCal.sel.slice(8, 10)} ${GM_MONTHS[M - 1]} <span>· ${sel.length} ${sel.length === 1 ? "release" : "releases"}</span></div>`
-    + sel.map(m => `<div class="ds-cr" onclick="dsOpen(${m.id})"><div class="ds-ci">${dsImgTag(m.poster_path ? TMDB_IMG + "w185" + m.poster_path : "")}</div><div><b>${esc(m.title)}</b><i>${esc((m.genre_ids || []).map(g => (DS_GENRES.find(x => x[0] === g) || [0, ""])[1]).filter(Boolean).slice(0, 3).join(" · "))}</i></div>${dsMarkHtml(m.id)}</div>`).join("")
-    : `<div class="ds-msg">${Object.keys(by).some(d => d.slice(0, 7) === dsCal.ym) ? "No more releases this month." : "Nothing announced for this month yet."}</div>`;
-  return `<section class="ds-row">${head}<div class="ds-cal"><div class="ds-cm"><button${dsCal.ym <= curYm ? " disabled" : ""} onclick="dsCalMove(-1)" aria-label="Previous month">‹</button><b>${GM_MONTHS[M - 1]} ${Y}</b><button${dsCal.ym >= lastYm ? " disabled" : ""} onclick="dsCalMove(1)" aria-label="Next month">›</button></div><div class="ds-cw">${["M", "T", "W", "T", "F", "S", "S"].map(x => `<span>${x}</span>`).join("")}</div><div class="ds-cg">${cells}</div></div><div class="ds-cd">${panel}</div></section>`;
+/* "Coming soon": 5 posters a row in release order, one row folded, five rows opened */
+const dsSoonDay = s => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(s || "")); return m ? GM_MONTHS[+m[1] - 1].slice(0, 3) + " " + +m[2] : ""; };
+function dsSoonHtml(){
+  const items = dsData.soon, err = dsErr.soon, head = `<div class="ds-rh"><b>Coming soon</b></div>`;
+  if(items == null) return `<section class="ds-row">${head}${err ? `<div class="ds-msg">${esc(err)} <button class="gpg-pill" onclick="dsRetry('soon')">Retry</button></div>` : `<div class="ds-g5">${Array.from({ length: 5 }, () => `<div class="ds-pc sk"><div class="ds-pp"></div></div>`).join("")}</div>`}</section>`;
+  const list = dsKept(items).slice(0, 25), shown = dsSoonOpen ? list : list.slice(0, 5);
+  if(!list.length) return `<section class="ds-row">${head}<div class="ds-msg">Nothing announced right now.</div></section>`;
+  return `<section class="ds-row">${head}<div class="ds-g5">${shown.map(m => `<div class="ds-pc" onclick="dsOpen(${m.id})"><div class="ds-pp">${dsImgTag(TMDB_IMG + "w185" + m.poster_path)}<span class="ds-t">${esc(m.title)}</span>${dsMarkHtml(m.id)}</div><div class="ds-pinfo">${esc(dsSoonDay(m.release_date))}</div></div>`).join("")}</div>${list.length > 5 ? `<button class="ds-exp" onclick="dsSoonToggle()">${dsSoonOpen ? "Show less" : "Show more"}</button>` : ""}</section>`;
 }
-function dsCalSel(ds){ dsCal.sel = ds; dsPaint(); }
-function dsCalMove(n){ let Y = +dsCal.ym.slice(0, 4), M = +dsCal.ym.slice(5, 7) + n; if(M < 1){ M = 12; Y--; } if(M > 12){ M = 1; Y++; } dsCal.ym = Y + "-" + dsPad(M); dsCal.sel = ""; dsPaint(); }
-/* "Because you liked": your movie on the left, an arrow, 10 titles like it */
+function dsSoonToggle(){ dsSoonOpen = !dsSoonOpen; dsPaint(); }
+/* "Because you liked": one grey frame per movie: your movie, an arrow, 10 titles like it. The lead slides away slowly while the titles scroll (dsLeadSync). */
+const DS_LEAD_MAX = 124;
 function dsLovedHtml(){
   const rows = dsLoved.filter(l => l.items == null || dsKept(l.items).length >= 3);
   if(!rows.length) return "";
   return `<section class="ds-row"><div class="ds-rh"><b>Because you liked</b></div>${rows.map(l => {
-    const it = l.item, src = `<div class="ds-bs" onclick="mpgOpen('${it.id}','archive')"><div class="ds-pi">${dsImgTag(it.posterPath ? TMDB_IMG + "w185" + it.posterPath : "")}<span class="ds-t">${esc(l.name)}</span></div><b>${esc(l.name)}</b></div>`;
-    return `<div class="ds-bl">${src}<div class="ds-arr">→</div><div class="ds-blr" data-k="${esc(l.k)}">${l.items == null ? dsSkel(4, true) : dsKept(l.items).slice(0, 10).map(m => dsCard(m, { sm: true })).join("")}</div></div>`;
+    const it = l.item;
+    return `<div class="ds-bl"><div class="ds-lead"><div class="ds-bs" onclick="mpgOpen('${it.id}','archive')"><div class="ds-pi">${dsImgTag(it.posterPath ? TMDB_IMG + "w185" + it.posterPath : "")}<span class="ds-t">${esc(l.name)}</span></div></div><div class="ds-arr"><svg viewBox="0 0 12 20" width="14" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3l7 7-7 7"/></svg></div></div><div class="ds-blr" data-k="${esc(l.k)}">${l.items == null ? dsSkel(4, true) : dsKept(l.items).slice(0, 10).map(m => dsCard(m, { sm: true })).join("")}</div></div>`;
   }).join("")}</section>`;
+}
+function dsLeadSync(r){
+  const lead = r.parentNode && r.parentNode.querySelector(".ds-lead"); if(!lead) return;
+  const t = Math.min(DS_LEAD_MAX, r.scrollLeft * 0.4);   // slower than the titles, so they slide over it
+  lead.style.transform = t ? `translateX(${-t}px)` : ""; lead.style.opacity = t ? String(1 - 0.7 * t / DS_LEAD_MAX) : "";
 }
 function dsHomeHtml(){
   const parts = [], you = dsData.foryou;
-  if(you && !you.length && !dsScored().some(b => b.s >= 60)) parts.push(`<div class="ds-hint"><b>For you</b>appears here once some of your Archive movies have a score of 60 or more.</div>`);
-  else parts.push(dsRowHtml("foryou", "For you", you));
-  parts.push(dsRowHtml("popular", "Popular now", dsData.popular), dsCalHtml(), dsLovedHtml());
+  if(you && !you.length && !dsLastSeen().length) parts.push(`<div class="ds-hint"><b>For you</b>appears here once you have finished a movie in your Archive.</div>`);
+  else parts.push(dsRowHtml("foryou", "For you", you, dsData.foryouBase ? "Like " + dsData.foryouBase + ", the last movie you finished" : ""));
+  parts.push(dsRowHtml("popular", "Popular now", dsData.popular), dsSoonHtml(), dsLovedHtml());
   return parts.join("") + `<div class="gpg-foot gpg-dim" style="margin-top:18px">Movie data from TMDB. The home lists show English-language movies with at least 10,000 votes (IMDb, Letterboxd, TMDB and Trakt together). Lists, movie details and posters are saved on this device so Discover opens fast.<br>${esc(TMDB_CREDIT)}</div>`;
 }
 function dsSrc(k){
-  if(k === "search") return { k: "search", t: "Search", path: "/search/movie", raw: true, params: () => ({ query: dsQ }), pk: () => dsQ };
+  if(k === "search") return { k: "search", t: "Search", path: "/search/movie", raw: true, checkX: true, params: () => ({ query: dsQ }), pk: () => dsQ };
   if(k === "flt") return { k: "flt", t: "Results", path: "/discover/movie", params: dsFParams, pk: () => mpgReg() + "|" + JSON.stringify(dsF) };
   if(k === "foryou") return { k: k, t: "For you", local: () => dsData.foryou || [] };
   const d = DS_ROWS.find(r => r.k === k); return d && d.k !== "soon" ? Object.assign({}, d, { pk: () => dsPk(d) }) : null;
@@ -9577,18 +9568,28 @@ async function dsAllMore(manual){
       if(dsAll !== a) return;   // a newer search / list took over
       let add = d.r.filter(m => !a.seen.has(m.id)); add.forEach(m => a.seen.add(m.id));
       if(a.def.gated) add = await dsGate(add.filter(dsMainOk));
+      if(a.def.checkX) await dsRuntimes(add);   // shorts are told apart by runtime
       if(dsAll !== a) return;
       add.forEach(m => a.items.push(dsReg(m))); a.pg = pg; a.tp = Math.min(d.tp, 500);
     }
   }catch(e){ if(dsAll !== a) return; a.err = mpgErrText(e); a.failed = true; }
   a.busy = false; dsPaintSoon();
 }
+async function dsRuntime(id){
+  if(dsRt[id] != null) return dsRt[id];
+  const k = "rt:" + id, hit = await dsKvGet(k); if(hit && Date.now() - hit.t < 60 * 864e5) return dsRt[id] = hit.d;
+  try{ const d = await MediaDB.providers.tmdb.api("/movie/" + id, { language: "en-US" }), r = +d.runtime || 0; dsKvPut(k, r); return dsRt[id] = r; }catch(e){ return null; }
+}
+async function dsRuntimes(list){ let i = 0; const w = async () => { while(i < list.length) await dsRuntime(list[i++].id); }; await Promise.all(Array.from({ length: 8 }, w)); }
+const dsIsX = m => (m.genre_ids || []).includes(99) || (dsRt[m.id] > 0 && dsRt[m.id] <= 40);   // documentary, or a short (40 minutes or less)
+function dsToggleX(){ dsShowX = !dsShowX; dsPaint(); }
 const dsBackBar = t => `<div class="ds-bar"><button class="gpg-pill" onclick="dsBack()">← Back</button><b class="serif">${esc(t)}</b></div>`;
 function dsGridHtml(items, o){ return `<div class="ds-grid">${items.map(m => dsCard(m, Object.assign({ grid: true }, o || {}))).join("")}</div>`; }
 function dsAllHtml(bar){
   const a = dsAll; if(!a) return bar ? dsBackBar("Discover") : "";
-  const list = a.def.raw ? a.items : dsKept(a.items), more = a.pg < a.tp;
+  const nx = a.def.checkX ? a.items.filter(dsIsX).length : 0, list = a.def.checkX ? (dsShowX ? a.items : a.items.filter(m => !dsIsX(m))) : a.def.raw ? a.items : dsKept(a.items), more = a.pg < a.tp;
   return (bar ? dsBackBar(a.def.t) : `<div class="lib-head">Results for <b>${esc(dsQ)}</b></div>`)
+    + (nx ? `<div class="ds-xrow"><span>${dsShowX ? "Showing documentaries and shorts" : nx + " documentar" + (nx === 1 ? "y or short" : "ies and shorts") + " hidden"}</span><button onclick="dsToggleX()">${dsShowX ? "Hide them" : "Show them"}</button></div>` : "")
     + (a.k === "flt" ? `<div class="ds-top"><button class="ds-btn" onclick="dsFilterOpen()">Filters${dsFCount() ? " · " + dsFCount() : ""}</button><button class="ds-btn" onclick="dsSurprise()">Surprise me</button></div>` : "")
     + (list.length ? dsGridHtml(list) : a.busy ? `<div class="ds-grid">${dsSkel()}</div>` : `<div class="ds-msg">${a.err ? esc(a.err) : "Nothing found."}</div>`)
     + (more && list.length ? `<div id="dsMore" class="ds-more">${a.busy ? "Loading…" : `<button class="btn" onclick="dsAllMore(true)">Load more</button>`}</div>` : "")
@@ -9610,6 +9611,7 @@ function dsShell(){   // the search bar lives outside the part that is redrawn, 
   if(!$("dsBody")){
     app.innerHTML = `<div class="ds-sb" id="dsSb"><div class="ds-sbx"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.4"/><path d="M12.7 12.7L17 17"/></svg><input id="dsQ" type="search" placeholder="Search movies" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" oninput="dsQin(this.value)" onkeydown="if(event.key==='Enter'){this.blur();dsQRun()}"><button class="ds-clr" id="dsClr" aria-label="Clear" onclick="dsQclr()">✕</button></div><button class="ds-fbtn" id="dsFb" onclick="dsFilterOpen()" aria-label="Filters"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="1.9"/><circle cx="7" cy="14.5" r="1.9"/></svg><em id="dsFbn"></em></button></div><div id="dsBody"></div>`;
     $("dsQ").value = dsQ;
+    $("dsBody").addEventListener("scroll", e => { if(e.target.classList && e.target.classList.contains("ds-blr")) dsLeadSync(e.target); }, true);
   }
   $("dsSb").style.display = dsView.t === "home" ? "" : "none";
   const n = dsFCount(); $("dsFbn").textContent = n || ""; $("dsFbn").style.display = n ? "" : "none"; $("dsClr").style.display = dsQ ? "" : "none";
@@ -9627,6 +9629,7 @@ function dsPaint(){
   body.querySelectorAll(".ds-row .gpg-strip,.ds-blr").forEach(s => { const k = s.dataset.k || (s.closest(".ds-row") || {}).dataset && s.closest(".ds-row").dataset.k; if(k && s.scrollLeft) sx[k] = s.scrollLeft; });
   const y = window.scrollY; body.innerHTML = dsHtml();
   body.querySelectorAll(".ds-row .gpg-strip,.ds-blr").forEach(s => { const k = s.dataset.k || (s.closest(".ds-row") || {}).dataset && s.closest(".ds-row").dataset.k; if(k && sx[k]) s.scrollLeft = sx[k]; });
+  body.querySelectorAll(".ds-blr").forEach(r => { const l = r.parentNode.querySelector(".ds-lead"); if(l){ l.style.transition = "none"; dsLeadSync(r); void l.offsetWidth; l.style.transition = ""; } });
   body.querySelectorAll(".gpg-strip").forEach(gpgStripFlag);
   dsHydrate(body); window.scrollTo(0, y);
   const mo = $("dsMore"); if(dsIO){ dsIO.disconnect(); dsIO = null; }
