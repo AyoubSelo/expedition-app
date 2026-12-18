@@ -784,7 +784,7 @@ body.det-lock{overflow:hidden}
 .gl-x{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:14px;cursor:pointer;font-family:inherit}
 .gl-mini{margin:12px 14px 12px}
 .gl-edit{padding:0 14px 12px;display:flex;flex-direction:column;gap:8px}
-.gl-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gl-kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .gl-kinds button{padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font:600 12px inherit;font-family:inherit;cursor:pointer;transition:opacity .15s}
 .gl-kinds button.on{border-color:var(--kc);color:var(--kc);background:rgba(255,255,255,.05)}
 .gl-kinds button:disabled{opacity:.25;cursor:default}
@@ -1315,6 +1315,51 @@ body.gpg-lock{overflow:hidden}
 .ds-blr .ds-pm{flex:none}
 .ds-xrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:9px 12px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12.5px}
 .ds-xrow button{flex:none;background:none;border:0;color:#7dbfe6;font:600 12.5px "Inter",system-ui,sans-serif;cursor:pointer;padding:2px 0}
+
+/* ===== v3.6.0 — people / company pages, clickable names, studios and genres ===== */
+.pp-nm{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(238,241,236,.3);text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+.pp-nm:active{color:var(--brass)}
+.mpg-pp{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mpg-genres span[onclick]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mpg-genres span[onclick]:active{background:rgba(193,97,74,.22)}
+.gm-chipx.pp-lnk{background:none;cursor:pointer;color:var(--ink);border:1px solid rgba(238,241,236,.28);font-family:inherit;-webkit-tap-highlight-color:transparent}
+.gm-chipx.pp-lnk::after{content:" ›";opacity:.6}
+.gm-chipx.pp-lnk:active{border-color:var(--brass);color:var(--brass)}
+.ppg .mpg-in{max-width:720px;margin:0 auto;padding-bottom:60px}
+.pp-top{position:sticky;top:0;z-index:4;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:linear-gradient(180deg,var(--bg) 62%,rgba(13,19,16,0))}
+.pp-head{display:flex;gap:16px;padding:6px 16px 0;align-items:flex-start}
+.pp-ph{flex:none;width:112px;aspect-ratio:2/3;border-radius:14px;overflow:hidden;position:relative;background:#161d19;border:1px solid var(--line);box-shadow:0 10px 26px -12px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center}
+.pp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pp-ph span{font:600 28px "Fraunces",serif;color:var(--muted)}
+.pp-ph.sk{animation:dsPulse 1.2s ease-in-out infinite alternate}
+.pp-logo{flex:none;width:112px;height:112px;border-radius:16px;background:#e8ebe6;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+.pp-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.pp-logo span{font:600 26px "Fraunces",serif;color:#3a4540}
+.pp-hm{min-width:0;flex:1}
+.pp-hm h1{margin:2px 0 4px;font:600 25px/1.12 "Fraunces",serif;color:var(--ink)}
+.pp-role{font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.pp-meta{margin-top:8px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.pp-skl{height:22px;border-radius:6px;background:#1a221d;margin:6px 0;animation:dsPulse 1.2s ease-in-out infinite alternate}
+.pp-skl.s{width:55%;height:14px}
+.pp-bio{margin:16px 16px 0}
+.pp-lk{margin:12px 16px 0}
+.pp-comp{display:flex;align-items:center;gap:16px;margin:20px 16px 0;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--panel2))}
+.pp-ring{flex:none;width:76px;height:76px}
+.pp-ring svg{width:76px;height:76px;display:block}
+.pp-ct b{display:block;font:600 22px "Fraunces",serif;color:var(--ink)}
+.pp-ct span{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.pp-ct em{display:block;margin-top:6px;font-style:normal;font-size:11.5px;color:#7dbfe6}
+.pp-goal{display:block;width:calc(100% - 32px);margin:12px 16px 0}
+.pp-goal:disabled{opacity:.55}
+.pp-g{margin:26px 16px 0}
+.pp-gh{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.pp-gh b{font:600 19px "Fraunces",serif;color:var(--ink)}
+.pp-gh em{font:500 11px "IBM Plex Mono",monospace;font-style:normal;color:var(--muted)}
+.pp-gh::after{content:"";flex:1;height:1px;background:var(--line)}
+.pp-gh.soon b{color:#7dbfe6}
+.pp-sh{display:flex;gap:14px;margin-bottom:12px}
+.pp-shp{flex:none;width:84px}
+.gl-kinds{grid-template-columns:repeat(4,1fr)}
 </style>
 </head>
 <body>
@@ -1555,6 +1600,7 @@ body.gpg-lock{overflow:hidden}
 <div class="modal" id="goalPickModal"><div class="sheet"><div class="gp-top"><h2 class="serif">Add new titles</h2><input id="gpQ" placeholder="Search titles, or your Archive…" autocomplete="off" oninput="if(gpick){gpick.q=this.value;goalPickRender();}"></div><div id="gpBody"></div><div class="gp-foot"><button class="btn brass wide" onclick="goalPickDone()">Done</button></div></div></div>
 <div class="modal" id="tgtModal"><div class="sheet"><h2 class="serif">Target time</h2><div class="hint" id="tgtName"></div><div class="row2"><div><label>Hours</label><input id="tgtH" type="number" min="0" inputmode="numeric"></div><div><label>Minutes</label><input id="tgtM" type="number" min="0" max="59" inputmode="numeric"></div></div><div class="hint" id="tgtHint" style="margin-top:10px"></div><div class="actions"><button class="btn" onclick="closeModal('tgtModal')">Cancel</button><button class="btn" id="tgtReset" onclick="tgtReset()">IGDB time</button><button class="btn brass" onclick="tgtSave()">Save</button></div></div></div>
 <div class="modal" id="dsFltModal"><div class="sheet" id="dsFltBody"></div></div>
+<div class="modal" id="ppShowModal"><div class="sheet" id="ppShowBody"></div></div>
 <div class="modal" id="cfmModal"><div class="sheet"><h2 class="serif" id="cfmTitle"></h2><div class="hint" id="cfmText"></div><div class="actions"><button class="btn" onclick="cfmNo()">Cancel</button><button class="btn danger" id="cfmOk" onclick="cfmYes()">Remove</button></div></div></div>
 <div class="toast" id="toast"></div>
 
@@ -1588,6 +1634,10 @@ v3.3.2: backdrop picker = grid only (60% sheet, tap saves); Global score = mpgGl
 SHOW PAGE (v3.4.2 changes: opens with no season selected (spgHide starts true unless a Years entry names a season); Where to watch / Crew / Details are collapsed folds (spgSecD, state in spgFolds, cleared on open); the three season tiles (.spg-ctl) are equal width and My score is grey with only the number coloured; the key numbers (.spg-info) are a text line with fading vertical dividers; the episode map numbers every episode, has no scrollbar and side arrows (.spg-mapx / .spg-mar, spgMapFlag, spgMapDir); a season waiting in the Library shows a Move to season button (spgToSeason -> splitAndMoveEpisodic); spgFind also finds Library and Season pieces, so a Library poster opens this page (spgOpen(id, library)); spgRef + spgPaint follow the show when its piece moves. LIBRARY SHOWS (v3.4.2): libShowsPage = poster grid 3 per row (libShowCard: poster + N EP / N S = episodes and seasons still to watch), split by a line into still watching / not started (libShowStarted). ARCHIVE SHOWS: only fully finished shows (renderLibraryTab filters arcPartial). SEASON MOVIES HEADER: Watched = seasonWatchCount() = this years watches, counted like the Years list. v3.4.1 changes: specials (season 0) are never listed or counted; tapping the open season poster hides its panel (spgHide, spgPick toggles, spgShow always opens); season panel = name, three control tiles (.spg-ctl: My score / Finished / Watched ±), key numbers (.spg-info), description, bars, episodes; map labels are sticky with a solid backing; no colour legend; crew shown as lines per role): §SHOW-PAGE (spg*). v3.4.0: Tapping an Archive show (Archive Shows page, Years lists: arcMini) calls spgOpen(id,"archive",gid) at once; arcToggle/arcBtns/yrRate are gone, arcShelfHtml draws plain posters for all three categories (no cell, no FLIP; only game covers keep data-pid). Page = #spgPage (class "mpg spg": same shell CSS as the movie page; own scroll, history {spg:1}, spgStack, spgSkipUntil; popstate checks mpgSkipUntil first because the video/image/score viewer is the shared #mpgLb, opened with mpgLb={...,show:true}). Data: spgFetch(it) → spgCache[tmdbId] = {tm (one TMDB call), ss {n: season with episodes, 15 seasons per append_to_response call}, mdb (MDBList /tmdb/show via mpgMdbGet(tid,"show")), omdb (mpgOmdb)}; memory only. spgRows(it,tm) = one row per TMDB season with the group of the books that belongs to it (grpNum / name / same-count order), state fin|sea|lib|"" ; episode score spgEpV = IMDb from tvEntry cache else TMDB vote. Selected season = spgSel (opened from a Years entry: spgSelGid). Sections: ribbon, score tiles, next episode, Seasons (deck + spgPanel: bars, episode rows, rate/date/plays through myrOpen/dpOpen/arcGrpPlays on the owner piece), Episode map (spgMapHtml: heat map + season averages with my score), Archive entry, cast/crew/media/reviews/similar/watch/details/links.
 MOVIE PAGE (v3.3.0): §MOVIE-PAGE. Tapping an Archive movie poster (shelf, Top 100 / lists, Years: arcMini) calls mpgOpen(id) at once; no Log/Details/Remove cell and no FLIP (movie minis have no data-pid; arcToggle is now only used by shows). Page = #mpgPage (own scroll, history state {mpg:1}, mpgStack for movie → movie via mpgGo, popstate in the module, mpgSkipUntil like gpgSkipUntil). Data: mpgFetch(it) → mpgCache[tmdbId] = {tm (one TMDB call with append_to_response), mdb (MDBList raw), omdb (cached 30 days in localStorage expedition-omdb-movies-v1), col (collection)}; nothing is stored on the movie except fresher MDBList scores (mpgSaveScores → applyMdbRatings). mpgHtml(it) draws everything; mpgPaint is called from render(). Region for where-to-watch/release dates/age rating = mpgReg() (localStorage expedition-mpg-region, default TR). Viewer for videos/images = #mpgLb (history state {mpgLb:1}); strips reuse gpgStripW/gpgStripTouch.
 MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/records from every load path (storage, import, backup restore, cloud); c2PushOnce deletes leftover manga cloud docs quietly.
+V3.6.0 PEOPLE (§PEOPLE, pp* / pg* / ppg*): page layers m / s / p share one history (pgH tokens, one popstate dispatcher in the movie-page code, pgFront z-order, pgCloseAll(cb)); ppgOpen(t,id) t = p person, c company, n network;
+  ppFetchPerson / ppFetchCompany (TMDB, cached in the Discover store), ppLists, ppStruct, ppGate (votes + shorts), ppModel (groups sorted by size, upcoming line, completion), ppgHtml, ppGoals (Library goal in release order, adds missing titles).
+  Names / studios / networks / genres are links on the movie page (mpgHtml) and show page (spgHtml): ppNm, ppNames, ppChips, rowH, dsGenreGo, dsTvGenre. Goals know shows: cat "shows", id "t<tmdbId>" (goalShow, goalShowsIn, goalArcShows).
+  Discover: row "recent" (DS_RECENT_DAYS, noShort), dsLoadPeople / dsPeopleHtml (From people you know, picked once a day, key expedition-ds-people), dsCredits (60 days), dsPeopleRecs.
  §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
      uid, esc, KEY, VER_KEY, APP_VERSION, CAT, ICON_SVG, ALL_CATS, iconBadge, $, fmtN, fmtHM, NAMED_LIST_CATS, normalizeNamedList
  §FINISH-DATES — finishedDate / finishedYear stamping (finWalk)
@@ -1690,7 +1740,7 @@ V3.5.0 - V3.5.2 DISCOVER (§DISCOVER, ds*): mode "discover" = fourth book (butto
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.5.3"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.6.0"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -1793,9 +1843,9 @@ function normGoals(raw){
   const seen = new Set();
   return (Array.isArray(raw) ? raw : []).filter(l => l && typeof l === "object").map(l => {
     const its = [], keys = new Set();
-    (Array.isArray(l.items) ? l.items : []).forEach(i => { if(!i || (i.cat !== "games" && i.cat !== "movies") || !i.id) return; const k = i.cat + ":" + i.id; if(keys.has(k)) return; keys.add(k); its.push({ cat: i.cat, id: i.id }); });
+    (Array.isArray(l.items) ? l.items : []).forEach(i => { if(!i || (i.cat !== "games" && i.cat !== "movies" && i.cat !== "shows") || !i.id) return; const k = i.cat + ":" + i.id; if(keys.has(k)) return; keys.add(k); its.push({ cat: i.cat, id: i.id }); });
     let id = l.id || uid(); while(seen.has(id)) id = uid(); seen.add(id);
-    const o = { id, name: String(l.name || "Untitled list"), kind: (l.kind === "games" || l.kind === "movies") ? l.kind : "mixed", book: l.book === "library" ? "library" : "season", items: its, createdAt: +l.createdAt || 0 };
+    const o = { id, name: String(l.name || "Untitled list"), kind: (l.kind === "games" || l.kind === "movies" || l.kind === "shows") ? l.kind : "mixed", book: l.book === "library" ? "library" : "season", items: its, createdAt: +l.createdAt || 0 };
     if(l.fresh) o.fresh = true;
     return o;
   });
@@ -7645,8 +7695,9 @@ function mpgHtml(it){
   const dirTxt = dir.length ? dir.join(", ") : (ex && ex.director && ex.director.length ? ex.director.join(", ") : ""), starTxt = star.length ? star.join(", ") : (ex && ex.cast && ex.cast.length ? ex.cast.join(", ") : "");
   const row = (k, v) => v ? `<div class="mpg-crow"><span>${k}</span><b>${esc(v)}</b></div>` : "";
   const genres = ((tm && tm.genres) || []).map(g => g.name);
+  const dirP = ppCrewP(tm, ["Director"]), starP = cast.slice(0, 4).filter(x => x.id).map(x => ({ id: x.id, name: x.name }));   // v3.6.0 — tappable names
   const cred = `<div class="mpg-cred"><div class="mpg-poster" onclick="pdView('${it.id}')">${pst ? `<img alt="" src="${esc(pst)}" onerror="this.remove()">` : ""}<span>${esc(name)}</span></div>
-    <div class="mpg-cl">${genres.length ? `<div class="mpg-genres">${genres.map(g => `<span>${esc(g)}</span>`).join("")}</div>` : ""}${row(dir.length > 1 ? "Directors" : "Director", dirTxt)}${row("Starring", starTxt)}</div></div>`;
+    <div class="mpg-cl">${genres.length ? `<div class="mpg-genres">${((tm && tm.genres) || []).map(g => `<span role="button" onclick="dsGenreGo(${+g.id})">${esc(g.name)}</span>`).join("")}</div>` : ""}${dirP.length ? rowH(dir.length > 1 ? "Directors" : "Director", ppNames(dirP)) : row(dir.length > 1 ? "Directors" : "Director", dirTxt)}${starP.length ? rowH("Starring", ppNames(starP)) : row("Starring", starTxt)}</div></div>`;
   /* two wide score tiles: My score and IMDb (the IMDb tile opens the menu with every other score) */
   const sc = mpgScores(it, c), my = myS100(it), done = where === "archive" || it.abandoned || (it.length > 0 && it.watched >= it.length);
   const tile = (v, label, sub, click, cls) => `<div class="mpg-sc ${v != null ? ratingClass(v) : "empty"}${cls ? " " + cls : ""}"${click ? ` role="button" onclick="${click}"` : ""}>${v != null ? mpgRing(v, "", "", "", "") : `<div class="mpg-rw"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="26"/></svg><b>${esc(String(sub[0]))}</b></div>`}<div class="mpg-sct"><span>${label}</span><i>${v != null ? sub[1] : sub[1]}</i></div></div>`;
@@ -7702,13 +7753,13 @@ function mpgHtml(it){
   const initials = nm => String(nm || "").split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
   const crewAll = (tm && tm.credits && tm.credits.crew) || [], dirs = [], seen = {};
   crewAll.forEach(x => { if(x.job === "Director" && !seen[x.id]){ seen[x.id] = 1; dirs.push(x); } });
-  const pp = (p, isDir) => `<div class="mpg-pp${isDir ? " dir" : ""}"><div class="mpg-pi">${p.profile_path ? `<img alt="" loading="lazy" src="${esc(mpgImg(p.profile_path, "w185"))}" onload="gpgStripFlag(this)" onerror="this.remove()">` : ""}<span>${esc(initials(p.name))}</span></div><b>${esc(p.name)}</b><i>${esc(isDir ? "Director" : (p.character || ""))}</i></div>`;
+  const pp = (p, isDir) => `<div class="mpg-pp${isDir ? " dir" : ""}" role="button" onclick="ppgOpen('p',${+p.id})"><div class="mpg-pi">${p.profile_path ? `<img alt="" loading="lazy" src="${esc(mpgImg(p.profile_path, "w185"))}" onload="gpgStripFlag(this)" onerror="this.remove()">` : ""}<span>${esc(initials(p.name))}</span></div><b>${esc(p.name)}</b><i>${esc(isDir ? "Director" : (p.character || ""))}</i></div>`;
   const castList = dirs.map(p => pp(p, true)).concat(cast.slice(0, 60).map(p => pp(p, false)));
   const castStrip = castList.length ? gpgStripW(castList.join("")) : "";
   const KEY_JOBS = [["Director", ["Director"]], ["Screenplay", ["Screenplay"]], ["Writer", ["Writer"]], ["Story", ["Story", "Novel", "Characters"]], ["Producers", ["Producer"]], ["Executive producers", ["Executive Producer"]], ["Music", ["Original Music Composer"]], ["Cinematography", ["Director of Photography"]], ["Editing", ["Editor"]], ["Production design", ["Production Design"]], ["Costume design", ["Costume Design"]], ["Casting", ["Casting"]], ["Visual effects", ["Visual Effects Supervisor"]], ["Stunts", ["Stunt Coordinator"]]];
-  const crewRows = KEY_JOBS.map(([lab, jobs]) => { const a = mpgCrew(tm, jobs); return a.length ? gpgKv(lab, esc(a.slice(0, 4).join(", ") + (a.length > 4 ? ` +${a.length - 4}` : ""))) : ""; }).join("");
+  const crewRows = KEY_JOBS.map(([lab, jobs]) => { const a = ppCrewP(tm, jobs); return a.length ? gpgKv(lab, ppNames(a.slice(0, 4)) + (a.length > 4 ? esc(` +${a.length - 4}`) : "")) : ""; }).join("");
   const depts = {}; crewAll.forEach(x => { (depts[x.department || "Other"] = depts[x.department || "Other"] || []).push(x); });
-  const crewFold = crewAll.length ? `<details class="gpg-det"><summary>Full crew · ${crewAll.length}</summary>${Object.keys(depts).sort().map(d => `<div class="gpg-sub">${esc(d)}</div><div class="mpg-list">${depts[d].slice(0, 60).map(x => `<div><b>${esc(x.name)}</b><span>${esc(x.job || "")}</span></div>`).join("")}</div>`).join("")}</details>` : "";
+  const crewFold = crewAll.length ? `<details class="gpg-det"><summary>Full crew · ${crewAll.length}</summary>${Object.keys(depts).sort().map(d => `<div class="gpg-sub">${esc(d)}</div><div class="mpg-list">${depts[d].slice(0, 60).map(x => `<div><b>${ppNm(x.id, x.name)}</b><span>${esc(x.job || "")}</span></div>`).join("")}</div>`).join("")}</details>` : "";
   /* media: videos, stills (TMDB's "backdrops" are the stills and scene images; it has no separate screenshots), posters */
   const im = mpgImgs(tm), strip = (arr, k, cls) => arr.length ? gpgStripW(arr.map((x, i) => `<img alt="" loading="lazy" src="${esc(mpgImg(x.file_path, k === "b" ? "w300" : "w342"))}" onclick="mpgShot('${k}',${i})" onload="gpgStripFlag(this)" onerror="this.remove()">`).join(""), cls || "") : "";
   const vidStrip = vids.length ? gpgStripW(vids.slice(0, 24).map((v, i) => `<div class="mpg-vid" onclick="mpgPlay(${i})"><div class="mpg-vt"><img alt="" loading="lazy" src="https://img.youtube.com/vi/${esc(v.key)}/mqdefault.jpg" onload="gpgStripFlag(this)" onerror="this.remove()"><u>${esc(v.type || "Video")}</u><s>▶</s></div><span>${esc(v.name || v.type)}</span></div>`).join(""), " mpg-vids") : "";
@@ -7732,9 +7783,9 @@ function mpgHtml(it){
     if(spoken.length) kv.push(gpgKv("Spoken", esc(spoken.join(", "))));
     if(tm.popularity) kv.push(gpgKv("TMDB popularity", esc(String(Math.round(tm.popularity * 10) / 10))));
     const cm = c && c.mdb ? (c.mdb.commonsense != null ? c.mdb.commonsense : c.mdb.age_rating) : null; if(cm != null && cm !== "" && cm !== false) kv.push(gpgKv("Age guidance (Common Sense)", esc(String(cm))));
-    const comps = (tm.production_companies || []).map(x => x.name).filter(Boolean), ctr = (tm.production_countries || []).map(x => x.name).filter(Boolean);
+    const comps = (tm.production_companies || []).filter(x => x && x.name), ctr = (tm.production_countries || []).map(x => x.name).filter(Boolean);
     const keywords = ((tm.keywords && tm.keywords.keywords) || []).map(x => x.name), alts = ((tm.alternative_titles && tm.alternative_titles.titles) || []).filter(x => x.title);
-    det = kv.join("") + (comps.length ? `<div class="gpg-sub">Studios</div>${gpgChips(comps)}` : "") + (ctr.length ? `<div class="gpg-sub">Made in</div>${gpgChips(ctr)}` : "")
+    det = kv.join("") + (comps.length ? `<div class="gpg-sub">Studios</div>${ppChips(comps, "c")}` : "") + (ctr.length ? `<div class="gpg-sub">Made in</div>${gpgChips(ctr)}` : "")
       + (allReg.length ? `<details class="gpg-det"><summary>Release dates &amp; age ratings by country · ${allReg.length}</summary>${allReg.slice(0, 120).map(x => gpgKv(esc(mpgRegName(x.cc)) + (x.cert ? ` <i class="gpg-dim">· ${esc(x.cert)}</i>` : ""), esc(mpgDate(x.d)))).join("")}</details>` : "")
       + (keywords.length ? `<details class="gpg-det"><summary>Keywords · ${keywords.length}</summary>${gpgChips(keywords.slice(0, 60))}</details>` : "")
       + (alts.length ? `<details class="gpg-det"><summary>Also known as · ${alts.length}</summary><div class="gpg-note">${alts.slice(0, 40).map(x => `${esc(x.title)} <i class="gpg-dim">· ${esc(mpgRegName(x.iso_3166_1))}${x.type ? " · " + esc(x.type) : ""}</i>`).join("<br>")}</div></details>` : "");
@@ -7807,33 +7858,44 @@ function mpgOpen(id, where){
   mpgOpenId = id; mpgStack = []; mpgLast = ""; mpgYTo = 0;
   let el = $("mpgPage"); if(!el){ el = document.createElement("div"); el.id = "mpgPage"; el.className = "mpg"; document.body.appendChild(el); }
   el.classList.add("show"); el.scrollTop = 0; document.body.classList.add("gpg-lock");
-  try{ history.pushState({ mpg: 1 }, ""); }catch(e){}
+  try{ history.pushState({ mpg: 1 }, ""); pgPush("m"); }catch(e){}
   mpgPaint(true); mpgStart(it);
 }
-function mpgGo(id, where){   // another movie from inside the page (collection, similar): Back returns to this one
-  const prev = mpgWhere; mpgWhere = where || "archive"; const it = mpgFind(id); if(!it || id === mpgOpenId){ mpgWhere = prev; return; } const el = $("mpgPage");
+function mpgGo(id, where, force){   // v3.6.0 — force: the same movie again (Movie → person → the same movie)   // another movie from inside the page (collection, similar): Back returns to this one
+  const prev = mpgWhere; mpgWhere = where || "archive"; const it = mpgFind(id); if(!it || (id === mpgOpenId && !force)){ mpgWhere = prev; return; } const el = $("mpgPage");
   mpgStack.push({ id: mpgOpenId, y: el ? el.scrollTop : 0, where: prev }); mpgOpenId = id; mpgLast = ""; mpgYTo = 0;
-  try{ history.pushState({ mpg: 1 }, ""); }catch(e){}
+  try{ history.pushState({ mpg: 1 }, ""); pgPush("m"); }catch(e){}
   mpgPaint(true); mpgStart(it);
 }
 function mpgPop(){ const p = mpgStack.pop(); if(!p) return mpgCloseNow(); mpgWhere = p.where || "archive"; if(!mpgFind(p.id)) return mpgPop(); mpgOpenId = p.id; mpgLast = ""; mpgYTo = p.y; mpgPaint(true); const it = mpgFind(p.id); if(it) mpgStart(it); }
 function mpgCloseNow(){   // no history work here: used when the phone's Back button already moved it
   mpgOpenId = null; mpgStack = []; mpgLast = ""; mpgLb = null;
   const el = $("mpgPage"); if(el){ el.classList.remove("show"); el.innerHTML = ""; }
-  document.body.classList.remove("gpg-lock"); mpgLbHide();
+  pgLockSync(); mpgLbHide();
 }
-function mpgClose(){   // closes the page and every step of history it pushed
+function mpgClose(){   // closes the page and every history step it pushed (v3.6.0: when other pages sit in between, it only steps back once)
   if(!mpgOpenId) return;
-  const n = mpgStack.length + 1 + (mpgLb ? 1 : 0); mpgCloseNow();
-  if(history.state && (history.state.mpg || history.state.mpgLb)){ mpgSkipUntil = Date.now() + 700; try{ history.go(-n); }catch(e){ mpgSkipUntil = 0; } }
+  let run = 0; for(let i = pgH.length - 1; i >= 0 && pgH[i] === "m"; i--) run++;
+  if(run < mpgStack.length + 1) return mpgBackBtn();
+  pgH.splice(pgH.length - run, run);
+  const n = run + (mpgLb ? 1 : 0); mpgCloseNow();
+  if(history.state && (history.state.mpg || history.state.mpgLb)){ mpgSkipUntil = Date.now() + 700; pgIgnoreUntil = Date.now() + 700; try{ history.go(-n); }catch(e){ mpgSkipUntil = 0; pgIgnoreUntil = 0; } }
+  pgFront();
 }
 function mpgBackBtn(){
   if(history.state && history.state.mpg){ try{ history.back(); return; }catch(e){} }
   if(mpgStack.length) mpgPop(); else mpgCloseNow();
 }
-window.addEventListener("popstate", () => {
+window.addEventListener("popstate", () => {   // v3.6.0 — ONE answer for the three page layers: the newest history token says which layer steps back
   const lb = $("mpgLb"); if(lb && lb.classList.contains("show")){ mpgLb = null; mpgLbHide(); mpgSkipUntil = Date.now() + 600; return; }
-  if(mpgOpenId){ if(mpgStack.length) mpgPop(); else mpgCloseNow(); mpgSkipUntil = Date.now() + 600; }
+  if(Date.now() < pgIgnoreUntil) return;
+  const k = pgTop(); if(!k) return;
+  pgH.pop();
+  if(k === "m"){ if(mpgStack.length) mpgPop(); else mpgCloseNow(); }
+  else if(k === "s"){ if(spgStack.length) spgPop(); else spgCloseNow(); }
+  else ppgStepBack();
+  pgFront(); mpgSkipUntil = Date.now() + 600;
+  if(ppgOpenId) ppgPaintSoon();   // the page under the one that just closed may show old marks
 });
 function mpgBackdrop(){ if(mpgOpenId && mpgWhere !== "discover") openBackdropPicker(mpgOpenId, "movie"); }
 function mpgOut(u){ try{ window.open(u, "_blank", "noopener"); }catch(e){} }
@@ -8112,7 +8174,8 @@ function spgHtml(it){
   const genres = ((tm && tm.genres) || []).map(g => g.name), creators = ((tm && tm.created_by) || []).map(x => x.name).length ? ((tm && tm.created_by) || []).map(x => x.name) : ((ex && ex.creators) || []);
   const nets = ((tm && tm.networks) || []).map(x => x.name), cast = (tm && tm.aggregate_credits && tm.aggregate_credits.cast) || [], star = cast.slice(0, 4).map(x => x.name);
   const row = (k, v) => v ? `<div class="mpg-crow"><span>${k}</span><b>${esc(v)}</b></div>` : "";
-  const cred = `<div class="spg-cred">${genres.length ? `<div class="mpg-genres">${genres.map(g => `<span>${esc(g)}</span>`).join("")}</div>` : ""}${row(creators.length > 1 ? "Creators" : "Created by", creators.join(", "))}${row(nets.length > 1 ? "Networks" : "Network", nets.slice(0, 3).join(", "))}${row("Starring", star.length ? star.join(", ") : ((ex && ex.cast) || []).join(", "))}</div>`;
+  const makersP = ((tm && tm.created_by) || []).filter(x => x.id && x.name), netsP = ((tm && tm.networks) || []).filter(x => x.id && x.name).slice(0, 3), starP = cast.slice(0, 4).filter(x => x.id).map(x => ({ id: x.id, name: x.name }));   // v3.6.0 — tappable names, networks and genres
+  const cred = `<div class="spg-cred">${genres.length ? `<div class="mpg-genres">${((tm && tm.genres) || []).map(g => `<span role="button" onclick="dsTvGenre(${+g.id})">${esc(g.name)}</span>`).join("")}</div>` : ""}${makersP.length ? rowH(creators.length > 1 ? "Creators" : "Created by", ppNames(makersP)) : row(creators.length > 1 ? "Creators" : "Created by", creators.join(", "))}${netsP.length ? rowH(netsP.length > 1 ? "Networks" : "Network", netsP.map(n => `<a class="pp-nm" role="button" onclick="ppgOpen('n',${+n.id})">${esc(n.name)}</a>`).join(", ")) : row(nets.length > 1 ? "Networks" : "Network", nets.slice(0, 3).join(", "))}${starP.length ? rowH("Starring", ppNames(starP)) : row("Starring", ((ex && ex.cast) || []).join(", "))}</div>`;
   /* season ribbon: one segment per season, as wide as its episodes */
   const cnt = k => real.filter(r => r.st === k).length, none = real.filter(r => !r.st).length;
   const ribbon = real.length ? `<div class="spg-rib">${real.map(r => `<i class="${r.st}" style="flex:${Math.max(1, (r.s && r.s.episode_count) || (r.g && r.g.total) || 1)}" onclick="spgShow(${r.n});spgJump('sea')"></i>`).join("")}</div><div class="spg-ribl">${[["fin", cnt("fin"), "in Archive"], ["sea", cnt("sea"), "in Season"], ["lib", cnt("lib"), "in Library"], ["", none, "not added"]].filter(a => a[1]).map(a => `<span><i class="${a[0]}"></i>${a[1]} ${a[2]}</span>`).join("")}</div>` : "";
@@ -8154,16 +8217,16 @@ function spgHtml(it){
   }
   /* cast (creators first, marked) */
   const initials = nm => String(nm || "").split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
-  const pp = (p, sub, isC) => `<div class="mpg-pp${isC ? " dir" : ""}"><div class="mpg-pi">${p.profile_path ? `<img alt="" loading="lazy" src="${esc(mpgImg(p.profile_path, "w185"))}" onload="gpgStripFlag(this)" onerror="this.remove()">` : ""}<span>${esc(initials(p.name))}</span></div><b>${esc(p.name)}</b><i>${esc(sub)}</i></div>`;
+  const pp = (p, sub, isC) => `<div class="mpg-pp${isC ? " dir" : ""}" role="button" onclick="ppgOpen('p',${+p.id})"><div class="mpg-pi">${p.profile_path ? `<img alt="" loading="lazy" src="${esc(mpgImg(p.profile_path, "w185"))}" onload="gpgStripFlag(this)" onerror="this.remove()">` : ""}<span>${esc(initials(p.name))}</span></div><b>${esc(p.name)}</b><i>${esc(sub)}</i></div>`;
   const makers = ((tm && tm.created_by) || []), castList = makers.map(p => pp(p, "Creator", true)).concat(cast.slice(0, 60).map(p => { const r0 = (p.roles || [])[0] || {}; return pp(p, (r0.character || "") + (p.total_episode_count > 1 ? (r0.character ? " · " : "") + p.total_episode_count + " ep" : ""), false); }));
   const castStrip = castList.length ? gpgStripW(castList.join("")) : "";
   /* crew: who made the episodes (aggregate credits count episodes per person) */
   const crew = (tm && tm.aggregate_credits && tm.aggregate_credits.crew) || [];
   const jobK = (x, jobs) => { let m = 0; (x.jobs || []).forEach(j => { if(jobs.includes(j.job)) m = Math.max(m, j.episode_count || 0); }); return m; };
   const KEY_JOBS = [["Directors", ["Director"]], ["Writers", ["Writer", "Teleplay", "Story", "Screenplay"]], ["Executive producers", ["Executive Producer"]], ["Producers", ["Producer"]], ["Music", ["Original Music Composer", "Music"]], ["Cinematography", ["Director of Photography"]], ["Editing", ["Editor"]], ["Production design", ["Production Design"]], ["Casting", ["Casting"]]];
-  const crewRows = KEY_JOBS.map(([lab, jobs]) => { const a = crew.filter(x => (x.jobs || []).some(j => jobs.includes(j.job))).map(x => ({ n: x.name, k: jobK(x, jobs) })).sort((a, b) => b.k - a.k); return a.length ? `<div class="gpg-sub">${esc(lab)}</div><div class="mpg-list">${a.slice(0, 8).map(x => `<div><b>${esc(x.n)}</b><span>${x.k > 0 ? x.k + " ep" : ""}</span></div>`).join("")}</div>` : ""; }).join("");
+  const crewRows = KEY_JOBS.map(([lab, jobs]) => { const a = crew.filter(x => (x.jobs || []).some(j => jobs.includes(j.job))).map(x => ({ n: x.name, id: x.id, k: jobK(x, jobs) })).sort((a, b) => b.k - a.k); return a.length ? `<div class="gpg-sub">${esc(lab)}</div><div class="mpg-list">${a.slice(0, 8).map(x => `<div><b>${ppNm(x.id, x.n)}</b><span>${x.k > 0 ? x.k + " ep" : ""}</span></div>`).join("")}</div>` : ""; }).join("");
   const depts = {}; crew.forEach(x => { (depts[x.department || "Other"] = depts[x.department || "Other"] || []).push(x); });
-  const crewFold = crew.length ? `<details class="gpg-det"><summary>Full crew · ${crew.length}</summary>${Object.keys(depts).sort().map(d => `<div class="gpg-sub">${esc(d)}</div><div class="mpg-list">${depts[d].slice(0, 50).map(x => `<div><b>${esc(x.name)}</b><span>${esc(((x.jobs || [])[0] || {}).job || "")}${x.total_episode_count > 1 ? " · " + x.total_episode_count + " ep" : ""}</span></div>`).join("")}</div>`).join("")}</details>` : "";
+  const crewFold = crew.length ? `<details class="gpg-det"><summary>Full crew · ${crew.length}</summary>${Object.keys(depts).sort().map(d => `<div class="gpg-sub">${esc(d)}</div><div class="mpg-list">${depts[d].slice(0, 50).map(x => `<div><b>${ppNm(x.id, x.name)}</b><span>${esc(((x.jobs || [])[0] || {}).job || "")}${x.total_episode_count > 1 ? " · " + x.total_episode_count + " ep" : ""}</span></div>`).join("")}</div>`).join("")}</details>` : "";
   /* media */
   const vids = mpgVideos(tm), im = mpgImgs(tm), strip = (arr, k, cls) => arr.length ? gpgStripW(arr.map((x, i) => `<img alt="" loading="lazy" src="${esc(mpgImg(x.file_path, k === "b" ? "w300" : "w342"))}" onclick="spgShot('${k}',${i})" onload="gpgStripFlag(this)" onerror="this.remove()">`).join(""), cls || "") : "";
   const vidStrip = vids.length ? gpgStripW(vids.slice(0, 24).map((v, i) => `<div class="mpg-vid" onclick="spgPlay(${i})"><div class="mpg-vt"><img alt="" loading="lazy" src="https://img.youtube.com/vi/${esc(v.key)}/mqdefault.jpg" onload="gpgStripFlag(this)" onerror="this.remove()"><u>${esc(v.type || "Video")}</u><s>▶</s></div><span>${esc(v.name || v.type)}</span></div>`).join(""), " mpg-vids") : "";
@@ -8186,10 +8249,10 @@ function spgHtml(it){
     if(spoken.length) kv.push(gpgKv("Spoken", esc(spoken.join(", "))));
     if((tm.origin_country || []).length) kv.push(gpgKv("Origin", esc(tm.origin_country.map(mpgRegName).join(", "))));
     if(tm.popularity) kv.push(gpgKv("TMDB popularity", esc(String(Math.round(tm.popularity * 10) / 10))));
-    const comps = (tm.production_companies || []).map(x => x.name).filter(Boolean), nets2 = (tm.networks || []).map(x => x.name).filter(Boolean);
+    const comps = (tm.production_companies || []).filter(x => x && x.name), nets2 = (tm.networks || []).filter(x => x && x.name);
     const keywords = ((tm.keywords && tm.keywords.results) || []).map(x => x.name), alts = ((tm.alternative_titles && tm.alternative_titles.results) || []).filter(x => x.title);
     const ratings = ((tm.content_ratings && tm.content_ratings.results) || []).filter(x => x.rating);
-    det = kv.join("") + (nets2.length ? `<div class="gpg-sub">Networks</div>${gpgChips(nets2)}` : "") + (comps.length ? `<div class="gpg-sub">Studios</div>${gpgChips(comps)}` : "")
+    det = kv.join("") + (nets2.length ? `<div class="gpg-sub">Networks</div>${ppChips(nets2, "n")}` : "") + (comps.length ? `<div class="gpg-sub">Studios</div>${ppChips(comps, "c")}` : "")
       + (ratings.length ? `<details class="gpg-det"><summary>Age ratings by country · ${ratings.length}</summary>${ratings.slice(0, 120).map(x => gpgKv(esc(mpgRegName(x.iso_3166_1)), esc(x.rating))).join("")}</details>` : "")
       + (keywords.length ? `<details class="gpg-det"><summary>Keywords · ${keywords.length}</summary>${gpgChips(keywords.slice(0, 60))}</details>` : "")
       + (alts.length ? `<details class="gpg-det"><summary>Also known as · ${alts.length}</summary><div class="gpg-note">${alts.slice(0, 40).map(x => `${esc(x.title)} <i class="gpg-dim">· ${esc(mpgRegName(x.iso_3166_1))}${x.type ? " · " + esc(x.type) : ""}</i>`).join("<br>")}</div></details>` : "");
@@ -8257,34 +8320,34 @@ function spgOpen(id, where, gid){
   spgOpenId = id; spgRef = it; spgFolds.clear(); spgStack = []; spgLast = ""; spgYTo = 0; spgSel = null; spgSelGid = gid || null; spgEpOpen = null; spgHide = !gid;   // v3.4.2 — no season is open until one is tapped (unless a Years entry names one)
   let el = $("spgPage"); if(!el){ el = document.createElement("div"); el.id = "spgPage"; el.className = "mpg spg"; document.body.appendChild(el); }
   el.classList.add("show"); el.scrollTop = 0; document.body.classList.add("gpg-lock");
-  try{ history.pushState({ spg: 1 }, ""); }catch(e){}
+  try{ history.pushState({ spg: 1 }, ""); pgPush("s"); }catch(e){}
   spgPaint(true); spgStart(it);
 }
-function spgGo(id){   // another show from inside the page (More like this): Back returns to this one
-  const it = spgFind(id); if(!it || id === spgOpenId) return; const el = $("spgPage");
+function spgGo(id, force){   // another show from inside the page (More like this): Back returns to this one
+  const it = spgFind(id); if(!it || (id === spgOpenId && !force)) return; const el = $("spgPage");
   spgStack.push({ id: spgOpenId, y: el ? el.scrollTop : 0, sel: spgSel, hide: spgHide }); spgOpenId = id; spgRef = it; spgFolds.clear(); spgLast = ""; spgYTo = 0; spgSel = null; spgSelGid = null; spgEpOpen = null; spgHide = true;
-  try{ history.pushState({ spg: 1 }, ""); }catch(e){}
+  try{ history.pushState({ spg: 1 }, ""); pgPush("s"); }catch(e){}
   spgPaint(true); spgStart(it);
 }
 function spgPop(){ const p = spgStack.pop(); if(!p) return spgCloseNow(); if(!spgFind(p.id)) return spgPop(); spgOpenId = p.id; spgFolds.clear(); spgLast = ""; spgYTo = p.y; spgSel = p.sel; spgSelGid = null; spgEpOpen = null; spgHide = p.hide !== false; spgRef = spgFind(p.id); spgPaint(true); const it = spgFind(p.id); if(it) spgStart(it); }
 function spgCloseNow(){   // no history work here: used when the phone's Back button already moved it
   spgOpenId = null; spgStack = []; spgLast = ""; spgEpOpen = null;
   const el = $("spgPage"); if(el){ el.classList.remove("show"); el.innerHTML = ""; }
-  document.body.classList.remove("gpg-lock");
+  pgLockSync();
 }
-function spgClose(){   // closes the page and every step of history it pushed
+function spgClose(){   // closes the page and every history step it pushed (v3.6.0: when other pages sit in between, it only steps back once)
   if(!spgOpenId) return;
-  const n = spgStack.length + 1; spgCloseNow();
-  if(history.state && history.state.spg){ spgSkipUntil = Date.now() + 700; try{ history.go(-n); }catch(e){ spgSkipUntil = 0; } }
+  let run = 0; for(let i = pgH.length - 1; i >= 0 && pgH[i] === "s"; i--) run++;
+  if(run < spgStack.length + 1) return spgBackBtn();
+  pgH.splice(pgH.length - run, run);
+  const n = run; spgCloseNow();
+  if(history.state && history.state.spg){ spgSkipUntil = Date.now() + 700; mpgSkipUntil = Date.now() + 700; pgIgnoreUntil = Date.now() + 700; try{ history.go(-n); }catch(e){ spgSkipUntil = 0; mpgSkipUntil = 0; pgIgnoreUntil = 0; } }
+  pgFront();
 }
 function spgBackBtn(){
   if(history.state && history.state.spg){ try{ history.back(); return; }catch(e){} }
   if(spgStack.length) spgPop(); else spgCloseNow();
 }
-window.addEventListener("popstate", () => {
-  if(Date.now() < mpgSkipUntil) return;   // the video / image / score viewer was just closed by this same Back press
-  if(spgOpenId){ if(spgStack.length) spgPop(); else spgCloseNow(); spgSkipUntil = Date.now() + 600; }
-});
 function spgMapFlag(el){ const w = el && el.parentNode; if(!w) return; w.classList.toggle("can-r", el.scrollWidth - el.scrollLeft - el.clientWidth > 6); w.classList.toggle("can-l", el.scrollLeft > 6); }
 function spgMapDir(btn, dir){ const m = btn.parentNode.querySelector(".spg-mapw"); if(m) m.scrollBy({ left: dir * Math.max(120, m.clientWidth * .7), behavior: "smooth" }); }
 function spgPick(n){   // a season poster: tap to open its panel, tap the open one again to hide it
@@ -8691,7 +8754,7 @@ function arcListClose(){
   if(history.state && history.state.arcList){ history.back(); return; }
   arcList.games = arcList.movies = null; arcOpen = null; render(); window.scrollTo(0, 0);
 }
-window.addEventListener("popstate", () => { if(gpgOpenId || Date.now() < gpgSkipUntil || mpgOpenId || Date.now() < mpgSkipUntil || spgOpenId || Date.now() < spgSkipUntil) return; if(arcList.games || arcList.movies || yrOpen != null){ arcList.games = arcList.movies = null; yrOpen = null; arcOpen = null; render(); window.scrollTo(0, 0); } });   // the phone's Back button leaves the list
+window.addEventListener("popstate", () => { if(gpgOpenId || Date.now() < gpgSkipUntil || mpgOpenId || Date.now() < mpgSkipUntil || spgOpenId || Date.now() < spgSkipUntil || ppgOpenId || Date.now() < pgIgnoreUntil) return; if(arcList.games || arcList.movies || yrOpen != null){ arcList.games = arcList.movies = null; yrOpen = null; arcOpen = null; render(); window.scrollTo(0, 0); } });   // the phone's Back button leaves the list
 /* ---- v2.7.0: Archive shows page, show log, Years page ---- */
 function arcPartial(it){   // some seasons are in the Archive but the rest still waits in the Library or Season
   if(Array.isArray(it.groups)) return showPieces(it).some(p => p.book !== "vault" && (p.it.groups || []).length);   // v3.0.5 — shows: one record, so ask the record
@@ -8906,22 +8969,41 @@ function foldReplays(){   // a finished replay becomes another run of its origin
 /* S.goals = [{id, name, kind:"games"|"movies"|"mixed", book:"season"|"library", items:[{cat,id}], createdAt, fresh?}]. Items are references: the titles stay in their own book,
    a title is "finished" when it is in the Archive vault, abandoned, or a finished Season title. Titles added from the Archive never change any book's stats.
    The finished titles always sit above the unfinished ones; reordering happens inside each group only. Days to finish = hours left / the Season clock's "per day so far". */
-const GL_KIND = { games: { c: "#4f9e8f", t: "#0c1613", label: "Games" }, movies: { c: "#c1614a", t: "#1c0d09", label: "Movies" }, mixed: { c: "#d9a256", t: "#1a1006", label: "Mixed" } };
-const glCol = cat => cat === "games" ? "#4f9e8f" : "#c1614a";
+const GL_KIND = { games: { c: "#4f9e8f", t: "#0c1613", label: "Games" }, movies: { c: "#c1614a", t: "#1c0d09", label: "Movies" }, shows: { c: "#5b8fd1", t: "#07121f", label: "Shows" }, mixed: { c: "#d9a256", t: "#1a1006", label: "Mixed" } };
+const glCol = cat => cat === "games" ? "#4f9e8f" : cat === "shows" ? "#5b8fd1" : "#c1614a";
 const glA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 const GL_CHECK = `<svg viewBox="0 0 20 20" width="15" height="15" class="gl-ok"><circle cx="10" cy="10" r="8.6" fill="#2fae6a"/><path d="M6 10.3l2.8 2.8L14.2 7.6" fill="none" stroke="#06150c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 let goalOpenId = null, goalEditOn = false, gpick = null, gdrag = null;
 const goalList = id => (S.goals || []).find(l => l.id === id) || null;
 function goalFind(cat, id){
+  if(cat === "shows") return goalShow(id);   // v3.6.0
   const a = (S.library[cat] || []).find(x => x.id === id); if(a) return { it: a, where: "library" };
   const b = (S[cat] || []).find(x => x.id === id); if(b) return { it: b, where: "season" };
   const c = (S.vault[cat] || []).find(x => x.id === id); if(c) return { it: c, where: "vault" };
   return null;
 }
+function goalShow(key){   // v3.6.0 — a show in a goal is the whole show, all its seasons wherever they are: its id is "t<tmdbId>"
+  key = String(key); if(!/^t\d+$/.test(key)) return null;
+  const pcs = [];
+  SHOW_CATS.forEach(c => [["library", S.library[c]], ["season", S[c]], ["vault", S.vault[c]]].forEach(([b, l]) => (l || []).forEach(x => { if(showKeyOf(x) === key) pcs.push({ it: x, book: b }); })));
+  if(!pcs.length) return null;
+  const rep = pcs.find(q => q.it.posterPath) || pcs[0], groups = [];
+  pcs.forEach(q => (q.it.groups || []).forEach(g => groups.push({ g, book: q.book, epLen: q.it.epLen || 0 })));
+  const drop = pcs.some(q => q.it.abandoned), all = groups.length > 0 && groups.every(x => showFin(x.g, x.book)), rv = pcs.find(q => q.book === "vault");
+  const where = (drop || all) ? "vault" : pcs.some(q => q.book === "season") ? "season" : "library";
+  return { it: { id: key, name: rep.it.name, posterPath: rep.it.posterPath, tmdbId: rep.it.tmdbId, abandoned: drop, _groups: groups, _my: (rv || rep).it }, where, done: drop || all };
+}
+function goalShowsIn(book){   // shows of one book for the picker, each once
+  const seen = new Set(), out = [];
+  SHOW_CATS.forEach(c => ((book === "library" ? S.library[c] : S[c]) || []).forEach(x => { const k = showKeyOf(x); if(!x.tmdbId || seen.has(k)) return; seen.add(k); out.push({ id: k, name: x.name, posterPath: x.posterPath, abandoned: !!x.abandoned }); }));
+  return out;
+}
+function goalArcShows(){ const seen = new Set(), out = []; arcView("shows").forEach(x => { const k = showKeyOf(x); if(!x.tmdbId || seen.has(k)) return; seen.add(k); out.push({ id: k, name: x.name, posterPath: x.posterPath }); }); return out; }
 function goalRefRow(ref){
   const w = goalFind(ref.cat, ref.id); if(!w) return null;
+  if(ref.cat === "shows") return { cat: "shows", id: ref.id, it: w.it, where: w.where, done: w.done };
   const done = w.where === "vault" || !!w.it.abandoned || (w.where === "season" && isSeasonItemDone(ref.cat, w.it));
-  return { cat: ref.cat, it: w.it, where: w.where, done };
+  return { cat: ref.cat, id: ref.id, it: w.it, where: w.where, done };
 }
 function goalMinutes(r){   // {total, played, left} in minutes
   const it = r.it;
@@ -8929,6 +9011,10 @@ function goalMinutes(r){   // {total, played, left} in minutes
     const gm = gameMin(it), goal = gm.goal, played = gm.played, tot = Math.max(goal, played);   // v3.2.2 — a DLC is not part of its game's time
     if(r.done){ const h = (r.where === "vault" ? (gmPlayInfo(it).hours || 0) * 60 : played) || tot; return { total: h, played: h, left: 0 }; }
     return { total: tot, played: Math.min(played, tot), left: Math.max(0, goal - played) };
+  }
+  if(r.cat === "shows"){   // v3.6.0 — every season of the show, wherever it is
+    let tot = 0, got = 0; (it._groups || []).forEach(x => { const t = (x.g.total || 0) * x.epLen; tot += t; got += showFin(x.g, x.book) ? t : Math.min(t, (x.g.watched || 0) * x.epLen); });
+    return r.done ? { total: tot, played: tot, left: 0 } : { total: tot, played: got, left: Math.max(0, tot - got) };
   }
   const m = itemMinutes("movies", it);
   if(r.done){ const h = m.total || m.played; return { total: h, played: h, left: 0 }; }
@@ -8969,7 +9055,7 @@ function goalSave(){
 }
 function goalNormOrder(l){   // finished first, then the rest, each group keeping its own order; references to removed titles are dropped
   const rows = l.items.map(goalRefRow).filter(Boolean);
-  l.items = rows.filter(r => r.done).concat(rows.filter(r => !r.done)).map(r => ({ cat: r.cat, id: r.it.id }));
+  l.items = rows.filter(r => r.done).concat(rows.filter(r => !r.done)).map(r => ({ cat: r.cat, id: r.id }));
 }
 
 /* ---- the page ---- */
@@ -9013,7 +9099,7 @@ function goalToggleEdit(){
 }
 function goalNameSet(v){ const l = goalList(goalOpenId); if(!l) return; l.name = v; delete l.fresh; }   // saved when the field loses focus, on Done, or on close
 function goalNameBlur(){ const l = goalList(goalOpenId); if(l && !String(l.name).trim()) l.name = "Untitled list"; goalSave(); goalRender(); render(); }
-function goalKindState(l){ const g = l.items.some(i => i.cat === "games"), m = l.items.some(i => i.cat === "movies"); return { games: !m, movies: !g, mixed: true }; }
+function goalKindState(l){ const g = l.items.some(i => i.cat === "games"), m = l.items.some(i => i.cat === "movies"), s = l.items.some(i => i.cat === "shows"); return { games: !m && !s, movies: !g && !s, shows: !g && !m, mixed: true }; }
 function goalKind(k){
   const l = goalList(goalOpenId); if(!l || !goalKindState(l)[k]) return;
   l.kind = k; delete l.fresh; goalSave(); goalRender(); render();
@@ -9029,8 +9115,8 @@ function goalDelete(){
 function goalMove(){   // the list and the unfinished titles in it move to the other book; finished ones stay where they are
   const l = goalList(goalOpenId); if(!l) return;
   const to = l.book === "library" ? "season" : "library", from = l.book, mv = [];
-  l.items.forEach(i => { const w = goalFind(i.cat, i.id), r = goalRefRow(i); if(w && r && !r.done && w.where === from) mv.push({ i, w }); });
-  appConfirm({ title: `Move “${l.name}”?`, text: `It goes to ${to === "library" ? "the Library" : "Season"}${mv.length ? ` with its ${mv.length} unfinished title${mv.length === 1 ? "" : "s"}` : ""}. Finished titles stay where they are.`, ok: "Move", danger: false }, () => {
+  l.items.forEach(i => { if(i.cat === "shows") return; const w = goalFind(i.cat, i.id), r = goalRefRow(i); if(w && r && !r.done && w.where === from) mv.push({ i, w }); });   // v3.6.0 — shows stay where they are
+  appConfirm({ title: `Move “${l.name}”?`, text: `It goes to ${to === "library" ? "the Library" : "Season"}${mv.length ? ` with its ${mv.length} unfinished title${mv.length === 1 ? "" : "s"}` : ""}. Finished titles stay where they are.${l.items.some(i => i.cat === "shows") ? " Shows stay where they are too." : ""}`, ok: "Move", danger: false }, () => {
     mv.forEach(({ i, w }) => {
       const src = from === "library" ? S.library[i.cat] : S[i.cat], dst = to === "library" ? S.library[i.cat] : S[i.cat], ix = src.indexOf(w.it);
       if(ix >= 0){ src.splice(ix, 1); dst.push(w.it); }
@@ -9046,11 +9132,14 @@ function goalRowHtml(r, isNext, edit){
   if(r.cat === "games"){
     const pct = r.done ? 100 : (m.total > 0 ? Math.round(m.played / m.total * 100) : 0);
     body = `<div class="gl-bar"><i style="width:${pct}%"></i></div><div class="gl-meta"><span><b>${pct}%</b></span><span>${r.done ? `Completed · ${fmtH(m.total / 60)}` : (m.total > 0 ? `${fmtH(m.left / 60)} left` : "no length yet")}</span></div>`;
+  }else if(r.cat === "shows"){
+    const gs = it._groups || [], eps = gs.reduce((a, x) => a + (x.g.total || 0), 0); let my = null; try{ my = r.done && !it.abandoned ? myS100(it._my) : null; }catch(e){}
+    body = `<div class="gl-cp"><span>${m.total > 0 ? fmtHrMin(m.total) : "no runtime"}</span><span>${eps} ep</span><span>${gs.length} S</span>${my != null ? `<span class="pr mine ${ratingClass(my)}">mine ${my}</span>` : ""}</div><div class="gl-meta"><span>${r.done ? (it.abandoned ? "Dropped" : "Watched") : (m.played > 0 ? `${fmtHrMin(m.left)} left` : "Not watched yet")}</span></div>`;
   }else{
     const y = it.releaseDate && it.releaseDate.y, gr = itemRating(it), my = r.done ? myS100(it) : null;
     body = `<div class="gl-cp"><span>${m.total > 0 ? fmtHrMin(m.total) : "no runtime"}</span>${y ? `<span>${esc(y)}</span>` : ""}${gr != null ? `<span class="pr ${ratingClass(gr)}">${gr}</span>` : ""}${my != null ? `<span class="pr mine ${ratingClass(my)}">mine ${my}</span>` : ""}</div><div class="gl-meta"><span>${r.done ? (it.abandoned ? "Dropped" : "Watched") : (m.played > 0 ? `${fmtHrMin(m.left)} left` : "Not watched yet")}</span></div>`;
   }
-  const ctl = edit ? `<div class="gl-rc"><button class="gl-rm" onclick="goalRemove('${r.cat}','${it.id}')" aria-label="Remove">✕</button><span class="gl-hdl" onpointerdown="goalDrag(event)" aria-label="Drag to reorder"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 7h10M5 10h10M5 13h10"/></svg></span></div>` : "";
+  const ctl = edit ? `<div class="gl-rc"><button class="gl-rm" onclick="goalRemove('${r.cat}','${r.id}')" aria-label="Remove">✕</button><span class="gl-hdl" onpointerdown="goalDrag(event)" aria-label="Drag to reorder"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 7h10M5 10h10M5 13h10"/></svg></span></div>` : "";
   return `<div class="gl-row ${cls}" data-g="${r.done ? "d" : "r"}" style="--rc:${c};--rca:${glA(c, .22)}">
     <div class="gl-rp">${glPoster(r.cat, it)}<span class="gl-ph">${esc(it.name)}</span></div>
     <div class="gl-rb">${isNext ? `<div class="gl-tag">NEXT UP</div>` : ""}<div class="gl-rt">${esc(it.name)}${r.done ? GL_CHECK : ""}</div>${body}</div>${ctl}</div>`;
@@ -9065,7 +9154,7 @@ function goalRender(){
     <button class="btn small${edit ? " brass" : ""}" onclick="goalToggleEdit()">${edit ? "Done" : "Edit"}</button><button class="gl-x" onclick="closeModal('goalModal')" aria-label="Close">✕</button></div>
     <div class="gl-mini"><div><b>${fmtH(st.left / 60)}</b><span>hours left</span></div><div><b>${st.todo.length}</b><span>titles left</span></div><div><b>${d.v}</b><span>${d.l}</span></div></div>`;
   if(edit){
-    head += `<div class="gl-edit"><div class="gl-kinds">${["games", "movies", "mixed"].map(x => `<button class="${l.kind === x ? "on" : ""}" style="--kc:${GL_KIND[x].c}" ${ks[x] ? "" : "disabled"} onclick="goalKind('${x}')">${GL_KIND[x].label}</button>`).join("")}</div>
+    head += `<div class="gl-edit"><div class="gl-kinds">${["games", "movies", "shows", "mixed"].map(x => `<button class="${l.kind === x ? "on" : ""}" style="--kc:${GL_KIND[x].c}" ${ks[x] ? "" : "disabled"} onclick="goalKind('${x}')">${GL_KIND[x].label}</button>`).join("")}</div>
       <div class="gl-acts"><button class="btn small" onclick="goalMove()">Move to ${other}</button><button class="btn small danger" onclick="goalDelete()">Delete list</button></div></div>`;
   }
   let body = "";
@@ -9108,7 +9197,7 @@ function goalReorder(g, from, to){
   const l = goalList(goalOpenId); if(!l) return;
   const st = goalStats(l), grp = (g === "d" ? st.done : st.todo).slice(), [m] = grp.splice(from, 1); grp.splice(to, 0, m);
   const rest = g === "d" ? st.todo : st.done;
-  l.items = (g === "d" ? grp.concat(rest) : rest.concat(grp)).map(r => ({ cat: r.cat, id: r.it.id }));
+  l.items = (g === "d" ? grp.concat(rest) : rest.concat(grp)).map(r => ({ cat: r.cat, id: r.id }));
   goalSave(); goalRender(); render();
 }
 
@@ -9120,20 +9209,20 @@ function goalAddOpen(){
 }
 function goalPickRender(){
   if(!gpick) return; const l = goalList(gpick.id); if(!l) return;
-  const body = $("gpBody"), sc = body.scrollTop, cats = l.kind === "games" ? ["games"] : l.kind === "movies" ? ["movies"] : ["games", "movies"];
+  const body = $("gpBody"), sc = body.scrollTop, cats = l.kind === "mixed" ? ["games", "movies", "shows"] : [l.kind];
   const inList = new Set(l.items.map(i => i.cat + ":" + i.id)), q = (gpick.q || "").trim().toLowerCase(), hit = x => !q || (x.name || "").toLowerCase().includes(q);
   const byName = (a, b) => (a.name || "").localeCompare(b.name || "");
   const tile = (cat, it) => `<button class="gp-t${inList.has(cat + ":" + it.id) ? " in" : ""}" data-k="${cat}:${it.id}" onclick="goalToggle('${cat}','${it.id}')">${glPoster(cat, it)}<span class="gp-ph">${esc(it.name)}</span><i class="gp-b"></i></button>`;
   const grid = (cat, arr) => `<div class="gp-grid">${arr.map(x => tile(cat, x)).join("")}</div>`;
   let h = "";
   cats.forEach(cat => {
-    const label = CAT[cat].label, bookArr = (l.book === "library" ? S.library[cat] : S[cat]) || [];
+    const label = cat === "shows" ? "Shows" : CAT[cat].label, bookArr = cat === "shows" ? goalShowsIn(l.book) : ((l.book === "library" ? S.library[cat] : S[cat]) || []);
     const book = bookArr.filter(x => !x.abandoned && hit(x)).sort(byName), ids = new Set(bookArr.map(x => x.id));
     if(cats.length > 1) h += `<div class="gp-div" style="--c:${glCol(cat)}"><span>${label}</span></div>`;
     h += `<div class="gp-sub">${l.book === "library" ? "In your Library" : "In this season"}</div>`;
     h += book.length ? grid(cat, book) : `<div class="gp-none">${q ? `No ${label.toLowerCase()} match “${esc(gpick.q.trim())}”` : `No ${label.toLowerCase()} in ${l.book === "library" ? "your Library" : "this season"} yet`}</div>`;
     if(q){
-      const arc = arcView(cat).filter(x => !x.abandoned && !ids.has(x.id) && hit(x)).sort(byName);
+      const arc = (cat === "shows" ? goalArcShows() : arcView(cat)).filter(x => !x.abandoned && !ids.has(x.id) && hit(x)).sort(byName);
       if(arc.length) h += `<div class="gp-sub arc">From your Archive · already finished</div>` + grid(cat, arc);
     }
   });
@@ -9298,9 +9387,12 @@ const DS_LANGS = [["en", "English"], ["tr", "Turkish"], ["ja", "Japanese"], ["ko
 const DS_SORTS = [["popularity.desc", "Most popular"], ["vote_average.desc", "Highest rated"], ["primary_release_date.desc", "Newest first"], ["primary_release_date.asc", "Oldest first"], ["vote_count.desc", "Most votes"]];
 const dsBase = () => ({ language: "en-US", include_adult: "false" });
 const dsPlus = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const DS_RECENT_DAYS = 90;
 const DS_ROWS = [
   { k: "popular", t: "Popular now", path: "/discover/movie", gated: true, daily: true,
     params: () => ({ sort_by: "popularity.desc", with_original_language: "en", "primary_release_date.lte": todayStr(), "vote_count.gte": "150" }) },
+  { k: "recent", t: "Recently released", path: "/discover/movie", gated: true, noShort: true, daily: true,   // v3.6.0 — newest first, English, 10k votes, no documentaries or shorts
+    params: () => ({ sort_by: "primary_release_date.desc", with_original_language: "en", "primary_release_date.gte": dsPlus(-DS_RECENT_DAYS), "primary_release_date.lte": todayStr(), "vote_count.gte": "30", without_genres: "99" }) },
   { k: "soon", t: "Coming soon", path: "/discover/movie", date: true, daily: true,   // no region: the global (primary) release date, not the Turkish cinema date
     params: () => ({ with_original_language: "en", "primary_release_date.gte": dsPlus(0), "primary_release_date.lte": dsPlus(180), sort_by: "popularity.desc" }) },
 ];
@@ -9317,7 +9409,7 @@ async function dsKvGet(k){ const db = await dsDb(); if(!db) return null; return 
 async function dsKvPut(k, d){ const db = await dsDb(); if(!db) return; try{ db.transaction("kv", "readwrite").objectStore("kv").put({ t: Date.now(), d }, k); }catch(e){} }
 async function dsKvPrune(){   // entries not touched for 30 days go (vote counts are kept longer)
   const db = await dsDb(); if(!db) return;
-  try{ const st = db.transaction("kv", "readwrite").objectStore("kv"), q = st.openCursor(); q.onsuccess = () => { const c = q.result; if(!c) return; const age = Date.now() - (c.value && c.value.t || 0), keep = String(c.key).indexOf("vc:") === 0 ? 200 : 30; if(age > keep * 864e5) c.delete(); c.continue(); }; }catch(e){}
+  try{ const st = db.transaction("kv", "readwrite").objectStore("kv"), q = st.openCursor(); q.onsuccess = () => { const c = q.result; if(!c) return; const age = Date.now() - (c.value && c.value.t || 0), keep = /^vct?:/.test(String(c.key)) ? 200 : 30; if(age > keep * 864e5) c.delete(); c.continue(); }; }catch(e){}
 }
 async function dsPage(key, path, params, ttl, ctx){   // one TMDB list page: the cache first (any age; ctx.stale says it is old), the network when missing or when ctx.fresh
   const k = "ls:" + key, hit = await dsKvGet(k);
@@ -9399,7 +9491,7 @@ function dsClearCache(){
   appConfirm({ title: "Clear Discover cache?", text: "Saved lists, movie details, vote counts and posters on this device are deleted and download again when needed. Your books are not touched.", ok: "Clear", danger: true }, async () => {
     try{ const db = await dsDb(); if(db) db.transaction("kv", "readwrite").objectStore("kv").clear(); }catch(e){}
     try{ await caches.delete(DS_IMG); }catch(e){}
-    Object.keys(dsUrl).forEach(k => delete dsUrl[k]); Object.keys(dsVcMem).forEach(k => delete dsVcMem[k]); Object.keys(dsData).forEach(k => delete dsData[k]); dsLoved = []; dsLoadSig = "";
+    Object.keys(dsUrl).forEach(k => delete dsUrl[k]); Object.keys(dsVcMem).forEach(k => delete dsVcMem[k]); Object.keys(dsData).forEach(k => delete dsData[k]); dsLoved = []; dsLoadSig = ""; dsPpl = null; ppMem = {}; ppVcMem = {}; try{ localStorage.removeItem(DS_PPL_KEY); }catch(e){}
     toast("Discover cache cleared."); if(mode === "discover") renderDiscover();
   });
 }
@@ -9415,7 +9507,8 @@ async function dsCollect(def, ctx, maxPg, enough, paramsFn, tag){
     const d = await dsPage(`${def.k}${tag || ""}|${dsPk(def)}|${pg}`, def.path, Object.assign(dsBase(), paramsFn(), { page: String(pg) }), DS_TTL.list, ctx);
     tp = d.tp; const fresh = d.r.filter(m => !seen.has(m.id));
     fresh.forEach(m => seen.add(m.id));
-    const add = def.gated ? await dsGate(fresh.filter(dsMainOk)) : fresh;
+    let add = def.gated ? await dsGate(fresh.filter(dsMainOk)) : fresh;
+    if(def.noShort) add = await dsNoShort(add);
     add.forEach(m => out.push(dsReg(m)));
     if(dsKept(out).length >= enough) break; pg++;
   }
@@ -9487,7 +9580,7 @@ function dsLoadAll(force){
   if(!MediaDB.providers.tmdb.key()) return;
   const ls = dsLastSeen()[0], sig = mpgReg() + "|" + todayStr() + "|" + dsOpt.hide + "|" + Object.keys(dsNI).length + "|" + (ls ? ls.id : "") + "|" + dsScored().slice(0, 100).map(b => b.m.tmdbId + ":" + b.s).join(",");
   if(!force && sig === dsLoadSig) return; dsLoadSig = sig;
-  DS_ROWS.forEach(dsLoadRow); dsLoadYou();
+  DS_ROWS.forEach(dsLoadRow); dsLoadYou(); dsLoadPeople();
 }
 function dsRetry(k){ dsErr[k] = ""; dsLoadSig = ""; dsLoadAll(); dsPaintSoon(); }
 
@@ -9546,8 +9639,8 @@ function dsHomeHtml(){
   const parts = [], you = dsData.foryou;
   if(you && !you.length && !dsLastSeen().length) parts.push(`<div class="ds-hint"><b>For you</b>appears here once you have finished a movie in your Archive.</div>`);
   else parts.push(dsRowHtml("foryou", "For you", you, dsData.foryouBase ? "Like " + dsData.foryouBase + ", the last movie you finished" : ""));
-  parts.push(dsRowHtml("popular", "Popular now", dsData.popular), dsSoonHtml(), dsLovedHtml());
-  return parts.join("") + `<div class="gpg-foot gpg-dim" style="margin-top:18px">Movie data from TMDB. The home lists show English-language movies and search shows movies, both only with at least 10,000 votes (IMDb, Letterboxd, TMDB and Trakt together). Lists, movie details and posters are saved on this device so Discover opens fast.<br>${esc(TMDB_CREDIT)}</div>`;
+  parts.push(dsRowHtml("popular", "Popular now", dsData.popular), dsRowHtml("recent", "Recently released", dsData.recent), dsSoonHtml(), dsLovedHtml(), dsPeopleHtml());
+  return parts.join("") + `<div class="gpg-foot gpg-dim" style="margin-top:18px">Movie data from TMDB. The home lists (Recently released is the last 90 days, without documentaries and shorts) show English-language movies and search shows movies, both only with at least 10,000 votes (IMDb, Letterboxd, TMDB and Trakt together). Lists, movie details and posters are saved on this device so Discover opens fast.<br>${esc(TMDB_CREDIT)}</div>`;
 }
 function dsSrc(k){
   if(k === "search") return { k: "search", t: "Search", path: "/search/movie", raw: true, checkX: true, votes: true, params: () => ({ query: dsQ }), pk: () => dsQ };
@@ -9569,7 +9662,7 @@ async function dsAllMore(manual){
         const pg = a.pg + 1, d = await dsPage(`${a.def.k}|${a.def.pk()}|${pg}`, a.def.path, Object.assign(dsBase(), a.def.params(), { page: String(pg) }), DS_TTL.list, {});
         if(dsAll !== a) return;   // a newer search / list took over
         let add = d.r.filter(m => !a.seen.has(m.id)); add.forEach(m => a.seen.add(m.id));
-        if(a.def.gated) add = await dsGate(add.filter(dsMainOk));
+        if(a.def.gated){ add = await dsGate(add.filter(dsMainOk)); if(a.def.noShort) add = await dsNoShort(add); }
         else if(a.def.votes){   // search and filter results: 10,000 votes combined and a poster, except for titles you already own
           const cand = add.filter(m => m.poster_path), ok = new Set((await dsGate(cand.filter(m => !dsOwn(m.id)))).map(m => m.id));
           add = cand.filter(m => dsOwn(m.id) || ok.has(m.id));
@@ -9739,6 +9832,373 @@ async function dsSurprise(){
     dsOpen(pool[Math.floor(Math.random() * pool.length)].id);
   }catch(e){ toast(mpgErrText(e)); }
 }
+
+// §PEOPLE — v3.6.0 people / company / network pages (ppg*) and the page-layer history (pg*)
+//   Three page layers can be open at once: movie page "m", show page "s", people page "p". Every history step a layer pushes leaves one token in pgH; the phone's Back
+//   button (one dispatcher, in the movie-page code) takes the newest token and that layer steps back. pgFront() keeps the newest layer on top (z-index 49/48/47, modals are 50).
+//   ppgOpen(t,id): t = "p" person (TMDB /person combined_credits), "c" production company, "n" TV network. A page keeps its own stack (person → company → person).
+//   The list rules (strict, one place: ppStruct + ppGate): no documentaries / news / talk / reality, no music-only films, no "Self" or uncredited roles, a poster and a release date,
+//   at least DS_MIN_VOTES combined votes (dsVoteOk logic, movies via dsVotes, shows via ppVotes) and no shorts (runtime <= 40 min). Unreleased titles are their own line and never count.
+//   People: Directed (movie director) > Acted (movies) ; Shows = acted in 3+ episodes (PP_MIN_EP), or directed / created. Each title once. Lines sorted by size, biggest first, empty ones hidden.
+//   Completion = seen / released titles in the lists. Seen movie = dsMarkOf "done", seen show = every season finished (ppShowMark "done").
+//   ppGoals(): creates (or fills) a Library goal in release order; titles you do not own are added to the Library first. Goals understand shows since v3.6.0 (cat "shows", id "t<tmdbId>", see goalShow).
+var pgH = [], pgIgnoreUntil = 0;
+const PG_IDS = { m: "mpgPage", s: "spgPage", p: "ppgPage" };
+function pgOpenOf(k){ return k === "m" ? !!mpgOpenId : k === "s" ? !!spgOpenId : !!ppgOpenId; }
+function pgTop(){ while(pgH.length && !pgOpenOf(pgH[pgH.length - 1])) pgH.pop(); return pgH.length ? pgH[pgH.length - 1] : ""; }
+function pgFront(){ let z = 49; const seen = {}; for(let i = pgH.length - 1; i >= 0 && z >= 47; i--){ const k = pgH[i]; if(seen[k]) continue; seen[k] = 1; const el = $(PG_IDS[k]); if(el) el.style.zIndex = String(z--); } }
+function pgPush(k){ pgH.push(k); pgFront(); }
+function pgLockSync(){ document.body.classList.toggle("gpg-lock", !!(mpgOpenId || spgOpenId || ppgOpenId || gpgOpenId)); }
+function pgCloseAll(cb){   // every page layer closes, history goes back to where it was, then cb runs
+  const n = pgH.length + (mpgLb ? 1 : 0), st = history.state || {};
+  mpgCloseNow(); spgCloseNow(); ppgCloseNow(); pgH.length = 0;
+  if(n > 0 && (st.mpg || st.spg || st.ppg || st.mpgLb)){
+    mpgSkipUntil = Date.now() + 900; pgIgnoreUntil = Date.now() + 900;
+    let fired = false; const go = () => { if(fired) return; fired = true; window.removeEventListener("popstate", on); cb && cb(); }, on = () => setTimeout(go, 30);
+    window.addEventListener("popstate", on); setTimeout(go, 500);
+    try{ history.go(-n); }catch(e){ go(); }
+  }else cb && cb();
+}
+
+var ppgOpenId = null, ppgCur = null, ppgStack = [], ppgLast = "", ppgYTo = null, ppgT = null, ppMem = {}, ppBusy = "", ppVcMem = {};
+const PP_MIN_EP = 3, PP_BAD_G = [99, 10763, 10764, 10767], PP_SELF = /^\s*(self|himself|herself|themselves)\b|archive footage|uncredited/i;
+const PP_ROLE = { Acting: "Actor", Directing: "Director", Writing: "Writer", Production: "Producer", Camera: "Cinematographer", Editing: "Editor", Sound: "Composer" };
+
+/* ---- opening, closing ---- */
+function ppgOpen(t, id){
+  id = +id; if(!id || !(t === "p" || t === "c" || t === "n")) return;
+  if(!MediaDB.providers.tmdb.key()) return toast("Add your TMDB key in Settings first.");
+  let el = $("ppgPage"); if(!el){ el = document.createElement("div"); el.id = "ppgPage"; el.className = "mpg ppg"; document.body.appendChild(el); }
+  if(!ppgCur) ppgStack = []; else ppgStack.push({ cur: ppgCur, y: el.scrollTop });
+  ppgCur = { t, id }; ppgOpenId = t + ":" + id; ppgLast = ""; ppgYTo = 0;
+  el.classList.add("show"); el.scrollTop = 0; document.body.classList.add("gpg-lock");
+  try{ history.pushState({ ppg: 1 }, ""); pgPush("p"); }catch(e){}
+  ppgPaint(true); ppLoad(ppgCur);
+}
+function ppgPop(){ const p = ppgStack.pop(); if(!p) return ppgCloseNow(); ppgCur = p.cur; ppgOpenId = p.cur.t + ":" + p.cur.id; ppgLast = ""; ppgYTo = p.y; ppgPaint(true); ppLoad(ppgCur); }
+function ppgStepBack(){ if(ppgStack.length) ppgPop(); else ppgCloseNow(); }
+function ppgCloseNow(){ ppgOpenId = null; ppgCur = null; ppgStack = []; ppgLast = ""; const el = $("ppgPage"); if(el){ el.classList.remove("show"); el.innerHTML = ""; } pgLockSync(); }
+function ppgBackBtn(){ if(history.state && history.state.ppg){ try{ history.back(); return; }catch(e){} } ppgStepBack(); }
+function ppRetry(){ const v = ppgCur; if(!v) return; delete ppMem[v.t + ":" + v.id]; ppgPaint(true); ppLoad(v); }
+
+/* ---- data ---- */
+function ppSlim(m, mt){
+  return { id: m.id, mt, title: m.title || m.name || "", poster_path: m.poster_path || null, backdrop_path: m.backdrop_path || null, release_date: (mt === "tv" ? m.first_air_date : m.release_date) || "",
+    vote_count: m.vote_count || 0, vote_average: m.vote_average || 0, genre_ids: m.genre_ids || [], original_language: m.original_language || "", ep: m.episode_count || 0, ch: m.character || "", job: m.job || "" };
+}
+async function ppFetchPerson(id){
+  const k = "pp:p:" + id, hit = await dsKvGet(k);
+  if(hit && Date.now() - hit.t < 3 * 864e5) return hit.d;
+  try{
+    const d = await MediaDB.providers.tmdb.api("/person/" + id, { language: "en-US", append_to_response: "combined_credits,external_ids" }), cc = d.combined_credits || {};
+    const raw = { id: d.id, name: d.name || "", photo: d.profile_path || null, bio: d.biography || "", born: d.birthday || "", died: d.deathday || "", place: d.place_of_birth || "", dept: d.known_for_department || "",
+      imdb: (d.external_ids && d.external_ids.imdb_id) || "", home: d.homepage || "",
+      cast: (cc.cast || []).filter(x => !x.adult && (x.media_type === "movie" || x.media_type === "tv")).map(x => ppSlim(x, x.media_type)),
+      crew: (cc.crew || []).filter(x => !x.adult && (x.media_type === "movie" || x.media_type === "tv") && (x.job === "Director" || (x.media_type === "tv" && x.job === "Creator"))).map(x => ppSlim(x, x.media_type)) };
+    dsKvPut(k, raw); return raw;
+  }catch(e){ if(hit) return hit.d; throw e; }
+}
+async function ppFetchCompany(t, id){
+  const k = "pp:" + t + ":" + id, hit = await dsKvGet(k);
+  if(hit && Date.now() - hit.t < 864e5) return hit.d;
+  try{
+    const api = (p, q) => MediaDB.providers.tmdb.api(p, q), base = await api((t === "c" ? "/company/" : "/network/") + id, {}), key = t === "c" ? "with_companies" : "with_networks", today = todayStr();
+    const pages = async (path, extra, maxPg, mt) => {
+      const mk = pg => api(path, Object.assign({ language: "en-US", include_adult: "false", page: String(pg) }, { [key]: String(id) }, extra));
+      const first = await mk(1), out = (first.results || []).map(x => ppSlim(x, mt)), tp = Math.min(first.total_pages || 1, maxPg);
+      for(let pg = 2; pg <= tp; pg += 4){
+        const part = await Promise.all(Array.from({ length: Math.min(4, tp - pg + 1) }, (_, j) => mk(pg + j).catch(() => ({ results: [] }))));
+        part.forEach(d => (d.results || []).forEach(x => out.push(ppSlim(x, mt))));
+      }
+      return out;
+    };
+    const raw = { id, t, name: base.name || "", logo: base.logo_path || null, hq: base.headquarters || "", home: base.homepage || "", desc: base.description || "", country: base.origin_country || "", parent: base.parent_company || null, movies: [], tv: [], soon: [] };
+    if(t === "c") raw.movies = await pages("/discover/movie", { sort_by: "vote_count.desc", "vote_count.gte": "60" }, 15, "movie");
+    raw.tv = await pages("/discover/tv", { sort_by: "vote_count.desc", "vote_count.gte": "60" }, 15, "tv");
+    const sm = t === "c" ? await pages("/discover/movie", { sort_by: "popularity.desc", "primary_release_date.gte": today }, 2, "movie") : [], st = await pages("/discover/tv", { sort_by: "popularity.desc", "first_air_date.gte": today }, 2, "tv");
+    raw.soon = sm.concat(st);
+    dsKvPut(k, raw); return raw;
+  }catch(e){ if(hit) return hit.d; throw e; }
+}
+async function ppLoad(v){
+  const key = v.t + ":" + v.id; let S0 = ppMem[key];
+  if(S0 && (S0.raw || S0.load)){ if(S0.raw && !S0.run && !S0.done) ppGate(S0); return S0; }
+  S0 = ppMem[key] = { key, t: v.t, id: v.id, raw: null, err: "", gate: {}, load: true, pend: 0, run: false, done: false, L: null };
+  ppgPaintSoon();
+  try{ S0.raw = v.t === "p" ? await ppFetchPerson(v.id) : await ppFetchCompany(v.t, v.id); }catch(e){ S0.err = mpgErrText(e); }
+  S0.load = false; ppgPaintSoon(); if(S0.raw) ppGate(S0);
+  return S0;
+}
+
+/* ---- the rules ---- */
+function ppStruct(c){
+  if(!c || !c.id || !c.title || !c.poster_path || !c.release_date) return false;
+  const g = c.genre_ids || [];
+  if(g.some(x => PP_BAD_G.includes(x))) return false;
+  if(c.mt === "movie" && g.includes(10402) && !g.some(x => x !== 10402 && x !== 99 && x !== 10770)) return false;   // a concert / music-only film
+  if(PP_SELF.test(c.ch || "")) return false;
+  return true;
+}
+function ppPersonLists(r){
+  const today = todayStr(), seen = new Set(), L = { dir: [], act: [], tv: [], soon: [] }, soonOf = c => c.release_date > today;
+  const put = (k, c) => { const key = c.mt + c.id; if(seen.has(key)) return; seen.add(key); L[k].push(c); };
+  (r.crew || []).forEach(c => { if(!ppStruct(c)) return; if(soonOf(c)) put("soon", c); else put(c.mt === "movie" ? "dir" : "tv", c); });
+  (r.cast || []).forEach(c => { if(!ppStruct(c)) return; if(soonOf(c)) return put("soon", c); if(c.mt === "movie") put("act", c); else if(c.ep >= PP_MIN_EP) put("tv", c); });
+  return L;
+}
+function ppCompanyLists(r){
+  const today = todayStr(), seen = new Set(), L = { mv: [], tv: [], soon: [] };
+  const put = (k, c) => { const key = c.mt + c.id; if(seen.has(key)) return; seen.add(key); L[k].push(c); };
+  (r.movies || []).forEach(c => { if(ppStruct(c)) put(c.release_date > today ? "soon" : "mv", c); });
+  (r.tv || []).forEach(c => { if(ppStruct(c)) put(c.release_date > today ? "soon" : "tv", c); });
+  (r.soon || []).forEach(c => { if(ppStruct(c) && c.release_date > today) put("soon", c); });
+  return L;
+}
+async function ppVotes(c){   // shows: combined votes of IMDb + Letterboxd + TMDB + Trakt (movies use dsVotes)
+  const mk = "t" + c.id; if(ppVcMem[mk] != null) return ppVcMem[mk];
+  const k = "vct:" + c.id, hit = await dsKvGet(k);
+  if(hit && Date.now() - hit.t < (hit.d >= DS_MIN_VOTES ? 180 : 20) * 864e5) return ppVcMem[mk] = hit.d;
+  if(!MediaDB.providers.mdblist.key() || Date.now() < dsRateUntil) return null;
+  await dsMdbSlot();
+  try{
+    const d = await mpgMdbGet(c.id, "show"); let n = 0, tm = false;
+    (d.ratings || []).forEach(r => { const s = String(r && r.source || "").toLowerCase(); if(s === "imdb" || s === "letterboxd" || s === "tmdb" || s === "trakt"){ n += +r.votes || 0; if(s === "tmdb") tm = true; } });
+    if(!tm) n += c.vote_count || 0;
+    dsKvPut(k, n); return ppVcMem[mk] = n;
+  }catch(e){ const t = String(e && e.message || e); if(t === "rate" || t === "limit" || t === "bad-key") dsRateUntil = Date.now() + 10 * 6e4; return null; }
+  finally{ dsMdbFree(); }
+}
+async function ppVoteOk(c){
+  const tv = c.vote_count || 0;
+  if(tv >= 3000) return true; if(tv < 40) return false;
+  const n = c.mt === "tv" ? await ppVotes(c) : await dsVotes(c);
+  return n == null ? tv >= 300 : n >= DS_MIN_VOTES;
+}
+function ppLists(S0){ return S0.L || (S0.L = S0.t === "p" ? ppPersonLists(S0.raw) : ppCompanyLists(S0.raw)); }
+async function ppGate(S0){
+  if(S0.run) return; S0.run = true;
+  const L = ppLists(S0), todo = [].concat(L.dir || [], L.act || [], L.mv || [], L.tv || []).filter(c => S0.gate[c.mt + c.id] === undefined);
+  S0.pend = todo.length; let i = 0;
+  const work = async () => {
+    while(i < todo.length){
+      const c = todo[i++]; let ok = false;
+      try{ ok = await ppVoteOk(c); if(ok && c.mt === "movie"){ await dsRuntime(c.id); if(dsRt[c.id] > 0 && dsRt[c.id] <= 40) ok = false; } }catch(e){ ok = false; }
+      S0.gate[c.mt + c.id] = ok; S0.pend--; ppgPaintSoon();
+    }
+  };
+  await Promise.all(Array.from({ length: 5 }, work));
+  try{ await dsRuntimes((L.soon || []).filter(c => c.mt === "movie")); }catch(e){}
+  S0.run = false; S0.done = true; S0.pend = 0; ppgPaintSoon();
+}
+function ppShowMark(tid){   // "" not in a book · "library" · "play" some of it in Season · "done" every season finished
+  const it = { tmdbId: tid, name: "" }, ps = showPieces(it); if(!ps.length) return "";
+  const gs = showAllGroups(it);
+  if(gs.length && gs.every(x => showFin(x.g, x.book))) return "done";
+  return ps.some(p => p.book === "season") ? "play" : "library";
+}
+function ppShowMarkHtml(tid){ const k = ppShowMark(+tid); return k ? `<u class="ds-own ${k}">${k === "library" ? "L" : DS_ICO[k]}</u>` : ""; }
+const ppSeen = c => c.mt === "tv" ? ppShowMark(c.id) === "done" : dsMarkOf(c.id) === "done";
+function ppModel(S0){
+  const L = ppLists(S0), per = S0.t === "p", defs = per ? [["dir", "Directed"], ["act", "Acted"], ["tv", "Shows"]] : [["mv", "Movies"], ["tv", "Shows"]];
+  const byDate = (a, b) => String(a.release_date).localeCompare(String(b.release_date)) || String(a.title).localeCompare(String(b.title));
+  const groups = defs.map(([k, t]) => ({ k, t, items: (L[k] || []).filter(c => S0.gate[c.mt + c.id] === true).sort(byDate) })).filter(g => g.items.length);
+  groups.sort((a, b) => b.items.length - a.items.length);
+  const soon = (L.soon || []).filter(c => !(c.mt === "movie" && dsRt[c.id] > 0 && dsRt[c.id] <= 40)).sort(byDate);
+  const all = [].concat(...groups.map(g => g.items)); all.concat(soon).forEach(c => { if(c.mt === "movie") dsReg(c); });
+  const seen = all.filter(ppSeen).length;
+  return { groups, soon, all, total: all.length, seen, pct: all.length ? Math.round(seen / all.length * 100) : 0 };
+}
+
+/* ---- the page ---- */
+const ppAge = (b, d) => { const a = Date.parse(b), z = d ? Date.parse(d) : Date.now(); return isNaN(a) ? "" : String(Math.floor((z - a) / 31557600000)); };
+const ppInit = n => String(n || "").split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
+function ppCard(c, soon){
+  const mk = c.mt === "tv" ? ppShowMarkHtml(c.id) : dsMarkHtml(c.id);
+  return `<div class="ds-pm" onclick="ppTap('${c.mt}',${c.id})"><div class="ds-pi">${dsImgTag(TMDB_IMG + "w342" + c.poster_path)}<span class="ds-t">${esc(c.title)}</span>${mk}</div><b>${esc(c.title)}</b><i>${soon ? esc(dsDay(c.release_date)) : esc((c.release_date || "").slice(0, 4))}</i></div>`;
+}
+function ppgHtml(){
+  const v = ppgCur, S0 = v && ppMem[v.t + ":" + v.id], top = `<div class="pp-top"><button class="gpg-pill" onclick="ppgBackBtn()">← Back</button></div>`;
+  if(!S0 || S0.load) return `<div class="mpg-in pp-in">${top}<div class="pp-head"><div class="pp-ph sk"></div><div class="pp-hm"><div class="pp-skl"></div><div class="pp-skl s"></div></div></div></div>`;
+  if(!S0.raw) return `<div class="mpg-in pp-in">${top}<div class="ds-msg" style="padding:24px 16px">${esc(S0.err || "Couldn't load this page.")} <button class="gpg-pill" onclick="ppRetry()">Retry</button></div></div>`;
+  const r = S0.raw, M = ppModel(S0), per = v.t === "p";
+  let head, bio = "";
+  if(per){
+    const role = PP_ROLE[r.dept] || r.dept || "", born = r.born ? "Born " + mpgDate(r.born) + (r.died ? "" : " · " + ppAge(r.born) + " years old") : "", died = r.died ? "Died " + mpgDate(r.died) + (r.born ? " · aged " + ppAge(r.born, r.died) : "") : "";
+    const lines = M.groups.map(g => g.t + " " + g.items.length).join(" · ");
+    head = `<div class="pp-head"><div class="pp-ph">${r.photo ? `<img alt="" src="${esc(TMDB_IMG + "w342" + r.photo)}" onerror="this.remove()">` : ""}<span>${esc(ppInit(r.name))}</span></div><div class="pp-hm"><h1>${esc(r.name)}</h1>${role ? `<div class="pp-role">${esc(role)}</div>` : ""}<div class="pp-meta">${[born, died, r.place ? esc(r.place) : "", lines ? esc(lines) : ""].filter(Boolean).join("<br>")}</div></div></div>`;
+    if(r.bio) bio = `<div class="pp-bio"><div class="mpg-descw" id="ppDescW"><div class="mpg-desc" id="ppDesc" onscroll="ppDescFlag()"><p>${esc(r.bio)}</p></div></div></div>`;
+  }else{
+    const where = [r.hq, r.country ? mpgRegName(r.country) : ""].filter(Boolean).join(" · ");
+    head = `<div class="pp-head"><div class="pp-logo">${r.logo ? `<img alt="" src="${esc(TMDB_IMG + "w300" + r.logo)}" onerror="this.remove()">` : `<span>${esc(ppInit(r.name))}</span>`}</div><div class="pp-hm"><h1>${esc(r.name)}</h1><div class="pp-role">${v.t === "n" ? "TV network" : "Production company"}</div><div class="pp-meta">${where ? esc(where) : ""}${r.parent && r.parent.id ? `${where ? "<br>" : ""}Part of <a class="pp-nm" role="button" onclick="ppgOpen('c',${+r.parent.id})">${esc(r.parent.name || "parent company")}</a>` : ""}</div></div></div>`;
+    if(r.desc) bio = `<div class="pp-bio"><div class="mpg-descw" id="ppDescW"><div class="mpg-desc" id="ppDesc" onscroll="ppDescFlag()"><p>${esc(r.desc)}</p></div></div></div>`;
+  }
+  const links = per ? [["IMDb", r.imdb ? "https://www.imdb.com/name/" + r.imdb + "/" : ""], ["TMDB", "https://www.themoviedb.org/person/" + r.id], ["Official site", gpgUrl(r.home)]] : [["TMDB", `https://www.themoviedb.org/${v.t === "n" ? "network" : "company"}/${r.id}`], ["Official site", gpgUrl(r.home)]];
+  const linkHtml = `<div class="gpg-links pp-lk">${links.filter(x => x[1]).map(x => `<a class="gpg-link" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} <i>↗</i></a>`).join("")}</div>`;
+  const checking = S0.pend > 0 || S0.run;
+  const comp = `<div class="pp-comp"><div class="pp-ring">${glRing(M.pct, 76, "#58b774", 8)}</div><div class="pp-ct"><b>${M.seen} of ${M.total}</b><span>${M.total ? "titles seen" : checking ? "checking the titles…" : "nothing worth listing"}</span>${checking && M.total ? `<em>Checking ${S0.pend} more…</em>` : ""}</div></div>`;
+  const btn = M.total ? `<button class="btn brass pp-goal"${checking || ppBusy ? " disabled" : ""} onclick="ppGoals()">${ppBusy ? esc(ppBusy) : checking ? "Checking titles…" : "＋ Add all to Goals · release order"}</button>` : "";
+  const grp = M.groups.map(g => `<section class="pp-g"><div class="pp-gh"><b>${esc(g.t)}</b><em>${g.items.length}</em></div><div class="ds-grid">${g.items.map(c => ppCard(c)).join("")}</div></section>`).join("");
+  const soon = M.soon.length ? `<section class="pp-g"><div class="pp-gh soon"><b>Upcoming</b><em>${M.soon.length}</em></div><div class="ds-grid">${M.soon.map(c => ppCard(c, true)).join("")}</div><div class="gpg-note mpg-dim" style="font-size:11px">Not counted in the percentage and not added to Goals.</div></section>` : "";
+  const empty = !M.groups.length && !M.soon.length ? `<div class="ds-msg" style="padding:22px 16px">${checking ? "Checking vote counts…" : "No titles here pass the list rules."}</div>` : "";
+  return `<div class="mpg-in pp-in">${top}${head}${bio}${linkHtml}${comp}${btn}${grp}${soon}${empty}<div class="gpg-foot gpg-dim" style="margin-top:26px">Only real movies and shows with at least 10,000 votes (IMDb, Letterboxd, TMDB and Trakt together). No documentaries, shorts, talk shows, news, reality or music films, and no "self" or uncredited appearances. Oldest first.<br>${esc(TMDB_CREDIT)}</div></div>`;
+}
+function ppDescFlag(){ const el = $("ppDesc"), w = $("ppDescW"); if(el && w) w.classList.toggle("more", el.scrollHeight - el.scrollTop - el.clientHeight > 4); }
+function ppgPaint(force){
+  const el = $("ppgPage"); if(!el || !ppgCur) return;
+  const html = ppgHtml(); if(!force && html === ppgLast) return;
+  ppgLast = html; let y = el.scrollTop; if(ppgYTo != null){ y = ppgYTo; ppgYTo = null; }
+  el.innerHTML = html; el.scrollTop = y; dsHydrate(el); ppDescFlag();
+}
+function ppgPaintSoon(){ if(ppgT || !ppgOpenId) return; ppgT = setTimeout(() => { ppgT = null; ppgPaint(); }, 120); }
+
+/* ---- taps ---- */
+function ppOpenMovie(tid){
+  const o = mpgOwn(tid); let id, where;
+  if(o){ id = o.it.id; where = o.where; } else { const v = dsMk(dsIdx[tid] || { id: +tid }); id = v.id; where = "discover"; }
+  if(mpgOpenId) mpgGo(id, where, true); else mpgOpen(id, where);
+}
+function ppOpenShow(tid){
+  const o = spgOwn(tid);
+  if(o){ if(spgOpenId) spgGo(o.it.id, true); else spgOpen(o.it.id, o.where); return; }
+  ppShowSheet(tid);
+}
+function ppTap(mt, id){ if(mt === "tv") ppOpenShow(+id); else ppOpenMovie(+id); }
+async function ppShowSheet(tid){
+  const m = $("ppShowModal"), b = $("ppShowBody"); b.innerHTML = `<div class="ds-msg">Loading…</div>`; m.classList.add("show"); lockSync();
+  try{
+    const d = await MediaDB.providers.tmdb.api("/tv/" + tid, { language: "en-US" }), y = (d.first_air_date || "").slice(0, 4), n = d.number_of_seasons || 0;
+    b.innerHTML = `<div class="pp-sh"><div class="pp-shp"><div class="ds-pi">${d.poster_path ? `<img alt="" src="${esc(TMDB_IMG + "w185" + d.poster_path)}">` : ""}</div></div><div><h2 class="serif" style="margin:0 0 4px">${esc(d.name || "")}</h2><div class="gpg-dim" style="font-size:12.5px">${esc(y)}${n ? ` · ${n} season${n === 1 ? "" : "s"}` : ""}</div><div class="gpg-note mpg-dim" style="margin-top:8px;font-size:12px">Not in your books yet.</div></div></div>${d.overview ? `<div class="mpg-descw"><div class="mpg-desc"><p>${esc(d.overview)}</p></div></div>` : ""}
+      <div class="mpg-act two"><button class="btn brass" onclick="ppShowAdd(${tid},'library')">＋ Library</button><button class="btn" onclick="ppShowAdd(${tid},'archive')">＋ Archive · watched</button></div>
+      <div class="mpg-act two"><button class="btn" onclick="mpgOut('https://www.themoviedb.org/tv/${tid}')">Open on TMDB ↗</button><button class="btn" onclick="closeModal('ppShowModal')">Close</button></div>`;
+  }catch(e){ b.innerHTML = `<div class="ds-msg">${esc(mpgErrText(e))}</div><div class="actions"><button class="btn" onclick="closeModal('ppShowModal')">Close</button></div>`; }
+}
+async function ppShowAdd(tid, target){
+  try{
+    const d = await MediaDB.providers.tmdb.details("shows", tid); closeModal("ppShowModal");
+    if(!tmdbAddDirect("shows", target, d)) return toast("TMDB has no episode length or seasons for this show yet, so it can't be added.");
+    ppgPaintSoon();
+  }catch(e){ toast(mpgErrText(e)); }
+}
+
+/* ---- the whole list → a Library goal, release order ---- */
+function ppGoals(){
+  const v = ppgCur, S0 = v && ppMem[v.t + ":" + v.id]; if(!S0 || !S0.raw || ppBusy) return;
+  if(S0.pend > 0 || S0.run) return toast("Still checking titles. Try again in a moment.");
+  const M = ppModel(S0), list = M.all.slice().sort((a, b) => String(a.release_date).localeCompare(String(b.release_date)) || String(a.title).localeCompare(String(b.title)));
+  if(!list.length) return toast("Nothing to add.");
+  const fresh = list.filter(c => c.mt === "tv" ? !showPieces({ tmdbId: c.id, name: "" }).length : !mpgOwn(c.id)).length, name = S0.raw.name;
+  appConfirm({ title: `Add “${name}” to Goals?`, text: `${list.length} title${list.length === 1 ? "" : "s"} in release order go to a list in your Library goals. ${fresh ? fresh + " not in your books yet will be added to your Library. " : ""}Titles you already finished count as finished. Upcoming titles are left out.`, ok: "Add", danger: false }, () => ppGoalsRun(name, list));
+}
+async function ppGoalsRun(name, list){
+  const refs = []; let added = 0, skipped = 0, i = 0; const _t = window.toast; window.toast = () => {};
+  try{
+    for(const c of list){
+      ppBusy = `Adding ${++i} of ${list.length}…`; ppgPaintSoon();
+      try{
+        if(c.mt === "movie"){
+          let o = mpgOwn(c.id);
+          if(!o){ const d = await MediaDB.providers.tmdb.details("movies", c.id); if(tmdbAddDirect("movies", "library", d)){ added++; o = mpgOwn(c.id); } }
+          if(o) refs.push({ cat: "movies", id: o.it.id }); else skipped++;
+        }else{
+          if(!showPieces({ tmdbId: c.id, name: "" }).length){ const d = await MediaDB.providers.tmdb.details("shows", c.id); if(tmdbAddDirect("shows", "library", d)) added++; }
+          if(showPieces({ tmdbId: c.id, name: "" }).length) refs.push({ cat: "shows", id: "t" + c.id }); else skipped++;
+        }
+      }catch(e){ skipped++; }
+    }
+  }finally{ window.toast = _t; }
+  ppBusy = "";
+  if(!refs.length){ ppgPaintSoon(); return toast("Nothing could be added."); }
+  const kinds = new Set(refs.map(r => r.cat)), kind = kinds.size > 1 ? "mixed" : kinds.has("shows") ? "shows" : "movies";
+  let l = (S.goals || []).find(x => x.book === "library" && String(x.name).trim().toLowerCase() === String(name).trim().toLowerCase());
+  if(l){ const keep = l.items.filter(x => !refs.some(r => r.cat === x.cat && r.id === x.id)); l.items = refs.concat(keep); if(l.kind !== kind && l.kind !== "mixed") l.kind = "mixed"; }
+  else{ l = { id: uid(), name, kind, book: "library", items: refs, createdAt: Date.now() }; S.goals.push(l); }
+  goalNormOrder(l); goalSave(); render(); ppgPaintSoon();
+  toast(`Goal “${name}” is in your Library goals: ${l.items.length} titles${added ? `, ${added} added to your Library` : ""}${skipped ? `, ${skipped} skipped` : ""}.`);
+}
+
+/* ---- genre shortcut: Discover's filtered search with that genre ---- */
+const DS_TV_GENRE = { 10759: 28, 10765: 878, 10768: 10752, 10762: 10751 };   // Action & Adventure, Sci-Fi & Fantasy, War & Politics, Kids
+function dsTvGenre(id){ id = +id; const m = DS_TV_GENRE[id] || (DS_GENRES.some(g => g[0] === id) ? id : 0); if(!m) return toast("Discover only has movies for now, and this genre has no movie version."); dsGenreGo(m); }
+function dsGenreGo(gid){
+  gid = +gid; if(!gid) return;
+  if(!MediaDB.providers.tmdb.key()) return toast("Add your TMDB key in Settings first.");
+  dsF = { g: [gid], yf: "", yt: "", ms: 0, rt: 0, lg: "", sort: "popularity.desc" }; dsFSave();
+  pgCloseAll(() => {
+    dsQ = ""; dsAll = null; dsShowX = false;
+    if(mode !== "discover") switchMode("discover");
+    const i = $("dsQ"); if(i) i.value = "";
+    dsView = { t: "home" }; dsStack = []; dsOpenView("results");
+  });
+}
+
+/* ---- "From people you know" (Discover) ---- */
+var dsPpl = null, dsPplRun = false, dsPplAgain = false, dsPplMsg = "";
+const DS_PPL_KEY = "expedition-ds-people";
+function dsPplTitles(){
+  const out = [], seen = new Set();
+  arcView("movies").filter(m => m.tmdbId && !m.replayOf && !m.abandoned && finMovieDone(m)).map(m => ({ mt: "movie", id: +m.tmdbId, s: myS100(m) || 0, ts: m.lastActive || 0 }))
+    .sort((a, b) => (b.s - a.s) || (b.ts - a.ts)).slice(0, 250).forEach(x => { if(!seen.has(x.id)){ seen.add(x.id); out.push(x); } });
+  const sk = new Set(), sh = [];
+  arcView("shows").forEach(m => { if(!m.tmdbId || m.abandoned || sk.has(m.tmdbId) || ppShowMark(+m.tmdbId) !== "done") return; sk.add(m.tmdbId); sh.push({ mt: "tv", id: +m.tmdbId, s: myS100(m) || 0 }); });
+  sh.sort((a, b) => b.s - a.s).slice(0, 60).forEach(x => out.push(x));
+  return out;
+}
+async function dsCredits(mt, id){   // the actors (first 10 billed) and directors of a finished title, 60 days on the device
+  const k = "cr:" + mt + ":" + id, hit = await dsKvGet(k); if(hit && Date.now() - hit.t < 60 * 864e5) return hit.d;
+  try{
+    const d = await MediaDB.providers.tmdb.api(mt === "tv" ? `/tv/${id}/aggregate_credits` : `/movie/${id}/credits`, { language: "en-US" });
+    const out = (d.cast || []).slice(0, 10).map(x => ({ i: x.id, n: x.name, p: x.profile_path || null, r: "a" }));
+    if(mt !== "tv") (d.crew || []).filter(x => x.job === "Director").forEach(x => out.push({ i: x.id, n: x.name, p: x.profile_path || null, r: "d" }));
+    dsKvPut(k, out); return out;
+  }catch(e){ return hit ? hit.d : null; }
+}
+async function dsPeopleRecs(pid){
+  const L = ppPersonLists(await ppFetchPerson(pid)), seen = new Set();
+  const pool = L.dir.concat(L.act).filter(c => c.mt === "movie" && dsMainOk(c) && c.vote_average >= 6 && !dsNI[c.id] && !(dsOpt.hide && dsOwn(c.id)) && !seen.has(c.id) && seen.add(c.id)).sort((a, b) => b.vote_count - a.vote_count);
+  let out = await dsGateUntil(pool.slice(0, 40), 12); await dsRuntimes(out);
+  return out.filter(m => !(dsRt[m.id] > 0 && dsRt[m.id] <= 40)).slice(0, 10).map(dsReg);
+}
+async function dsLoadPeople(){
+  if(!MediaDB.providers.tmdb.key()) return;
+  if(dsPplRun){ dsPplAgain = true; return; }
+  dsPplRun = true;
+  try{
+    const day = todayStr(); let pick = dsLs(DS_PPL_KEY, null);
+    if(!pick || pick.day !== day || !Array.isArray(pick.rows) || !pick.rows.length){
+      const titles = dsPplTitles();
+      if(!titles.length){ dsPpl = []; dsPplRun = false; dsPaintSoon(); return; }
+      dsPplMsg = "Looking through your finished titles…"; dsPaintSoon();
+      const people = new Map(); let i = 0, got = 0;
+      const work = async () => { while(i < titles.length){ const t = titles[i++], cr = await dsCredits(t.mt, t.id); if(!cr) continue; got++; cr.forEach(p => { let e = people.get(p.i); if(!e){ e = { id: p.i, name: p.n, photo: p.p, a: new Set(), d: new Set() }; people.set(p.i, e); } if(!e.photo && p.p) e.photo = p.p; (p.r === "d" ? e.d : e.a).add(t.mt + t.id); }); } };
+      await Promise.all(Array.from({ length: 6 }, work));
+      let all = [...people.values()].map(e => ({ id: e.id, name: e.name, photo: e.photo, n: new Set([...e.a, ...e.d]).size, dir: e.d.size > e.a.size }));
+      if(all.filter(e => e.photo).length >= 10) all = all.filter(e => e.photo);
+      let pool = all.filter(e => e.n >= 3); if(pool.length < 10) pool = all.filter(e => e.n >= 2);
+      const arr = pool.sort((a, b) => a.id - b.id), r = dsRand("pp" + day);
+      for(let k = arr.length - 1; k > 0; k--){ const j = Math.floor(r() * (k + 1)); [arr[k], arr[j]] = [arr[j], arr[k]]; }
+      pick = { day, rows: arr.slice(0, 10) };
+      if(got && pick.rows.length) dsSv(DS_PPL_KEY, pick);
+    }
+    const old = new Map((dsPpl || []).map(x => [x.id, x.items]));
+    dsPpl = pick.rows.map(x => Object.assign({}, x, { items: old.get(x.id) || null })); dsPplMsg = ""; dsPaintSoon();
+    let k = 0; const w = async () => { while(k < dsPpl.length){ const row = dsPpl[k++]; try{ row.items = await dsPeopleRecs(row.id); }catch(e){ row.items = []; } dsPaintSoon(); } };
+    await Promise.all([w(), w(), w()]);
+  }catch(e){ dsPplMsg = ""; if(!dsPpl) dsPpl = []; dsPaintSoon(); }
+  dsPplRun = false; if(dsPplAgain){ dsPplAgain = false; dsLoadPeople(); }
+}
+function dsPeopleHtml(){
+  if(!dsPpl) return dsPplMsg ? `<section class="ds-row"><div class="ds-rh"><b>From people you know</b></div><div class="ds-msg">${esc(dsPplMsg)}</div></section>` : "";
+  const rows = dsPpl.filter(l => l.items == null || dsKept(l.items).length >= 3); if(!rows.length) return "";
+  return `<section class="ds-row"><div class="ds-rh"><b>From people you know</b></div>${rows.map(l => `<div class="ds-bl"><div class="ds-lead"><div class="ds-pm sm ds-bs" onclick="ppgOpen('p',${+l.id})"><div class="ds-pi">${dsImgTag(l.photo ? TMDB_IMG + "w185" + l.photo : "")}<span class="ds-t">${esc(l.name)}</span></div><b>${esc(l.name)}</b><i>${l.n} seen${l.dir ? " · director" : ""}</i></div><div class="ds-arr"><svg viewBox="0 0 12 20" width="14" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3l7 7-7 7"/></svg></div></div><div class="ds-blr" data-k="ppl:${+l.id}">${l.items == null ? dsSkel(4, true) : dsKept(l.items).slice(0, 10).map(m => dsCard(m, { sm: true })).join("")}</div></div>`).join("")}</section>`;
+}
+async function dsNoShort(list){ await dsRuntimes(list); return list.filter(m => !dsIsX(m)); }
+
+/* ---- links used by the movie page and the show page ---- */
+const ppNm = (id, name) => id ? `<a class="pp-nm" role="button" onclick="event.stopPropagation();ppgOpen('p',${+id})">${esc(name)}</a>` : esc(name);
+const ppNames = list => list.map(x => ppNm(x.id, x.name)).join(", ");
+const rowH = (k, h) => h ? `<div class="mpg-crow"><span>${k}</span><b>${h}</b></div>` : "";
+const ppChips = (list, kind) => (list || []).length ? `<div class="gm-chips">${list.map(x => x.id ? `<button class="gm-chipx pp-lnk" onclick="ppgOpen('${kind}',${+x.id})">${esc(x.name)}</button>` : `<span class="gm-chipx">${esc(x.name)}</span>`).join("")}</div>` : "";
+function ppCrewP(tm, jobs){ const out = [], ids = new Set(); ((tm && tm.credits && tm.credits.crew) || []).forEach(x => { if(jobs.includes(x.job) && x.id && !ids.has(x.id)){ ids.add(x.id); out.push({ id: x.id, name: x.name }); } }); return out; }
 
 { const _rlt = renderLibraryTab; renderLibraryTab = function(c){ _rlt(c); updateAddFab(); }; }   // typing in the search box redraws the page without render()
 seedLastActive(); arcStampLast(); libStampAdded(); lpApplyAll(); stateSave(); fltLoad(); libTabsSync();
