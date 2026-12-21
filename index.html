@@ -1634,6 +1634,7 @@ v3.3.2: backdrop picker = grid only (60% sheet, tap saves); Global score = mpgGl
 SHOW PAGE (v3.4.2 changes: opens with no season selected (spgHide starts true unless a Years entry names a season); Where to watch / Crew / Details are collapsed folds (spgSecD, state in spgFolds, cleared on open); the three season tiles (.spg-ctl) are equal width and My score is grey with only the number coloured; the key numbers (.spg-info) are a text line with fading vertical dividers; the episode map numbers every episode, has no scrollbar and side arrows (.spg-mapx / .spg-mar, spgMapFlag, spgMapDir); a season waiting in the Library shows a Move to season button (spgToSeason -> splitAndMoveEpisodic); spgFind also finds Library and Season pieces, so a Library poster opens this page (spgOpen(id, library)); spgRef + spgPaint follow the show when its piece moves. LIBRARY SHOWS (v3.4.2): libShowsPage = poster grid 3 per row (libShowCard: poster + N EP / N S = episodes and seasons still to watch), split by a line into still watching / not started (libShowStarted). ARCHIVE SHOWS: only fully finished shows (renderLibraryTab filters arcPartial). SEASON MOVIES HEADER: Watched = seasonWatchCount() = this years watches, counted like the Years list. v3.4.1 changes: specials (season 0) are never listed or counted; tapping the open season poster hides its panel (spgHide, spgPick toggles, spgShow always opens); season panel = name, three control tiles (.spg-ctl: My score / Finished / Watched ±), key numbers (.spg-info), description, bars, episodes; map labels are sticky with a solid backing; no colour legend; crew shown as lines per role): §SHOW-PAGE (spg*). v3.4.0: Tapping an Archive show (Archive Shows page, Years lists: arcMini) calls spgOpen(id,"archive",gid) at once; arcToggle/arcBtns/yrRate are gone, arcShelfHtml draws plain posters for all three categories (no cell, no FLIP; only game covers keep data-pid). Page = #spgPage (class "mpg spg": same shell CSS as the movie page; own scroll, history {spg:1}, spgStack, spgSkipUntil; popstate checks mpgSkipUntil first because the video/image/score viewer is the shared #mpgLb, opened with mpgLb={...,show:true}). Data: spgFetch(it) → spgCache[tmdbId] = {tm (one TMDB call), ss {n: season with episodes, 15 seasons per append_to_response call}, mdb (MDBList /tmdb/show via mpgMdbGet(tid,"show")), omdb (mpgOmdb)}; memory only. spgRows(it,tm) = one row per TMDB season with the group of the books that belongs to it (grpNum / name / same-count order), state fin|sea|lib|"" ; episode score spgEpV = IMDb from tvEntry cache else TMDB vote. Selected season = spgSel (opened from a Years entry: spgSelGid). Sections: ribbon, score tiles, next episode, Seasons (deck + spgPanel: bars, episode rows, rate/date/plays through myrOpen/dpOpen/arcGrpPlays on the owner piece), Episode map (spgMapHtml: heat map + season averages with my score), Archive entry, cast/crew/media/reviews/similar/watch/details/links.
 MOVIE PAGE (v3.3.0): §MOVIE-PAGE. Tapping an Archive movie poster (shelf, Top 100 / lists, Years: arcMini) calls mpgOpen(id) at once; no Log/Details/Remove cell and no FLIP (movie minis have no data-pid; arcToggle is now only used by shows). Page = #mpgPage (own scroll, history state {mpg:1}, mpgStack for movie → movie via mpgGo, popstate in the module, mpgSkipUntil like gpgSkipUntil). Data: mpgFetch(it) → mpgCache[tmdbId] = {tm (one TMDB call with append_to_response), mdb (MDBList raw), omdb (cached 30 days in localStorage expedition-omdb-movies-v1), col (collection)}; nothing is stored on the movie except fresher MDBList scores (mpgSaveScores → applyMdbRatings). mpgHtml(it) draws everything; mpgPaint is called from render(). Region for where-to-watch/release dates/age rating = mpgReg() (localStorage expedition-mpg-region, default TR). Viewer for videos/images = #mpgLb (history state {mpgLb:1}); strips reuse gpgStripW/gpgStripTouch.
 MANGA: removed in v3.1.0 (code, CSS, data). normalizeState drops any manga key/records from every load path (storage, import, backup restore, cloud); c2PushOnce deletes leftover manga cloud docs quietly.
+V3.6.2 (fix update) COUNTING RULE: hours belong to the year of their finish date. Years list / Season Stats card = yrData (every finish date of games, movies, show seasons, each extra play-through / watch in its own year) + dlcEvents() (every finished DLC of ANY game, abandoned or Library ones too). Season page totals (categoryTotalsBase) follow the same rule: games finished over several years count only this season's runs (arcRunH), dlcMin keeps DLC finished in this season year, DLC of games outside Season are added by gmAllGames, a folded movie replay copy is skipped when its original is in the same list, yearSync sends a finished Season game/movie whose finish dates are all in other years to the Archive. Unfinished and abandoned titles are not part of a year's hours (the page's Spent still shows time on titles in progress / dropped). Shows have one finish date per season (no rewatch data yet).
 V3.6.0 PEOPLE (§PEOPLE, pp* / pg* / ppg*): page layers m / s / p share one history (pgH tokens, one popstate dispatcher in the movie-page code, pgFront z-order, pgCloseAll(cb)); ppgOpen(t,id) t = p person, c company, n network;
   ppFetchPerson / ppFetchCompany (TMDB, cached in the Discover store), ppLists, ppStruct, ppGate (votes + shorts), ppModel (groups sorted by size, upcoming line, completion), ppgHtml, ppGoals (Library goal in release order, adds missing titles).
   Names / studios / networks / genres are links on the movie page (mpgHtml) and show page (spgHtml): ppNm, ppNames, ppChips, rowH, dsGenreGo, dsTvGenre. Goals know shows: cat "shows", id "t<tmdbId>" (goalShow, goalShowsIn, goalArcShows).
@@ -1740,7 +1741,7 @@ V3.5.0 - V3.5.2 DISCOVER (§DISCOVER, ds*): mode "discover" = fourth book (butto
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.6.0"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.6.2"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -2344,8 +2345,10 @@ function gameMin(g){   // a replay copy counts only this play-through
 function dlcMin(g){
   let goal=0, played=0;
   if(g.hasDlc && g.dlcs && g.dlcs.length){
+    const sy = S && S.seasonStart ? new Date(S.seasonStart + "T00:00:00").getFullYear() : new Date().getFullYear();
     g.dlcs.forEach(d=>{
-      if(d.pin === "library" && !d.finished && !d.abandoned) return;   // v3.2.1 — this one DLC waits in the Library
+      if(d.pin === "library" && !d.finished && !d.abandoned) return;
+      if(d.finished && d.finishedDate && +d.finishedDate.y && +d.finishedDate.y !== sy) return;   // v3.6.2 — a DLC counts in the year it was finished   // v3.2.1 — this one DLC waits in the Library
       const fin = d.finished || d.abandoned, gl = (fin && (d.played||0) > 0) ? d.played : (d.goal||0);   // v3.0.6 — a finished DLC is worth its playtime (v3.2.1: a dropped one too)
       goal += gl*60; played += (fin ? Math.max(d.played||0, gl) : (d.played||0))*60;
     });
@@ -2396,8 +2399,15 @@ function categoryTotals(cat){
 function categoryTotalsBase(cat){
   const list = (S[cat] || []);
   const fn = MIN_FN[cat];
+  const sy0 = S && S.seasonStart ? new Date(S.seasonStart + "T00:00:00").getFullYear() : new Date().getFullYear();
   const out = list.reduce((a,item)=>{
-    const {goal,played}=fn(item);
+    let {goal,played}=fn(item);
+    if(cat==="games" && item.finished && !item.abandoned && !item.replayOf){   // v3.6.2 — play-throughs finished in other years belong to those years
+      const rs = arcRuns(item);
+      if(rs.length && rs.some(r => +r.y !== sy0)){ const m = rs.reduce((x, r, i) => x + (+r.y === sy0 ? (arcRunH(item, i) || 0) : 0), 0) * 60; goal = m; played = m; }
+    }
+    // v3.6.1 — a replay copy that is already folded into its original (same list) is that watch's second record: the original's runs count it, so its minutes must not be added again
+    if(cat==="movies" && item.folded && item.replayOf && !item.abandoned && list.some(x => x !== item && x.id === item.replayOf)){ a.count++; if(played>=goal && goal>0) a.done++; return a; }
     if(item.abandoned){ const pl = played + (cat==="games" ? dlcMin(item).played : 0); a.goal+=pl; a.played+=pl; a.count++; a.done++; return a; }
     a.goal+=goal; a.played+=played;
     if(cat==="games"){ const dt=dlcMin(item); a.goal+=dt.goal; a.played+=dt.played; const dl=(item.dlcs||[]).filter(d=>!(d.pin==="library" && !d.finished && !d.abandoned)); a.count+=dl.length; a.done+=dl.filter(dlcCleared).length; }   // v3.2.0 — every DLC is a title of the Season too
@@ -2407,6 +2417,9 @@ function categoryTotalsBase(cat){
     return a;
   }, {goal:0,played:0,count:0,done:0});
   if(cat==="games") gmAllGames().forEach(g => { if(list.includes(g) || g.abandoned || g.replayOf) return; (g.dlcs || []).forEach(d => { if(!d.inSeason || d.finished || d.abandoned) return; out.goal += (d.goal || 0) * 60; out.played += (d.played || 0) * 60; out.count++; }); });   // v3.2.0
+  if(cat==="games"){   // v3.6.2 — a DLC finished this season counts like any game, whatever its main game is (Archive, Library, abandoned, unfinished)
+    gmAllGames().forEach(g => { if(list.includes(g) || g.replayOf) return; (g.dlcs || []).forEach(d => { if(!d.finished || d.abandoned || !(d.finishedDate && +d.finishedDate.y === sy0)) return; const m = ((d.played || 0) > 0 ? d.played : (d.goal || 0)) * 60; out.goal += m; out.played += m; }); });
+  }
   if(cat==="movies") list.forEach(m=>{ const x = movieExtraMin(m); out.goal += x; out.played += x; });   // v3.0.6 — every extra watch this season counts too
   return out;
 }
@@ -8397,7 +8410,7 @@ const arcRelTs = it => { const r = it.releaseDate || {}; return +r.y ? new Date(
 const arcRuns = it => (it.runs && it.runs.length ? it.runs : (it.finishedDate && +it.finishedDate.y && !it.abandoned ? [it.finishedDate] : [])).filter(r => r && +r.y);
 function arcView(c){ if(c === "shows") return arcView("tv").concat(arcView("anime")); return (S.vault[c] || []).concat((S[c] || []).filter(x => (x.abandoned || isSeasonItemDone(c, x)) && !x.replayOf)); }   // Archive = vault + finished/abandoned Season titles (the same objects, so they act as one)
 function arcPlayedH(cat, it){ if(cat === "games") return gmPlayInfo(it).hours || 0; if(cat === "movies") return (it.watched || it.length || 0) / 60; const m = itemMinutes(cat, it); return (m.played || m.total || 0) / 60; }
-function arcHours(cat, it){ return Math.max(.5, arcPlayedH(cat, it) || (cat === "games" ? 10 : cat === "movies" ? 2 : 10)); }
+function arcHours(cat, it){ const p = arcPlayedH(cat, it); return p > 0 ? p : (cat === "games" ? 10 : cat === "movies" ? 2 : 10); }   // v3.6.2 — no 0.5h minimum for short films
 function arcQuarters(upto){   // upto (Date) = last quarter start to stop before; default = the live season's start
   const out = [], end = upto || quarterStartFor(new Date((S.seasonStart || toISODate(new Date())) + "T00:00:00"));
   for(let d = new Date(2016, 0, 1); d < end; d = new Date(d.getFullYear(), d.getMonth() + 3, 1)){
@@ -8621,7 +8634,7 @@ function seasonYearCard(){
   const cy = new Date().getFullYear(), Y = yrData(), D = Y[cy] || yrBlank();
   const bk = yrBooks(D), nAb = YR_TABS.reduce((a, t) => a + D.ab[t[0]].length, 0);
   const rows = YR_TABS.map(t => {
-    const k = t[0], tot = catTot(k), pct = tot.goal > 0 ? Math.min(100, tot.played / tot.goal * 100) : 100, h = D[k].reduce((a, e) => a + (e.h || 0), 0), left = Math.max(0, tot.goal - tot.played);
+    const k = t[0], tot = catTot(k), pct = tot.goal > 0 ? Math.min(100, tot.played / tot.goal * 100) : 100, h = D[k].reduce((a, e) => a + (e.h || 0), 0) + (k === "games" ? D.dlc.reduce((a, e) => a + (e.h || 0), 0) : 0), left = Math.max(0, tot.goal - tot.played);   // v3.6.2 — the year list's own hours; DLC count as games
     return `<button class="ov-cat yc-row" style="--accent:${CAT[k].color}" onclick="ovOpenCat('${k}')"><span class="mono-badge">${iconBadge(k)}</span><div class="ov-cm"><div class="ov-ct"><b>${CAT[k].label}</b><span>${Math.round(pct)}%</span></div>${anBar(pct, CAT[k].color)}<div class="ov-cs"><b>${D[k].length}</b> finished${h > 0 ? ` · ${fmtH(h)}` : ""} · ${fmtHM(Math.round(left))} left</div></div><span class="yc-go">›</span></button>`;
   }).join("");
   return `<section class="an-card yc"><div class="eyebrow">${cy} · this season</div>
@@ -8693,7 +8706,8 @@ function archiveReleaseCard(){
 }
 function renderArchiveStats(){
   const evs = [], yr = {};
-  ALL_CATS.forEach(k => arcView(k).forEach(it => { if(!it.abandoned) arcEvents(k, it).forEach(e => evs.push({ k, it, e })); }));
+  ALL_CATS.forEach(k => arcView(k).forEach(it => { if(!it.abandoned) arcEvents(k, it).forEach(e => { if(!e.dlc) evs.push({ k, it, e }); }); }));
+  dlcEvents().forEach(e => evs.push({ k: "games", it: e.it, e }));   // v3.6.2
   evs.forEach(({ it, e }) => { const y = new Date(e.ts).getFullYear(), o = yr[y] || (yr[y] = { h: 0, ids: new Set() }); o.h += e.h; o.ids.add(it.id); });
   const ys = Object.keys(yr).map(Number).sort((a, b) => a - b), cy = new Date().getFullYear();
   const cols = []; if(ys.length) for(let y = ys[0]; y <= ys[ys.length - 1]; y++) cols.push({ l: "'" + String(y).slice(2), v: yr[y] ? yr[y].h : 0 });
@@ -8798,6 +8812,11 @@ const YR_TABS = [["games", "Games"], ["movies", "Movies"], ["shows", "Shows"]];
 const YR_SORTS = [["finish", "Finish date"], ["release", "Release date"], ["rating", "My rating"], ["global", "Global rating"], ["name", "Name"], ["length", "Length"]];
 let yrWrapMap = {}, yrEns = new Set();
 function yrBlank(){ return { games: [], movies: [], shows: [], dlc: [], h: 0, ab: { games: [], movies: [], shows: [] } }; }
+function dlcEvents(){   // v3.6.2 — every finished DLC with a finish date, whatever its main game is (finished, unfinished, abandoned, Library, Archive)
+  const out = [];
+  gmAllGames().forEach(g => { if(g.replayOf) return; (g.dlcs || []).forEach(d => { if(d.finished && !d.abandoned && d.finishedDate && +d.finishedDate.y) out.push({ it: g, d, ts: dtTs(d.finishedDate), h: d.played || d.goal || 3 }); }); });
+  return out;
+}
 function yrData(){   // year → what was finished in it, per tab. Every play/watch and season is its own entry.
   const Y = {};
   ALL_CATS.forEach(c => arcView(c).forEach(it => {
@@ -8806,10 +8825,11 @@ function yrData(){   // year → what was finished in it, per tab. Every play/wa
       const y = new Date(e.ts).getFullYear(), D = Y[y] || (Y[y] = yrBlank());
       if(it.abandoned){ D.ab[key].push({ it, c, ts: e.ts, h: e.h }); return; }   // v3.0.3 — abandoned titles are listed under the finished ones
       D.h += e.h;
-      if(e.dlc){ D.dlc.push({ it, d: e.d, ts: e.ts, h: e.h }); return; }   // v3.2.2 — a DLC adds its hours to the year and is listed in the year's own DLCs section (not among the games)
+      if(e.dlc) return;   // v3.6.2 — DLC are added below from every game, not only the finished Archive ones
       D[key].push({ it, c, ts: e.ts, h: e.h, i: e.i, gid: e.gid });
     });
   }));
+  dlcEvents().forEach(e => { const y = new Date(e.ts).getFullYear(), D = Y[y] || (Y[y] = yrBlank()); D.h += e.h; D.dlc.push({ it: e.it, d: e.d, ts: e.ts, h: e.h }); });   // v3.2.2 / v3.6.2 — a DLC adds its hours to the year it was finished and is listed in the year's DLCs section
   return Y;
 }
 function yrWrap(e, rc){   // a view of the real title for one entry: same data and rating, its own id, poster, mark and score
@@ -9255,6 +9275,12 @@ function yearSync(){
       const ex = (cat === "tv" || cat === "anime") && it.tmdbId ? (S.vault[cat] || []).find(x => x.tmdbId === it.tmdbId) : null;
       if(ex) ex.groups = (ex.groups || []).concat(it.groups || []); else S.vault[cat].push(it);
       n++;
+    }));
+    // v3.6.1 — same rule for a title that was finished in Season itself: when its finish date was edited to another year it belongs to that year's list, not to this Season (it kept counting its hours here)
+    ["games", "movies"].forEach(cat => (S[cat] || []).slice().forEach(it => {
+      if(it.arcDone || it.keepMeta || it.replayOf || it.abandoned || !isSeasonItemDone(cat, it)) return;
+      const ev = arcEvents(cat, it).filter(e => !e.dlc); if(!ev.length || ev.some(e => yOf(e.ts) === cy)) return;
+      S[cat] = S[cat].filter(x => x !== it); S.vault[cat].push(it); n++;
     }));
     const mv = (cat, it) => { S.vault[cat] = S.vault[cat].filter(x => x !== it); flag(it); S[cat].push(it); n++; };
     ["games", "movies"].forEach(cat => (S.vault[cat] || []).slice().forEach(it => {
