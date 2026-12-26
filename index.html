@@ -1268,7 +1268,9 @@ body.gpg-lock{overflow:hidden}
 /* v3.5.2 — marks (tick / play / cross / L), Coming soon grid, grey "Because you liked" frames, search note */
 .ds-own{display:flex;align-items:center;justify-content:center}
 .ds-own svg{display:block}
-.ds-own.done{border-color:#58b774;color:#58b774}
+.ds-own.done{border-color:#58b774;color:#58b774;margin:0;padding:0 5px;border-radius:9px;background:rgba(10,14,12,.86)}
+.ds-own.part{border-color:#4cc3c9;color:#6fd8de}
+.ds-pp .ds-own.done{padding:0 3px}
 .ds-own.play{border-color:#e0b43a;color:#f0cf6b}
 .ds-own.drop{border-color:#d9544a;color:#ea6b61}
 .ds-sub{margin:-2px 0 4px;font-size:11.5px;color:var(--muted)}
@@ -1363,14 +1365,14 @@ html.pv-lock,html.pv-lock body{overflow:hidden;overscroll-behavior:none}
 .done-fan img{width:62px;aspect-ratio:2/3;object-fit:cover;border-radius:7px;margin:0 -7px;border:2px solid var(--panel);box-shadow:0 6px 14px rgba(0,0,0,.5)}
 .done-n{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .done-n b{font:700 17px "IBM Plex Mono",monospace;color:var(--c)}.done-n i{width:1px;height:18px;margin:0 8px;background:var(--line)}
-.epx{border:1px solid var(--line-soft);border-radius:14px;background:var(--panel);max-height:min(420px,60vh);overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.epx{container-type:inline-size;border:1px solid var(--line-soft);border-radius:14px;background:var(--panel);max-height:min(420px,60vh);overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 .epx::-webkit-scrollbar{display:none}
-.epx-g{display:grid;gap:3px;width:max-content;padding:0 8px 8px 0;font-family:"IBM Plex Mono",monospace}
-.epx-g>*{height:34px;display:flex;align-items:center;justify-content:center}
-.epx button{border:0;padding:0;border-radius:6px;background:var(--line-soft);color:var(--muted);font:700 12px "IBM Plex Mono",monospace;cursor:pointer}
+.epx-g{--epw:min(34px,calc((100cqw - 52px)/12));display:grid;gap:2px;width:max-content;padding:0 2px 6px 0;font-family:"IBM Plex Mono",monospace}
+.epx-g>*{height:var(--epw);display:flex;align-items:center;justify-content:center}
+.epx button{border:0;padding:0;border-radius:6px;background:var(--line-soft);color:var(--muted);font:700 10px "IBM Plex Mono",monospace;cursor:pointer}
 .epx button[class*="rc-"]{background:var(--rc);color:var(--rct)}
 .epx-h,.epx-l,.epx-c{position:sticky;background:var(--panel)}
-.epx-h{top:0;z-index:1;color:var(--muted);font-size:11px}
+.epx-h{top:0;z-index:1;color:var(--muted);font-size:9px}
 .epx-c{top:0;left:0;z-index:3}
 .epx .epx-l{left:0;z-index:2;background:var(--panel);border-radius:0}.epx .epx-l.on{color:var(--brass)}
 .dsv-x{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.dsv-x::-webkit-scrollbar{display:none}
@@ -1762,7 +1764,7 @@ V3.6.4: episode map = .epm wrapped season blocks (spgMapHtml); unused code remov
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.7.0"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.7.1"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -4982,7 +4984,8 @@ function pvShow(small, full){
   big.onload = () => { if(pvOpenId === key) img.src = big.src; };
   big.src = full;
 }
-let pvSkip = false;
+let pvSkip = false, pvNoTap = 0;
+window.addEventListener("click", e => { if(Date.now() < pvNoTap){ pvNoTap = 0; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 function pvHide(){
   pvOpenId = null;
   pv.pts.clear(); pv.pinch = null;
@@ -5049,7 +5052,7 @@ function pvEnd(e, allowTap){
   if(pv.pts.size >= 2) pvStartPinch(); else pv.pinch = null;
   if(pv.pts.size > 0) return;
   const tap = allowTap && !pv.moved && !pv.multi && pv.start && (Date.now() - pv.start.t) < 450;
-  if(tap) return pvClose();
+  if(tap){ pvNoTap = Date.now() + 450; return pvClose(); }
   if(pv.s < 1.03){ pv.s = 1; pv.tx = 0; pv.ty = 0; } else pvClamp();
   pvApply(true);
 }
@@ -7564,7 +7567,7 @@ function mpgHtml(it){
   const gl = mpgGlobal(sc), anySc = Object.keys(sc).length > 0;
   const rT = gl ? tile(gl.v, "Global", [0, (gl.votes > 1 ? mpgVotes(gl.votes) + " votes" : "IMDb · Letterboxd · TMDB · Trakt")], "mpgScoreMenu()", "imdb")
     : tile(null, "Global", [loading ? "…" : "—", loading ? "loading scores" : anySc ? "tap for all scores ›" : "no score yet"], anySc ? "mpgScoreMenu()" : "", "imdb");
-  const ringsHtml = `<div class="mpg-sc2">${myT}${rT}</div>`;
+  const ringsHtml = `<div class="mpg-sc2">${it._tv ? "" : myT}${rT}</div>${it._tv ? `<div class="mpg-act two"><button class="btn brass" onclick="spgAdd('library')">＋ Library</button><button class="btn" onclick="spgAdd('season')">＋ Season</button></div><div class="mpg-act"><button class="btn" style="width:100%" onclick="spgAdd('archive')">＋ Archive · watched</button></div>` : ""}`;
   /* synopsis */
   const ov = ((tm && tm.overview) || (ex && ex.overview) || "").trim();
   const synop = ov ? `<div class="mpg-descw" id="mpgDescW"><div class="mpg-desc" id="mpgDesc" onscroll="mpgDescFlag()"><p>${esc(ov)}</p></div></div>`
@@ -7814,7 +7817,7 @@ let spgOpenId = null, spgLast = "", spgSkipUntil = 0, spgT = null, spgYTo = null
 const spgCache = {};   // tmdbId → { tm, ss: {n: season}, mdb, omdb, errs: [], fatal: "", mdbErr: "", run, st: "loading" | "done" | "failed" }
 function spgFind(id){   // v3.4.2 — also the Library and Season pieces: a Library poster opens this page too
   const f = arcFind(id); if(f && isShowCat(f.cat)) return f.it;
-  return [].concat(S.library.tv || [], S.library.anime || [], S.tv || [], S.anime || []).find(x => x.id === id) || null;
+  return [].concat(S.library.tv || [], S.library.anime || [], S.tv || [], S.anime || []).find(x => x.id === id) || (dsVirt[id] && dsVirt[id]._tv ? dsVirt[id] : null);
 }
 function spgOwn(tid){   // is this TMDB show in one of the books? → { it, where } (the Archive piece first)
   const ps = showPieces({ tmdbId: tid, name: "" }); if(!ps.length) return null;
@@ -7999,7 +8002,7 @@ function spgMapHtml(it, c, rows){   // the episode map: one row per season, one 
   const body = R.map(x => `<button class="epx-l${x.r.n === spgSel && !spgHide ? " on" : ""}" onclick="spgShow(${x.r.n})">${x.r.n || "SP"}</button>` + Array.from({ length: N }, (_, i) => { const ep = x.eps[i], v = x.vals[i]; return ep ? `<button class="${v ? ratingClass(v.v) : "none"}" onclick="spgMapGo(${x.r.n},${ep.episode_number})">${v ? v.v : "–"}</button>` : "<span></span>"; }).join("")).join("");
   const key = +it.tmdbId || 0;
   requestAnimationFrame(() => { const el = document.querySelector(".epx"); if(el && spgMapXY[0] === key){ el.scrollLeft = spgMapXY[1]; el.scrollTop = spgMapXY[2]; } });
-  const blocks = `<div class="epx" onscroll="spgMapXY=[${key},this.scrollLeft,this.scrollTop]" ontouchstart="event.stopPropagation()"><div class="epx-g" style="grid-template-columns:34px repeat(${N},36px)">${head}${body}</div></div>`;
+  const blocks = `<div class="epx" onscroll="spgMapXY=[${key},this.scrollLeft,this.scrollTop]" ontouchstart="event.stopPropagation()"><div class="epx-g" style="grid-template-columns:26px repeat(${N},var(--epw))">${head}${body}</div></div>`;
   const all = []; R.forEach(x => x.eps.forEach((ep, i) => { if(x.vals[i]) all.push({ n: x.r.n, ep, v: x.vals[i].v }); }));
   const best = all.reduce((a, x) => !a || x.v > a.v ? x : a, null), worst = all.reduce((a, x) => !a || x.v < a.v ? x : a, null);
   const mean = all.length ? Math.round(all.reduce((a, x) => a + x.v, 0) / all.length) : null;
@@ -8137,7 +8140,7 @@ function spgHtml(it){
     spgSecH("syn", "Synopsis", synop),
     spgSecH("sea", "Seasons", seasons, real.length || null),
     spgSecH("map", "Episode map", mapHtml),
-    spgSecH("you", "Your Archive entry", own),
+    spgSecH("you", "Your Archive entry", it._tv ? "" : own),
     spgSecH("cast", "Cast", castStrip, castList.length || null),
     spgSecH("media", "Videos &amp; images", media),
     spgSecH("rev", "Reviews", revHtml, revs.length || null),
@@ -8159,6 +8162,7 @@ function spgPaint(force){
   let it = spgFind(spgOpenId);
   if(!it && spgRef){ const ps = showPieces(spgRef), p = ps.find(x => x.book === "vault") || ps[0]; if(p){ spgOpenId = p.it.id; it = p.it; } }   // the piece moved to another book: follow the show
   if(!it){ spgClose(); return; }
+  if(it._tv){ const o = spgOwn(it.tmdbId); if(o){ spgOpenId = o.it.id; it = o.it; } }   // just added: show your copy
   spgRef = it;
   const html = spgHtml(it);
   if(!force && html === spgLast) return;
@@ -8217,11 +8221,8 @@ function spgMapGo(n, e){
   const el = document.getElementById("spge-" + n + "-" + e); if(el) el.scrollIntoView({ block: "center" });
 }
 function spgJump(id){ const el = document.getElementById("spgs-" + id); if(el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }
-function spgBackdrop(){ if(spgOpenId) openBackdropPicker(spgOpenId, "tv"); }
-function spgTap(tid){   // a poster in More like this: a show of your Archive opens its page, any other opens TMDB
-  const o = spgOwn(tid); if(o) return spgGo(o.it.id);
-  mpgOut("https://www.themoviedb.org/tv/" + encodeURIComponent(tid));
-}
+function spgBackdrop(){ if(spgOpenId && !(dsVirt[spgOpenId] && dsVirt[spgOpenId]._tv)) openBackdropPicker(spgOpenId, "tv"); }
+function spgTap(tid){ return ppOpenShow(tid); }
 function spgRemove(id){
   if(arcFind(id)) return arcRemove(id, () => { if(!spgFind(id)) spgClose(); });
   const lib = (S.library.tv || []).concat(S.library.anime || []).some(x => x.id === id), cat = (lib ? S.library.tv : S.tv).some(x => x.id === id) ? "tv" : "anime";
@@ -9654,7 +9655,13 @@ async function dsvBecause(){   // a different show of yours every day
 }
 const dsvKeep = l => (l || []).filter(m => !(dsOpt.hide && spgOwn(m.id)));
 const dsvImg = (p, w) => dsImgTag(p ? TMDB_IMG + w + p : "");
-const dsvCard = m => { const own = spgOwn(m.id); return `<div class="ds-pm" onclick="ppOpenShow(${m.id})"><div class="ds-pi">${dsvImg(m.poster_path, "w342")}<span class="ds-t">${esc(m.title)}</span>${own ? `<u class="ds-own ${own.where === "library" ? "library" : "done"}">${own.where === "library" ? "L" : DS_ICO.done}</u>` : ""}</div><b>${esc(m.title)}</b><i>${esc(m.release_date.slice(0, 4))}</i></div>`; };
+function dsvMark(tid){   // part = some of it watched and more waiting in the Library
+  const ps = showPieces({ tmdbId: tid, name: "" }); if(!ps.length) return "";
+  const lib = ps.some(p => p.book === "library"), sea = ps.some(p => p.book === "season" && (p.it.groups || []).some(g => !showFin(g, "season")));
+  const seen = ps.some(p => p.book === "vault" || (p.it.groups || []).some(g => showFin(g, p.book) || +g.watched > 0));
+  return sea ? "play" : lib ? (seen ? "part" : "library") : "done";
+}
+const dsvCard = m => { const k = dsvMark(m.id), ico = k === "library" ? "L" : k === "part" ? `<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="4.2"/><path d="M6 1.8a4.2 4.2 0 0 1 0 8.4z" fill="currentColor"/></svg>` : DS_ICO[k]; return `<div class="ds-pm" onclick="ppOpenShow(${m.id})"><div class="ds-pi">${dsvImg(m.poster_path, "w342")}<span class="ds-t">${esc(m.title)}</span>${k ? `<u class="ds-own ${k}">${ico}</u>` : ""}</div><b>${esc(m.title)}</b><i>${esc(m.release_date.slice(0, 4))}</i></div>`; };
 function dsvRow(k, title, items, sub){
   let body;
   if(!items) body = dsvE[k] ? `<div class="ds-msg">${esc(dsvE[k])} <button class="gpg-pill" onclick="dsvLoad(true)">Retry</button></div>` : gpgStripW(dsSkel(), " ds-strip");
@@ -9713,7 +9720,7 @@ function dsOpenView(t, k){
 }
 function dsPop(){ const v = dsStack.pop(); if(!v) return; dsView = v.view; dsAll = null; if(dsView.t === "all") dsAllStart(dsView.k); else if(dsView.t === "results") dsAllStart("flt"); dsPaint(); window.scrollTo(0, v.y); }
 function dsBack(){ if(history.state && history.state.ds){ try{ history.back(); return; }catch(e){} } dsPop(); }
-window.addEventListener("popstate", () => { if(mode === "discover" && dsStack.length && !mpgOpenId && Date.now() > mpgSkipUntil) dsPop(); });
+window.addEventListener("popstate", () => { if(mode === "discover" && dsStack.length && !mpgOpenId && !spgOpenId && !(dsView.t === "tvnet" && history.state && history.state.ds) && Date.now() > mpgSkipUntil) dsPop(); });
 
 /* ---- tapping, hiding, options ---- */
 function dsMk(m){ const id = "ds" + m.id, y = (m.release_date || "").slice(0, 4); const v = dsVirt[id] = dsVirt[id] || { id, tmdbId: m.id, _ds: true, length: 0, watched: 0 }; v.name = m.title || v.name || ""; v.posterPath = m.poster_path || v.posterPath || null; v.backdropPath = m.backdrop_path || v.backdropPath || null; v.releaseDate = { y, m: "", d: "" }; return v; }
@@ -10021,18 +10028,14 @@ function ppOpenMovie(tid){
 function ppOpenShow(tid){
   const o = spgOwn(tid);
   if(o){ if(spgOpenId) spgGo(o.it.id, true); else spgOpen(o.it.id, o.where); return; }
-  ppShowSheet(tid);
+  const id = "dstv" + tid, m = [...Object.values(dsvD).flatMap(x => Array.isArray(x) ? x : (x && x.items) || []), ...((dsvList && dsvList.items) || []), ...((dsvS && dsvS.items) || [])].find(x => x.id === +tid);
+  const v = dsVirt[id] = dsVirt[id] || { id, tmdbId: +tid, _ds: true, _tv: true, name: "", posterPath: null, backdropPath: null };
+  if(m){ v.name = m.title; v.posterPath = m.poster_path; v.backdropPath = m.backdrop_path; }
+  if(spgOpenId) spgGo(id, true); else spgOpen(id, "discover");
 }
-function ppTap(mt, id){ if(mt === "tv") ppOpenShow(+id); else ppOpenMovie(+id); }
-async function ppShowSheet(tid){
-  const m = $("ppShowModal"), b = $("ppShowBody"); b.innerHTML = `<div class="ds-msg">Loading…</div>`; m.classList.add("show"); lockSync();
-  try{
-    const d = await MediaDB.providers.tmdb.api("/tv/" + tid, { language: "en-US" }), y = (d.first_air_date || "").slice(0, 4), n = d.number_of_seasons || 0;
-    b.innerHTML = `<div class="pp-sh"><div class="pp-shp"><div class="ds-pi">${d.poster_path ? `<img alt="" src="${esc(TMDB_IMG + "w185" + d.poster_path)}">` : ""}</div></div><div><h2 class="serif" style="margin:0 0 4px">${esc(d.name || "")}</h2><div class="gpg-dim" style="font-size:12.5px">${esc(y)}${n ? ` · ${n} season${n === 1 ? "" : "s"}` : ""}</div><div class="gpg-note mpg-dim" style="margin-top:8px;font-size:12px">Not in your books yet.</div></div></div>${d.overview ? `<div class="mpg-descw"><div class="mpg-desc"><p>${esc(d.overview)}</p></div></div>` : ""}
-      ${d.genres && d.genres.length ? `<div class="gpg-dim" style="margin-top:10px">${esc(d.genres.map(g => g.name).join(" · "))}${d.status ? " · " + esc(d.status) : ""}${d.number_of_episodes ? " · " + d.number_of_episodes + " episodes" : ""}${d.vote_average ? " · TMDB " + Math.round(d.vote_average * 10) : ""}</div>` : ""}<p style="line-height:1.5;max-height:30vh;overflow:auto">${esc(d.overview || "")}</p>
-      <div class="mpg-act two"><button class="btn brass" onclick="ppShowAdd(${tid},'library')">＋ Library</button><button class="btn" onclick="ppShowAdd(${tid},'archive')">＋ Archive · watched</button></div>
-      <div class="mpg-act two"><button class="btn" onclick="mpgOut('https://www.themoviedb.org/tv/${tid}')">Open on TMDB ↗</button><button class="btn" onclick="closeModal('ppShowModal')">Close</button></div>`;
-  }catch(e){ b.innerHTML = `<div class="ds-msg">${esc(mpgErrText(e))}</div><div class="actions"><button class="btn" onclick="closeModal('ppShowModal')">Close</button></div>`; }
+async function spgAdd(target){
+  const it = spgOpenId && spgFind(spgOpenId); if(!it || !it._tv) return;
+  await ppShowAdd(it.tmdbId, target); spgLast = ""; spgPaint(true); dsPaintSoon();
 }
 async function ppShowAdd(tid, target){
   try{
