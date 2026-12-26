@@ -1766,7 +1766,7 @@ V3.6.4: episode map = .epm wrapped season blocks (spgMapHtml); unused code remov
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.7.2"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.7.3"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -8141,6 +8141,7 @@ function spgHtml(it){
   const secs = [
     spgSecH("syn", "Synopsis", synop),
     spgSecH("sea", "Seasons", seasons, real.length || null),
+    spgSecH("rel", "Collection", spgRelHtml(it)),
     spgSecH("map", "Episode map", mapHtml),
     spgSecH("you", "Your Archive entry", it._tv ? "" : own),
     spgSecH("cast", "Cast", castStrip, castList.length || null),
@@ -8158,6 +8159,32 @@ function spgHtml(it){
   return `<div class="mpg-in">${hero}${cred}${it._tv ? "" : ribbon}<div class="mpg-sc2"${it._tv ? ' style="grid-template-columns:1fr"' : ""}>${it._tv ? "" : myT}${rT}</div>${it._tv ? `<div style="padding:12px 16px 0"><div class="mpg-act two"><button class="btn brass" onclick="spgAdd('library')">＋ Library</button><button class="btn" onclick="spgAdd('season')">＋ Season</button></div><div class="mpg-act"><button class="btn" style="width:100%" onclick="spgAdd('archive')">＋ Archive · watched</button></div></div>` : ""}${nextHtml}${secs.join("")}
     ${notes.length ? `<div class="gpg-foot">${notes.join("<br>")}</div>` : ""}
     <div class="gpg-foot gpg-dim">Show data from TMDB · scores from MDBList, OMDb and IMDb · streaming data from JustWatch.<br>${esc(TMDB_CREDIT)}</div></div>`;
+}
+// Connected titles (spin-offs, sequels, movies): Wikidata links by TMDB id, free and keyless. TMDB has no show collections.
+const REL_FIX = [[["tv", 1396], ["movie", 559969], ["tv", 60059]], [["tv", 1399], ["tv", 94997], ["tv", 224372]]];
+const spgRel = {};
+async function spgRelLoad(tid){
+  const hit = dsLs("expedition-rel-" + tid, null); if(hit && Date.now() - hit.at < 30 * 864e5){ spgRel[tid] = hit.l; return spgPaintSoon(); }
+  const ids = new Map(), add = (t, i) => ids.set(t + i, [t, +i]); let ok = true;
+  REL_FIX.filter(g => g.some(x => x[0] === "tv" && x[1] === tid)).forEach(g => g.forEach(x => add(x[0], x[1])));
+  try{
+    const q = `SELECT DISTINCT ?tv ?mv WHERE { ?s wdt:P4983 "${tid}". { ?s wdt:P8345 ?f. ?x wdt:P8345 ?f } UNION { ?s wdt:P1434 ?f. ?x wdt:P1434 ?f } UNION { ?s wdt:P179 ?f. ?x wdt:P179 ?f } UNION { ?s (wdt:P155|^wdt:P155|wdt:P156|^wdt:P156|wdt:P2512|^wdt:P2512) ?x } OPTIONAL { ?x wdt:P4983 ?tv } OPTIONAL { ?x wdt:P4947 ?mv } } LIMIT 60`;
+    const r = await fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(q)); if(!r.ok) throw 0;
+    (await r.json()).results.bindings.forEach(b => { if(b.tv) add("tv", b.tv.value); if(b.mv) add("movie", b.mv.value); });
+  }catch(e){ ok = false; }
+  add("tv", tid);
+  const l = (await Promise.all([...ids.values()].slice(0, 30).map(async ([t, i]) => { try{
+    const d = await MediaDB.providers.tmdb.api(`/${t}/${i}`, { language: "en-US" });
+    return { t, id: i, n: d.title || d.name || "", p: d.poster_path || "", d: d.release_date || d.first_air_date || "" };
+  }catch(e){ ok = false; return null; } }))).filter(x => x && x.p).sort((a, b) => (a.d || "9999").localeCompare(b.d || "9999"));
+  spgRel[tid] = l; if(ok) dsSv("expedition-rel-" + tid, { at: Date.now(), l }); spgPaintSoon();
+}
+function spgRelHtml(it){
+  const tid = +it.tmdbId; if(!tid || !MediaDB.providers.tmdb.key()) return "";
+  if(spgRel[tid] === undefined){ spgRel[tid] = null; spgRelLoad(tid); }
+  const l = spgRel[tid]; if(!l || l.length < 2) return "";
+  const tag = x => { if(x.t === "tv") return spgOwn(x.id) ? "✓" : ""; const o = mpgOwn(x.id); return o ? (o.where === "archive" ? "✓" : o.where.toUpperCase()) : ""; };
+  return gpgStripW(l.map(x => mpgPoster(x.p, x.n, x.t === "tv" && x.id === tid ? "" : `ppTap('${x.t}',${x.id})`, { me: x.t === "tv" && x.id === tid, tag: tag(x), year: x.d.slice(0, 4) })).join(""), " mpg-posters");
 }
 function spgPaint(force){
   const el = $("spgPage"); if(!el || !spgOpenId) return;
@@ -9590,8 +9617,8 @@ function dsShell(){   // the search bar lives outside the part that is redrawn, 
   }
   $("dsSb").style.display = dsView.t === "home" ? "" : "none";
   $("dsQ").placeholder = dsCat === "shows" ? "Search shows" : "Search movies";
-  const fb = $("dsFbn").closest("button"); if(fb) fb.style.display = dsCat === "shows" ? "none" : "";
-  const n = dsFCount(); $("dsFbn").textContent = n || ""; $("dsFbn").style.display = n ? "" : "none"; $("dsClr").style.display = dsQ ? "" : "none";
+  const fb = $("dsFbn").closest("button"); if(fb) fb.style.display = "";
+  const n = dsCat === "shows" ? dsvFCount() : dsFCount(); $("dsFbn").textContent = n || ""; $("dsFbn").style.display = n ? "" : "none"; $("dsClr").style.display = dsQ ? "" : "none";
   return true;
 }
 function dsEnsureSearch(){
@@ -9628,13 +9655,13 @@ const DSV_ROWS = {
   fresh: ["Brand new series", "/discover/tv", () => ({ "first_air_date.gte": dsPlus(-120), "first_air_date.lte": dsPlus(0), sort_by: "popularity.desc" }), 4],
   soon: ["Premiering soon", "/discover/tv", () => ({ "first_air_date.gte": dsPlus(1), "first_air_date.lte": dsPlus(180), sort_by: "popularity.desc" }), 3],
 };
-const dsvOk = (m, soon) => m.original_language === "en" && !!m.poster_path && !(m.genre_ids || []).some(g => DSV_NO.split(",").includes(String(g))) && (soon || (!!m.release_date && m.release_date <= todayStr()));
+const dsvOk = (m, soon, an) => (an ? m.original_language === "ja" && (m.genre_ids || []).includes(16) : m.original_language === "en") && !!m.poster_path && !(m.genre_ids || []).some(g => DSV_NO.split(",").includes(String(g))) && (soon || (!!m.release_date && m.release_date <= todayStr()));
 const dsvBase = (path) => Object.assign(dsBase(), path === "/discover/tv" ? { with_original_language: "en", without_genres: DSV_NO } : {});
-async function dsvFetch(k, path, params, pages, soon){
+async function dsvFetch(k, path, params, pages, soon, an){
   const out = [], seen = new Set();
   for(let p = 1; p <= pages && out.length < 20; p++){
-    const d = await dsPage(`tv|${k}|${todayStr()}|${p}`, path, Object.assign(dsvBase(path), params, { page: String(p) }), DS_TTL.list, {});
-    let add = d.r.filter(m => !seen.has(m.id) && dsvOk(m, soon)); add.forEach(m => seen.add(m.id));
+    const d = await dsPage(`tv|${k}|${todayStr()}|${p}`, path, Object.assign(an ? dsBase() : dsvBase(path), params, { page: String(p) }), DS_TTL.list, {});
+    let add = d.r.filter(m => !seen.has(m.id) && dsvOk(m, soon, an)); add.forEach(m => seen.add(m.id));
     if(!soon) add = await dsGate(add);
     out.push(...add); if(p >= d.tp) break;
   }
@@ -9648,12 +9675,78 @@ function dsvLoad(force){
     catch(e){ dsvE[k] = mpgErrText(e); dsvSig = ""; }
     dsPaintSoon();
   });
-  dsvBecause();
+  dsvBecause(); dsvAnime();
 }
 async function dsvBecause(){   // a different show of yours every day
   const mine = arcView("tv").filter(x => x.tmdbId && !x.abandoned); if(!mine.length) return;
   const it = mine[Math.floor(dsRand("tv" + todayStr())() * mine.length)];
   try{ const items = await dsvFetch("rec" + it.tmdbId, `/tv/${+it.tmdbId}/recommendations`, {}, 2); dsvD.rec = { name: it.name, items }; dsPaintSoon(); }catch(e){}
+}
+async function dsvAnime(){   // the only two sections that skip the English rule
+  try{ dsvE.anime = ""; dsvD.anime = await dsvFetch("anipop", "/discover/tv", { with_genres: "16", with_original_language: "ja", sort_by: "popularity.desc" }, 6, false, true); }
+  catch(e){ dsvE.anime = mpgErrText(e); }
+  dsPaintSoon();
+  const mine = arcView("anime").filter(x => x.tmdbId && !x.abandoned); if(!mine.length) return;
+  const rnd = dsRand("ani" + todayStr()), pick = mine.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).slice(0, 10).map(x => x[1]), hits = new Map();
+  await Promise.all(pick.map(async x => { try{
+    (await dsvFetch("anirec" + x.tmdbId, `/tv/${+x.tmdbId}/recommendations`, {}, 1, false, true)).forEach(m => { const h = hits.get(m.id) || { m, n: 0 }; h.n++; hits.set(m.id, h); });
+  }catch(e){} }));
+  dsvD.anirec = [...hits.values()].filter(h => !spgOwn(h.m.id)).sort((a, b) => b.n - a.n || b.m.vote_average - a.m.vote_average).slice(0, 20).map(h => h.m); dsPaintSoon();
+}
+const DSV_G = [[10759, "Action & Adventure"], [16, "Animation"], [35, "Comedy"], [80, "Crime"], [18, "Drama"], [10751, "Family"], [9648, "Mystery"], [10765, "Sci-Fi & Fantasy"], [10768, "War & Politics"], [37, "Western"]];
+let dsvF = Object.assign({ g: [], yf: "", yt: "", ms: 0, st: "", nw: "", sort: "popularity.desc" }, dsLs("expedition-ds-tvf", null) || {});
+const dsvFCount = () => dsvF.g.length + [dsvF.yf, dsvF.yt, dsvF.ms, dsvF.st, dsvF.nw].filter(Boolean).length;
+function dsvFset(k, v){
+  if(k === "g"){ const i = dsvF.g.indexOf(+v); if(i < 0) dsvF.g.push(+v); else dsvF.g.splice(i, 1); } else dsvF[k] = v;
+  dsSv("expedition-ds-tvf", dsvF); if(k === "g") dsvFltDraw();
+}
+function dsvFReset(){ dsvF = { g: [], yf: "", yt: "", ms: 0, st: "", nw: "", sort: "popularity.desc" }; dsSv("expedition-ds-tvf", dsvF); dsvFltDraw(); }
+function dsvFltDraw(){
+  const sel = (k, label, opts) => `<div class="ds-fl">${label}</div><select class="mpg-sel" aria-label="${label}" onchange="dsvFset('${k}',this.value)">${opts.map(o => `<option value="${o[0]}"${String(o[0]) === String(dsvF[k]) ? " selected" : ""}>${o[1]}</option>`).join("")}</select>`;
+  const yr = (k, ph) => `<input type="number" inputmode="numeric" placeholder="${ph}" value="${esc(dsvF[k])}" onchange="dsvFset('${k}',this.value.trim())">`;
+  $("dsFltBody").innerHTML = `<h2 class="serif">Filters</h2>
+    <div class="ds-chips" style="margin-top:6px"><button class="ds-chip${dsOpt.hide ? " on" : ""}" onclick="dsOpt.hide=!dsOpt.hide;dsSv(DS_OPT_KEY,dsOpt);dsvFltDraw();dsPaint()">${dsOpt.hide ? "✓ " : ""}Hide titles I own</button></div>
+    <div class="ds-fl">Genres</div><div class="ds-chips">${DSV_G.map(g => `<button class="ds-chip${dsvF.g.includes(g[0]) ? " on" : ""}" onclick="dsvFset('g',${g[0]})">${g[1]}</button>`).join("")}</div>
+    <div class="ds-fl">First aired</div><div class="ds-yrs">${yr("yf", "From")}${yr("yt", "To")}</div>
+    ${sel("ms", "Minimum score", [[0, "Any"], [60, "60+"], [70, "70+"], [75, "75+"], [80, "80+"], [85, "85+"]])}
+    ${sel("st", "Type", [["", "Any"], ["ended", "Finished shows"], ["on", "Still running"], ["mini", "Miniseries"]])}
+    ${sel("nw", "Network", [["", "Any"]].concat(DSV_NETS))}
+    ${sel("sort", "Sort by", [["popularity.desc", "Popularity"], ["vote_average.desc", "Score"], ["first_air_date.desc", "Newest"], ["vote_count.desc", "Most voted"]])}
+    <div class="ds-two"><button class="btn" onclick="dsvSurprise()">Surprise me</button><button class="btn" onclick="dsvFReset()">Reset</button></div>
+    <div class="actions"><button class="btn" onclick="closeModal('dsFltModal')">Close</button><button class="btn brass" onclick="dsvFApply()">Show results</button></div>`;
+}
+function dsvParams(){
+  const f = dsvF, p = { sort_by: f.sort, "vote_count.gte": "100", "first_air_date.lte": f.yt ? f.yt + "-12-31" : todayStr() };
+  if(f.g.length) p.with_genres = f.g.join(",");
+  if(f.yf) p["first_air_date.gte"] = f.yf + "-01-01";
+  if(f.ms > 0) p["vote_average.gte"] = String(f.ms / 10);
+  if(f.st === "mini") p.with_type = "2"; else if(f.st) p.with_status = f.st === "ended" ? "3" : "0";
+  if(f.nw) p.with_networks = String(f.nw);
+  return p;
+}
+async function dsvLoadList(o){
+  o.busy = true; dsPaint();
+  try{
+    const par = dsvParams(), seen = new Set((o.items || []).map(m => m.id)), add = [];
+    for(let n = 0; n < 6 && add.length < 18 && o.pg < o.tp; n++){
+      const d = await dsPage(`tvf|${JSON.stringify(par)}|${o.pg + 1}`, "/discover/tv", Object.assign(dsvBase("/discover/tv"), par, { page: String(o.pg + 1) }), DS_TTL.list, {});
+      o.pg++; o.tp = d.tp; add.push(...await dsGate(d.r.filter(m => !seen.has(m.id) && dsvOk(m))));
+    }
+    o.items = (o.items || []).concat(add); o.err = "";
+  }catch(e){ o.err = mpgErrText(e); }
+  o.busy = false; dsPaint();
+}
+function dsvFApply(){
+  closeModal("dsFltModal"); dsQ = ""; const i = $("dsQ"); if(i) i.value = "";
+  const o = dsvList = { name: "Filtered shows", items: null, flt: true, pg: 0, tp: 1 };
+  if(dsView.t !== "tvf") dsOpenView("tvf"); dsvLoadList(o); window.scrollTo(0, 0);
+}
+async function dsvSurprise(){
+  closeModal("dsFltModal"); toast("Picking something…");
+  try{ const l = dsvKeep(await dsvFetch("sur" + JSON.stringify(dsvParams()) + Math.floor(Math.random() * 5), "/discover/tv", dsvParams(), 3)).filter(m => !spgOwn(m.id));
+    if(!l.length) return toast("Nothing matches these filters.");
+    const m = l[Math.floor(Math.random() * l.length)]; dsvList = dsvList || { items: [] }; (dsvList.items = dsvList.items || []).push(m); ppOpenShow(m.id);
+  }catch(e){ toast(mpgErrText(e)); }
 }
 const dsvKeep = l => (l || []).filter(m => !(dsOpt.hide && spgOwn(m.id)));
 const dsvImg = (p, w) => dsImgTag(p ? TMDB_IMG + w + p : "");
@@ -9677,14 +9770,15 @@ function dsvRow(k, title, items, sub){
   return `<section class="ds-row" data-k="tv-${k}"><div class="ds-rh"><b>${esc(title)}</b></div>${sub ? `<div class="ds-sub">${esc(sub)}</div>` : ""}${body}</section>`;
 }
 function dsvHtml(){
-  if(dsView.t === "tvnet" && dsvList) return dsBackBar(dsvList.name) + dsvGrid(dsvList);
   if(dsQ.length >= 2) return dsvS ? dsvGrid(dsvS) : "";
+  if(/^tv/.test(dsView.t) && dsvList) return dsBackBar(dsvList.name) + (dsvList.flt ? `<div class="ds-top"><button class="ds-btn" onclick="dsFilterOpen()">Filters${dsvFCount() ? " · " + dsvFCount() : ""}</button></div>` : "") + dsvGrid(dsvList) + (dsvList.flt && dsvList.items && dsvList.pg < dsvList.tp ? `<div class="ds-more">${dsvList.busy ? "Loading…" : `<button class="btn" onclick="dsvLoadList(dsvList)">Load more</button>`}</div>` : "");
   const R = k => dsvRow(k, DSV_ROWS[k][0], dsvD[k], k === "mini" ? "Miniseries: one season, a real ending" : k === "ended" ? "Finished shows, highest rated, no waiting" : "");
   return R("top") + R("air")
     + `<section class="ds-row"><div class="ds-rh"><b>Browse by network</b></div><div class="dsv-nets">${DSV_NETS.map(n => `<button onclick="dsvNet(${n[0]})">${n[1]}</button>`).join("")}</div></section>`
     + (dsvD.rec ? dsvRow("rec", "Because you watched " + dsvD.rec.name, dsvD.rec.items) : "")
+    + dsvRow("anime", "Anime · popular now", dsvD.anime) + (dsvD.anirec ? dsvRow("anirec", "Anime · recommended for you", dsvD.anirec, "Based on the anime in your Archive") : "")
     + R("mini") + R("ended") + R("fresh") + R("soon")
-    + `<div class="gpg-foot gpg-dim" style="margin-top:18px">Show data from TMDB. English-language, at least 10,000 votes combined (except Premiering soon). No documentaries, reality, talk, news, soaps or kids shows.</div>`;
+    + `<div class="gpg-foot gpg-dim" style="margin-top:18px">Show data from TMDB. English-language (except the anime rows), at least 10,000 votes combined (except Premiering soon). No documentaries, reality, talk, news, soaps or kids shows.</div>`;
 }
 const dsvGrid = o => o.items ? (o.items.length ? `<div class="ds-grid">${o.items.map(dsvCard).join("")}</div>` : `<div class="ds-msg">Nothing found.</div>`) : o.err ? `<div class="ds-msg">${esc(o.err)}</div>` : `<div class="ds-grid">${dsSkel()}</div>`;
 async function dsvNet(id){
@@ -9722,7 +9816,7 @@ function dsOpenView(t, k){
 }
 function dsPop(){ const v = dsStack.pop(); if(!v) return; dsView = v.view; dsAll = null; if(dsView.t === "all") dsAllStart(dsView.k); else if(dsView.t === "results") dsAllStart("flt"); dsPaint(); window.scrollTo(0, v.y); }
 function dsBack(){ if(history.state && history.state.ds){ try{ history.back(); return; }catch(e){} } dsPop(); }
-window.addEventListener("popstate", () => { if(mode === "discover" && dsStack.length && !mpgOpenId && !spgOpenId && !(dsView.t === "tvnet" && history.state && history.state.ds) && Date.now() > mpgSkipUntil) dsPop(); });
+window.addEventListener("popstate", () => { if(mode === "discover" && dsStack.length && !mpgOpenId && !spgOpenId && !(/^tv/.test(dsView.t) && history.state && history.state.ds) && Date.now() > mpgSkipUntil) dsPop(); });
 
 /* ---- tapping, hiding, options ---- */
 function dsMk(m){ const id = "ds" + m.id, y = (m.release_date || "").slice(0, 4); const v = dsVirt[id] = dsVirt[id] || { id, tmdbId: m.id, _ds: true, length: 0, watched: 0 }; v.name = m.title || v.name || ""; v.posterPath = m.poster_path || v.posterPath || null; v.backdropPath = m.backdrop_path || v.backdropPath || null; v.releaseDate = { y, m: "", d: "" }; return v; }
@@ -9764,7 +9858,7 @@ function dsFParams(){
   p["vote_count.gte"] = dsF.sort === "vote_average.desc" ? "300" : "50";
   return p;
 }
-function dsFilterOpen(){ dsFltDraw(); $("dsFltModal").classList.add("show"); }
+function dsFilterOpen(){ if(dsCat === "shows"){ dsvFltDraw(); $("dsFltModal").classList.add("show"); return; } dsFltDraw(); $("dsFltModal").classList.add("show"); }
 function dsFltDraw(){
   const sel = (id, opts, cur, fn) => `<select class="mpg-sel" onchange="${fn}(this.value)" aria-label="${id}">${opts.map(o => `<option value="${o[0]}"${String(o[0]) === String(cur) ? " selected" : ""}>${esc(o[1])}</option>`).join("")}</select>`;
   const hid = Object.keys(dsNI).length;
