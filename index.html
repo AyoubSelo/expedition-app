@@ -1045,6 +1045,8 @@ body.gpg-lock{overflow:hidden}
 .gpg-strip .mpg-pi img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 18%;border:0;border-radius:0;cursor:default;z-index:1}
 .mpg-pi span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 18px "Fraunces",serif;color:var(--muted)}
 .mpg-pp b{display:block;margin-top:7px;font-size:11.5px;line-height:1.25;font-weight:600;color:var(--ink)}
+.mpg-pp b,.mpg-pp i{display:-webkit-box !important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mpg-sc.empty .mpg-rw circle{fill:none;stroke:var(--line-soft);stroke-width:6}
 .mpg-pp i{display:block;margin-top:2px;font-style:normal;font-size:10.5px;line-height:1.25;color:var(--muted)}
 .mpg-list{margin-top:6px}
 .mpg-list div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px}
@@ -1375,11 +1377,11 @@ html.pv-lock,html.pv-lock body{overflow:hidden;overscroll-behavior:none}
 .epx-h{top:0;z-index:1;color:var(--muted);font-size:9px}
 .epx-c{top:0;left:0;z-index:3}
 .epx .epx-l{left:0;z-index:2;background:var(--panel);border-radius:0}.epx .epx-l.on{color:var(--brass)}
-.dsv-x{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.dsv-x::-webkit-scrollbar{display:none}
+.dsv-x{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-top:12px}.dsv-x::-webkit-scrollbar{display:none}
 .dsv-x>*{flex:0 0 112px;min-width:0}
 .dsv-x>.dsv-rank{flex-basis:150px;display:flex;align-items:flex-end}.dsv-rank em{font:700 64px/.8 "IBM Plex Mono",monospace;color:transparent;-webkit-text-stroke:1.5px var(--brass);width:40px;flex:none;margin-bottom:38px}.dsv-rank .ds-pm{width:108px;flex:none}
 .dsv-x>.dsv-wide{flex-basis:250px;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--line-soft)}.dsv-wide img{width:100%;height:100%;object-fit:cover}.dsv-wide b{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,#000d);color:#fff}
-.dsv-nets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dsv-nets button{border:1px solid var(--line-soft);background:var(--panel);color:inherit;border-radius:12px;padding:14px 4px;font-weight:700}
+.dsv-nets{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dsv-nets button{border:1px solid var(--line-soft);background:var(--panel);color:inherit;border-radius:12px;padding:14px 4px;font-weight:700}
 </style>
 </head>
 <body>
@@ -1764,7 +1766,7 @@ V3.6.4: episode map = .epm wrapped season blocks (spgMapHtml); unused code remov
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.7.1"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.7.2"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -7567,7 +7569,7 @@ function mpgHtml(it){
   const gl = mpgGlobal(sc), anySc = Object.keys(sc).length > 0;
   const rT = gl ? tile(gl.v, "Global", [0, (gl.votes > 1 ? mpgVotes(gl.votes) + " votes" : "IMDb · Letterboxd · TMDB · Trakt")], "mpgScoreMenu()", "imdb")
     : tile(null, "Global", [loading ? "…" : "—", loading ? "loading scores" : anySc ? "tap for all scores ›" : "no score yet"], anySc ? "mpgScoreMenu()" : "", "imdb");
-  const ringsHtml = `<div class="mpg-sc2">${it._tv ? "" : myT}${rT}</div>${it._tv ? `<div class="mpg-act two"><button class="btn brass" onclick="spgAdd('library')">＋ Library</button><button class="btn" onclick="spgAdd('season')">＋ Season</button></div><div class="mpg-act"><button class="btn" style="width:100%" onclick="spgAdd('archive')">＋ Archive · watched</button></div>` : ""}`;
+  const ringsHtml = `<div class="mpg-sc2">${myT}${rT}</div>`;
   /* synopsis */
   const ov = ((tm && tm.overview) || (ex && ex.overview) || "").trim();
   const synop = ov ? `<div class="mpg-descw" id="mpgDescW"><div class="mpg-desc" id="mpgDesc" onscroll="mpgDescFlag()"><p>${esc(ov)}</p></div></div>`
@@ -7654,7 +7656,7 @@ function mpgHtml(it){
   if(o){ aw = (mpgOk(o.Awards) ? `<div class="gpg-note" style="margin-top:0">${esc(o.Awards)}</div>` : "") + gpgKv("Box office (US)", mpgOk(o.BoxOffice) ? esc(o.BoxOffice) : "") + gpgKv("Rated", mpgOk(o.Rated) ? esc(o.Rated) : "") + gpgKv("Production", mpgOk(o.Production) ? esc(o.Production) : ""); }
   /* collection, reviews, similar */
   const col = c && c.col, parts = col && (col.parts || []).slice().sort((a, b) => String(a.release_date || "9").localeCompare(String(b.release_date || "9")));
-  const colHtml = parts && parts.length > 1 ? (col.overview ? `<div class="gpg-note" style="margin-top:0">${esc(col.overview)}</div>` : "") + mpgMiniStrip(parts, tid) : "";
+  const colHtml = parts && parts.length > 1 ? (col.overview ? `<div class="gpg-note" style="margin:0 0 16px">${esc(col.overview)}</div>` : "") + mpgMiniStrip(parts, tid) : "";
   const revs = (tm && tm.reviews && tm.reviews.results) || [], rv = r => `<div class="mpg-rev"><div class="mpg-rh"><b>${esc(r.author || "Anonymous")}</b>${r.author_details && r.author_details.rating != null ? `<span class="mpg-rs">★ ${esc(String(r.author_details.rating))}/10</span>` : ""}<i>${esc(mpgDate(r.created_at))}</i></div><div class="mpg-rb">${esc(String(r.content || "").trim())}</div></div>`;
   const revHtml = revs.length ? revs.slice(0, 2).map(rv).join("") + (revs.length > 2 ? `<details class="gpg-det"><summary>More reviews · ${revs.length - 2}</summary>${revs.slice(2, 12).map(rv).join("")}</details>` : "") + `<div class="gpg-note mpg-dim" style="font-size:11px">Reviews are written by TMDB users.</div>` : "";
   const recs = ((tm && tm.recommendations && tm.recommendations.results) || []).filter(x => x.poster_path).slice(0, 20), sims = ((tm && tm.similar && tm.similar.results) || []).filter(x => x.poster_path && !recs.some(r => r.id === x.id)).slice(0, 20);
@@ -8153,7 +8155,7 @@ function spgHtml(it){
   ];
   const note = !it.tmdbId ? "Not linked to TMDB, so only the seasons saved in your books are shown." : !MediaDB.providers.tmdb.key() ? "Add your TMDB key in Settings (⚙ top right) to load the full page." : c && c.fatal ? esc(c.fatal) : loading ? "Loading more from TMDB…" : "";
   const notes = [note, c && c.mdbErr ? esc(c.mdbErr) : "", !MediaDB.providers.mdblist.key() && it.tmdbId ? "Add an MDBList key in Settings to see every site's score." : "", !omdbKey() && it.tmdbId && c && c.tm ? "Add an OMDb key in Settings to see IMDb episode scores and awards." : ""].filter(Boolean);
-  return `<div class="mpg-in">${hero}${cred}${ribbon}<div class="mpg-sc2">${myT}${rT}</div>${nextHtml}${secs.join("")}
+  return `<div class="mpg-in">${hero}${cred}${it._tv ? "" : ribbon}<div class="mpg-sc2"${it._tv ? ' style="grid-template-columns:1fr"' : ""}>${it._tv ? "" : myT}${rT}</div>${it._tv ? `<div style="padding:12px 16px 0"><div class="mpg-act two"><button class="btn brass" onclick="spgAdd('library')">＋ Library</button><button class="btn" onclick="spgAdd('season')">＋ Season</button></div><div class="mpg-act"><button class="btn" style="width:100%" onclick="spgAdd('archive')">＋ Archive · watched</button></div></div>` : ""}${nextHtml}${secs.join("")}
     ${notes.length ? `<div class="gpg-foot">${notes.join("<br>")}</div>` : ""}
     <div class="gpg-foot gpg-dim">Show data from TMDB · scores from MDBList, OMDb and IMDb · streaming data from JustWatch.<br>${esc(TMDB_CREDIT)}</div></div>`;
 }
@@ -10025,6 +10027,7 @@ function ppOpenMovie(tid){
   if(o){ id = o.it.id; where = o.where; } else { const v = dsMk(dsIdx[tid] || { id: +tid }); id = v.id; where = "discover"; }
   if(mpgOpenId) mpgGo(id, where, true); else mpgOpen(id, where);
 }
+function ppTap(mt, id){ if(mt === "tv") ppOpenShow(+id); else ppOpenMovie(+id); }
 function ppOpenShow(tid){
   const o = spgOwn(tid);
   if(o){ if(spgOpenId) spgGo(o.it.id, true); else spgOpen(o.it.id, o.where); return; }
