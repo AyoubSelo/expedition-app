@@ -1363,16 +1363,21 @@ html.pv-lock,html.pv-lock body{overflow:hidden;overscroll-behavior:none}
 .done-fan img{width:62px;aspect-ratio:2/3;object-fit:cover;border-radius:7px;margin:0 -7px;border:2px solid var(--panel);box-shadow:0 6px 14px rgba(0,0,0,.5)}
 .done-n{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .done-n b{font:700 17px "IBM Plex Mono",monospace;color:var(--c)}.done-n i{width:1px;height:18px;margin:0 8px;background:var(--line)}
-.epm{border:1px solid var(--line-soft);border-radius:14px;background:var(--panel);padding:2px 10px}
-.epm-s{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:9px 0}
-.epm-s+.epm-s{border-top:1px solid var(--line-soft)}
-.epm button{border:0;padding:0;cursor:pointer;font-family:"IBM Plex Mono",monospace}
-.epm-l{align-self:stretch;background:none;color:var(--muted);font-weight:700;font-size:12px}
-.epm-l.on{color:var(--brass)}
-.epm-g{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
-.epm-g button{height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:6px;background:var(--line-soft);color:var(--muted)}
-.epm-g button[class*="rc-"]{background:var(--rc);color:var(--rct)}
-.epm-g small{font-size:7.5px;line-height:1;opacity:.7}.epm-g b{font-size:11px;line-height:1}
+.epx{border:1px solid var(--line-soft);border-radius:14px;background:var(--panel);max-height:min(420px,60vh);overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.epx::-webkit-scrollbar{display:none}
+.epx-g{display:grid;gap:3px;width:max-content;padding:0 8px 8px 0;font-family:"IBM Plex Mono",monospace}
+.epx-g>*{height:34px;display:flex;align-items:center;justify-content:center}
+.epx button{border:0;padding:0;border-radius:6px;background:var(--line-soft);color:var(--muted);font:700 12px "IBM Plex Mono",monospace;cursor:pointer}
+.epx button[class*="rc-"]{background:var(--rc);color:var(--rct)}
+.epx-h,.epx-l,.epx-c{position:sticky;background:var(--panel)}
+.epx-h{top:0;z-index:1;color:var(--muted);font-size:11px}
+.epx-c{top:0;left:0;z-index:3}
+.epx .epx-l{left:0;z-index:2;background:var(--panel);border-radius:0}.epx .epx-l.on{color:var(--brass)}
+.dsv-x{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.dsv-x::-webkit-scrollbar{display:none}
+.dsv-x>*{flex:0 0 112px;min-width:0}
+.dsv-x>.dsv-rank{flex-basis:150px;display:flex;align-items:flex-end}.dsv-rank em{font:700 64px/.8 "IBM Plex Mono",monospace;color:transparent;-webkit-text-stroke:1.5px var(--brass);width:40px;flex:none;margin-bottom:38px}.dsv-rank .ds-pm{width:108px;flex:none}
+.dsv-x>.dsv-wide{flex-basis:250px;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--line-soft)}.dsv-wide img{width:100%;height:100%;object-fit:cover}.dsv-wide b{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,#000d);color:#fff}
+.dsv-nets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dsv-nets button{border:1px solid var(--line-soft);background:var(--panel);color:inherit;border-radius:12px;padding:14px 4px;font-weight:700}
 </style>
 </head>
 <body>
@@ -1751,12 +1756,13 @@ V3.5.0 - V3.5.2 DISCOVER (§DISCOVER, ds*): mode "discover" = fourth book (butto
  §DISCOVER — v3.5.2 Discover book
      dsVirt, dsLs, dsSv, DS_ROWS, dsPk, dsDb, dsKvGet, dsKvPut, dsKvPrune, dsPage, dsSlim, dsTmCached, dsVotes, dsVoteOk, dsGate, dsGateUntil, dsMainOk, dsImgTag, dsHydrate, dsImgLoad, dsImgPrune, dsIdle, dsClearCache, dsMarkOf, dsOwn, dsKeep, dsKept, dsReg, dsCollect, dsRowBuild, dsLoadRow, dsScored, dsRand, dsDaily, dsLastSeen, dsSimilarFor, dsLoadYou, dsLoadAll, dsRetry, dsDay, dsMarkHtml, dsCard, dsRowHtml, dsSoonHtml, dsSoonToggle, dsLovedHtml, dsLeadSync, dsHomeHtml, dsSrc, dsAllStart, dsAllMore, dsRuntime, dsRuntimes, dsIsX, dsToggleX, dsAllHtml, dsHiddenHtml, dsHtml, dsShell, dsEnsureSearch, dsPaint, dsPaintSoon, renderDiscover, dsQin, dsQRun, dsQclr, dsOpenView, dsPop, dsBack, dsMk, dsOpen, dsHide, dsUnhide, dsUnhideAll, dsToggleHide, dsPageHide, dsPageUnhide, dsAdd, dsFCount, dsFParams, dsFilterOpen, dsFltDraw, dsFApply, dsFHidden, dsFSurprise, dsSurprise
 V3.6.3: restoreToLib, yrAbOne, pvShow/pvHide + viewer lock/swipe (window capture), seasonNothingLeft = completed panel, mpgSecD folds, shows filter.
+V3.7.0: Discover Shows tab (dsv*, in §DISCOVER, dsCat); episode map = .epx scroll box.
 V3.6.4: episode map = .epm wrapped season blocks (spgMapHtml); unused code removed; icons are 64-colour PNGs (keep them small).
 ===== END CODEMAP ===== */
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.6.4"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.7.0"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -2656,8 +2662,8 @@ function renderModeToggle(){
   $("modeBtnDiscover").classList.toggle("on", mode==="discover");
 }
 function renderTabBar(){
-  if(mode==="discover"){   // v3.5.0 — Discover: Movies now, Shows and Games later
-    $("tabbar").innerHTML = [["movies", true], ["shows", false], ["games", false]].map(([t, on]) => { const c = CAT[t]; return `<button class="tab ${on ? "on" : "soon"}" style="--tabcolor:${c.color}"${on ? "" : " disabled"}><span class="mono-badge">${iconBadge(t)}</span><span>${c.label}${on ? "" : " · soon"}</span></button>`; }).join("");
+  if(mode==="discover"){
+    $("tabbar").innerHTML = ["movies", "shows", "games"].map(t => { const c = CAT[t], soon = t === "games"; return `<button class="tab ${dsCat === t ? "on" : soon ? "soon" : ""}" style="--tabcolor:${c.color}"${soon ? " disabled" : ` onclick="dsSetCat('${t}')"`}><span class="mono-badge">${iconBadge(t)}</span><span>${c.label}${soon ? " · soon" : ""}</span></button>`; }).join("");
     return;
   }
   if(mode==="library"||mode==="archive"){
@@ -7983,11 +7989,17 @@ function spgPanel(it, c, rows, sel){
   else list = `<div class="gpg-note mpg-dim">${!it.tmdbId ? "Not linked to TMDB, so there is no episode list." : c && c.st === "loading" ? "Loading episodes…" : c && c.fatal ? esc(c.fatal) : "TMDB has no episode list for this one yet."}</div>`;
   return `<div class="spg-panel">${head}${own}${info}${desc}${bars}${list}</div>`;
 }
+var spgMapXY = [0, 0, 0];
 function spgMapHtml(it, c, rows){   // the episode map: one row per season, one cell per episode, coloured by score
   const R = rows.map(r => { const sd = c && c.ss ? c.ss[r.n] : null, eps = sd && Array.isArray(sd.episodes) ? sd.episodes : []; return { r, eps, vals: eps.map(ep => spgEpV(it, r.n, ep)) }; }).filter(x => x.eps.length);
   if(!R.length || !R.some(x => x.vals.some(Boolean))) return "";
-  // v3.6.4 — no sideways scrolling: each season is its own block, ten episodes to a line
-  const blocks = R.map(x => `<div class="epm-s"><button class="epm-l${x.r.n === spgSel && !spgHide ? " on" : ""}" onclick="spgShow(${x.r.n})">${esc(spgShort(x.r))}</button><div class="epm-g">${x.eps.slice(0, 220).map((ep, i) => { const v = x.vals[i]; return `<button class="${v ? ratingClass(v.v) : "none"}" onclick="spgMapGo(${x.r.n},${ep.episode_number})"><small>${ep.episode_number}</small><b>${v ? v.v : "–"}</b></button>`; }).join("")}</div></div>`).join("");
+  // v3.7.0 — one box: episode numbers on top, season numbers on the left, score cells; scrolls both ways with no visible scrollbar
+  const N = Math.min(400, Math.max(...R.map(x => x.eps.length)));
+  const head = `<span class="epx-c"></span>` + Array.from({ length: N }, (_, i) => `<span class="epx-h">${i + 1}</span>`).join("");
+  const body = R.map(x => `<button class="epx-l${x.r.n === spgSel && !spgHide ? " on" : ""}" onclick="spgShow(${x.r.n})">${x.r.n || "SP"}</button>` + Array.from({ length: N }, (_, i) => { const ep = x.eps[i], v = x.vals[i]; return ep ? `<button class="${v ? ratingClass(v.v) : "none"}" onclick="spgMapGo(${x.r.n},${ep.episode_number})">${v ? v.v : "–"}</button>` : "<span></span>"; }).join("")).join("");
+  const key = +it.tmdbId || 0;
+  requestAnimationFrame(() => { const el = document.querySelector(".epx"); if(el && spgMapXY[0] === key){ el.scrollLeft = spgMapXY[1]; el.scrollTop = spgMapXY[2]; } });
+  const blocks = `<div class="epx" onscroll="spgMapXY=[${key},this.scrollLeft,this.scrollTop]" ontouchstart="event.stopPropagation()"><div class="epx-g" style="grid-template-columns:34px repeat(${N},36px)">${head}${body}</div></div>`;
   const all = []; R.forEach(x => x.eps.forEach((ep, i) => { if(x.vals[i]) all.push({ n: x.r.n, ep, v: x.vals[i].v }); }));
   const best = all.reduce((a, x) => !a || x.v > a.v ? x : a, null), worst = all.reduce((a, x) => !a || x.v < a.v ? x : a, null);
   const mean = all.length ? Math.round(all.reduce((a, x) => a + x.v, 0) / all.length) : null;
@@ -7997,7 +8009,7 @@ function spgMapHtml(it, c, rows){   // the episode map: one row per season, one 
     return `<div class="spg-avg" onclick="spgShow(${x.r.n})"><span>${esc(spgShort(x.r))}</span><div class="spg-trk ${ratingClass(a)}"><i style="width:${a}%"></i>${my != null ? `<u style="left:calc(${my * 10}% - 1px)"></u>` : ""}</div><b class="${ratingClass(a)}">${a}</b></div>`;
   }).join("");
   const bestSeason = R.filter(x => x.vals.some(Boolean)).map(x => { const sc = x.vals.filter(Boolean); return { r: x.r, a: sc.reduce((s, v) => s + v.v, 0) / sc.length }; }).sort((a, b) => b.a - a.a)[0];
-  return `<div class="epm">${blocks}</div>`
+  return blocks
     + `<div class="gpg-sub" style="margin-top:18px">Season averages <span class="spg-dot">gold tick = your score</span></div><div class="spg-avgs">${avgRows}</div>`
     + `<div style="margin-top:12px">${mean != null ? gpgKv("Average of all episodes", String(mean)) : ""}${bestSeason && R.length > 1 ? gpgKv("Best season", esc(spgLabel(bestSeason.r)) + ` <i class="gpg-dim">· ${Math.round(bestSeason.a)}</i>`) : ""}${best ? gpgKv("Highest episode", `${tag(best)} <i class="gpg-dim">· ${best.v}</i>`) : ""}${worst && worst !== best ? gpgKv("Lowest episode", `${tag(worst)} <i class="gpg-dim">· ${worst.v}</i>`) : ""}</div>`;
 }
@@ -9278,7 +9290,7 @@ async function dsPage(key, path, params, ttl, ctx){   // one TMDB list page: the
     dsKvPut(k, slim); return slim;
   }catch(e){ if(hit) return hit.d; throw e; }
 }
-function dsSlim(m){ return { id: m.id, title: m.title || m.name || "", poster_path: m.poster_path || null, backdrop_path: m.backdrop_path || null, release_date: m.release_date || "", vote_average: m.vote_average || 0, vote_count: m.vote_count || 0, genre_ids: m.genre_ids || [], original_language: m.original_language || "" }; }
+function dsSlim(m){ return { tv: m.title === undefined, id: m.id, title: m.title || m.name || "", poster_path: m.poster_path || null, backdrop_path: m.backdrop_path || null, release_date: m.release_date || m.first_air_date || "", vote_average: m.vote_average || 0, vote_count: m.vote_count || 0, genre_ids: m.genre_ids || [], original_language: m.original_language || "" }; }
 async function dsTmCached(tid){   // the whole movie page data, 2 days on the device; an old copy still opens when the network fails
   const k = "tm:" + tid, hit = await dsKvGet(k);
   if(hit && Date.now() - hit.t < DS_TTL.tm) return hit.d;
@@ -9293,16 +9305,17 @@ let dsMdbBusy = 0; const dsMdbWait = [];
 const dsMdbSlot = () => new Promise(res => { if(dsMdbBusy < 6){ dsMdbBusy++; res(); } else dsMdbWait.push(res); });
 const dsMdbFree = () => { const n = dsMdbWait.shift(); if(n) n(); else dsMdbBusy--; };
 async function dsVotes(m){   // combined votes of IMDb + Letterboxd + TMDB + Trakt, or null when MDBList can't tell
-  if(dsVcMem[m.id] != null) return dsVcMem[m.id];
-  const k = "vc:" + m.id, hit = await dsKvGet(k);
-  if(hit && Date.now() - hit.t < (hit.d >= DS_MIN_VOTES ? 180 : 20) * 864e5) return dsVcMem[m.id] = hit.d;
+  const mk = (m.tv ? "t" : "") + m.id;
+  if(dsVcMem[mk] != null) return dsVcMem[mk];
+  const k = (m.tv ? "vct:tv" : "vc:") + m.id, hit = await dsKvGet(k);
+  if(hit && Date.now() - hit.t < (hit.d >= DS_MIN_VOTES ? 180 : 20) * 864e5) return dsVcMem[mk] = hit.d;
   if(!MediaDB.providers.mdblist.key() || Date.now() < dsRateUntil) return null;
   await dsMdbSlot();
   try{
-    const d = await mpgMdbGet(m.id, "movie"); let n = 0, tm = false;
+    const d = await mpgMdbGet(m.id, m.tv ? "show" : "movie"); let n = 0, tm = false;
     (d.ratings || []).forEach(r => { const s = String(r && r.source || "").toLowerCase(); if(s === "imdb" || s === "letterboxd" || s === "tmdb" || s === "trakt"){ n += +r.votes || 0; if(s === "tmdb") tm = true; } });
     if(!tm) n += m.vote_count || 0;
-    dsKvPut(k, n); return dsVcMem[m.id] = n;
+    dsKvPut(k, n); return dsVcMem[mk] = n;
   }catch(e){ const t = String(e && e.message || e); if(t === "rate" || t === "limit" || t === "bad-key") dsRateUntil = Date.now() + 10 * 6e4; return null; }
   finally{ dsMdbFree(); }
 }
@@ -9558,6 +9571,7 @@ function dsHiddenHtml(){
   return dsBackBar("Hidden titles") + (ids.length ? `<div class="ds-hint" style="margin-top:0">Tap a title to bring it back to Discover.</div><div class="ds-grid">${ids.map(id => `<div class="ds-pm" onclick="dsUnhide(${id})"><div class="ds-pi">${dsImgTag(dsNI[id].p ? TMDB_IMG + "w342" + dsNI[id].p : "")}<span class="ds-t">${esc(dsNI[id].n)}</span></div><b>${esc(dsNI[id].n)}</b><i>Tap to restore</i></div>`).join("")}</div><div style="margin-top:16px"><button class="btn" onclick="dsUnhideAll()">Restore all</button></div>` : `<div class="ds-msg">Nothing hidden. "Not interested" on a movie's page hides it from Discover for good.</div>`);
 }
 function dsHtml(){
+  if(dsCat === "shows") return dsvHtml();
   if(dsView.t === "all" || dsView.t === "results") return dsAllHtml(true);
   if(dsView.t === "hidden") return dsHiddenHtml();
   if(dsQ.length >= 2) return dsAllHtml(false);
@@ -9572,6 +9586,8 @@ function dsShell(){   // the search bar lives outside the part that is redrawn, 
     $("dsBody").addEventListener("scroll", e => { if(e.target.classList && e.target.classList.contains("ds-blr")) dsLeadSync(e.target); }, true);
   }
   $("dsSb").style.display = dsView.t === "home" ? "" : "none";
+  $("dsQ").placeholder = dsCat === "shows" ? "Search shows" : "Search movies";
+  const fb = $("dsFbn").closest("button"); if(fb) fb.style.display = dsCat === "shows" ? "none" : "";
   const n = dsFCount(); $("dsFbn").textContent = n || ""; $("dsFbn").style.display = n ? "" : "none"; $("dsClr").style.display = dsQ ? "" : "none";
   return true;
 }
@@ -9582,7 +9598,7 @@ function dsEnsureSearch(){
 }
 function dsPaint(){
   if(mode !== "discover" || !dsShell()) return;
-  dsEnsureSearch();
+  if(dsCat !== "shows") dsEnsureSearch();
   const body = $("dsBody"), sx = {};
   body.querySelectorAll(".ds-row .gpg-strip,.ds-blr").forEach(s => { const k = s.dataset.k || (s.closest(".ds-row") || {}).dataset && s.closest(".ds-row").dataset.k; if(k && s.scrollLeft) sx[k] = s.scrollLeft; });
   const y = window.scrollY; body.innerHTML = dsHtml();
@@ -9594,11 +9610,98 @@ function dsPaint(){
   if(mo && "IntersectionObserver" in window){ dsIO = new IntersectionObserver(es => { if(es[0].isIntersecting) dsAllMore(); }, { rootMargin: "500px" }); dsIO.observe(mo); }
 }
 function dsPaintSoon(){ if(dsT) return; dsT = setTimeout(() => { dsT = null; dsPaint(); }, 80); }
-function renderDiscover(){ dsPaint(); dsLoadAll(); dsIdle(); }
+function renderDiscover(){ dsPaint(); if(dsCat === "shows") dsvLoad(); else dsLoadAll(); dsIdle(); }
+
+/* ---- v3.7.0 — Discover: Shows (dsv*) ---- */
+var dsCat = dsLs("expedition-ds-cat", "movies") === "shows" ? "shows" : "movies";
+const DSV_NO = "99,10762,10763,10764,10766,10767";   // documentary, kids, news, reality, soap, talk
+const DSV_NETS = [[213, "Netflix"], [49, "HBO"], [2552, "Apple TV+"], [1024, "Prime Video"], [88, "FX"], [453, "Hulu"], [174, "AMC"], [2739, "Disney+"], [4, "BBC One"]];
+const dsvD = {}, dsvE = {}; let dsvSig = "", dsvList = null, dsvS = null;
+const DSV_ROWS = {
+  top: ["Top 10 this week", "/trending/tv/week", () => ({}), 3],
+  air: ["On air now", "/discover/tv", () => ({ "air_date.gte": dsPlus(-7), "air_date.lte": dsPlus(7), sort_by: "popularity.desc" }), 4],
+  mini: ["Done in a weekend", "/discover/tv", () => ({ with_type: "2", sort_by: "popularity.desc", "vote_count.gte": "300" }), 3],
+  ended: ["Complete stories", "/discover/tv", () => ({ with_status: "3", sort_by: "vote_average.desc", "vote_count.gte": "1500" }), 2],
+  fresh: ["Brand new series", "/discover/tv", () => ({ "first_air_date.gte": dsPlus(-120), "first_air_date.lte": dsPlus(0), sort_by: "popularity.desc" }), 4],
+  soon: ["Premiering soon", "/discover/tv", () => ({ "first_air_date.gte": dsPlus(1), "first_air_date.lte": dsPlus(180), sort_by: "popularity.desc" }), 3],
+};
+const dsvOk = (m, soon) => m.original_language === "en" && !!m.poster_path && !(m.genre_ids || []).some(g => DSV_NO.split(",").includes(String(g))) && (soon || (!!m.release_date && m.release_date <= todayStr()));
+const dsvBase = (path) => Object.assign(dsBase(), path === "/discover/tv" ? { with_original_language: "en", without_genres: DSV_NO } : {});
+async function dsvFetch(k, path, params, pages, soon){
+  const out = [], seen = new Set();
+  for(let p = 1; p <= pages && out.length < 20; p++){
+    const d = await dsPage(`tv|${k}|${todayStr()}|${p}`, path, Object.assign(dsvBase(path), params, { page: String(p) }), DS_TTL.list, {});
+    let add = d.r.filter(m => !seen.has(m.id) && dsvOk(m, soon)); add.forEach(m => seen.add(m.id));
+    if(!soon) add = await dsGate(add);
+    out.push(...add); if(p >= d.tp) break;
+  }
+  return out;
+}
+function dsvLoad(force){
+  if(!MediaDB.providers.tmdb.key()) return;
+  if(!force && dsvSig === todayStr()) return; dsvSig = todayStr();
+  Object.entries(DSV_ROWS).forEach(async ([k, r]) => {
+    try{ dsvE[k] = ""; dsvD[k] = await dsvFetch(k, r[1], r[2](), r[3], k === "soon"); if(k === "soon") dsvD[k].sort((a, b) => a.release_date.localeCompare(b.release_date)); }
+    catch(e){ dsvE[k] = mpgErrText(e); dsvSig = ""; }
+    dsPaintSoon();
+  });
+  dsvBecause();
+}
+async function dsvBecause(){   // a different show of yours every day
+  const mine = arcView("tv").filter(x => x.tmdbId && !x.abandoned); if(!mine.length) return;
+  const it = mine[Math.floor(dsRand("tv" + todayStr())() * mine.length)];
+  try{ const items = await dsvFetch("rec" + it.tmdbId, `/tv/${+it.tmdbId}/recommendations`, {}, 2); dsvD.rec = { name: it.name, items }; dsPaintSoon(); }catch(e){}
+}
+const dsvKeep = l => (l || []).filter(m => !(dsOpt.hide && spgOwn(m.id)));
+const dsvImg = (p, w) => dsImgTag(p ? TMDB_IMG + w + p : "");
+const dsvCard = m => { const own = spgOwn(m.id); return `<div class="ds-pm" onclick="ppOpenShow(${m.id})"><div class="ds-pi">${dsvImg(m.poster_path, "w342")}<span class="ds-t">${esc(m.title)}</span>${own ? `<u class="ds-own ${own.where === "library" ? "library" : "done"}">${own.where === "library" ? "L" : DS_ICO.done}</u>` : ""}</div><b>${esc(m.title)}</b><i>${esc(m.release_date.slice(0, 4))}</i></div>`; };
+function dsvRow(k, title, items, sub){
+  let body;
+  if(!items) body = dsvE[k] ? `<div class="ds-msg">${esc(dsvE[k])} <button class="gpg-pill" onclick="dsvLoad(true)">Retry</button></div>` : gpgStripW(dsSkel(), " ds-strip");
+  else{
+    const l = dsvKeep(items); if(!l.length) return "";
+    if(k === "top") body = `<div class="dsv-x">${l.slice(0, 10).map((m, i) => `<div class="dsv-rank"><em>${i + 1}</em>${dsvCard(m)}</div>`).join("")}</div>`;
+    else if(k === "air") body = `<div class="dsv-x">${l.map(m => `<div class="dsv-wide" onclick="ppOpenShow(${m.id})">${dsvImg(m.backdrop_path || m.poster_path, "w500")}<b>${esc(m.title)}</b></div>`).join("")}</div>`;
+    else if(k === "soon") body = `<div class="dsv-x">${l.map(m => `<div>${dsvCard(m)}<div class="ds-pinfo">${esc(dsDay(m.release_date))}</div></div>`).join("")}</div>`;
+    else body = gpgStripW(l.map(dsvCard).join(""), " ds-strip");
+  }
+  return `<section class="ds-row" data-k="tv-${k}"><div class="ds-rh"><b>${esc(title)}</b></div>${sub ? `<div class="ds-sub">${esc(sub)}</div>` : ""}${body}</section>`;
+}
+function dsvHtml(){
+  if(dsView.t === "tvnet" && dsvList) return dsBackBar(dsvList.name) + dsvGrid(dsvList);
+  if(dsQ.length >= 2) return dsvS ? dsvGrid(dsvS) : "";
+  const R = k => dsvRow(k, DSV_ROWS[k][0], dsvD[k], k === "mini" ? "Miniseries: one season, a real ending" : k === "ended" ? "Finished shows, highest rated, no waiting" : "");
+  return R("top") + R("air")
+    + `<section class="ds-row"><div class="ds-rh"><b>Browse by network</b></div><div class="dsv-nets">${DSV_NETS.map(n => `<button onclick="dsvNet(${n[0]})">${n[1]}</button>`).join("")}</div></section>`
+    + (dsvD.rec ? dsvRow("rec", "Because you watched " + dsvD.rec.name, dsvD.rec.items) : "")
+    + R("mini") + R("ended") + R("fresh") + R("soon")
+    + `<div class="gpg-foot gpg-dim" style="margin-top:18px">Show data from TMDB. English-language, at least 10,000 votes combined (except Premiering soon). No documentaries, reality, talk, news, soaps or kids shows.</div>`;
+}
+const dsvGrid = o => o.items ? (o.items.length ? `<div class="ds-grid">${o.items.map(dsvCard).join("")}</div>` : `<div class="ds-msg">Nothing found.</div>`) : o.err ? `<div class="ds-msg">${esc(o.err)}</div>` : `<div class="ds-grid">${dsSkel()}</div>`;
+async function dsvNet(id){
+  const o = dsvList = { name: DSV_NETS.find(n => n[0] === id)[1], items: null };
+  dsOpenView("tvnet", id);
+  try{ o.items = await dsvFetch("net" + id, "/discover/tv", { with_networks: String(id), sort_by: "vote_count.desc" }, 4); }catch(e){ o.err = mpgErrText(e); }
+  dsPaintSoon();
+}
+async function dsvSearch(){
+  if(dsQ.length < 2){ dsvS = null; return dsPaint(); }
+  const q = dsQ, o = dsvS = { items: null }; dsPaint();
+  try{ const d = await dsPage(`tvq|${q}`, "/search/tv", Object.assign(dsBase(), { query: q }), DS_TTL.list, {});
+    const c = d.r.filter(m => m.poster_path && !(m.genre_ids || []).some(g => DSV_NO.split(",").includes(String(g))));
+    const ok = new Set((await dsGate(c.filter(m => !spgOwn(m.id)))).map(m => m.id)); o.items = c.filter(m => spgOwn(m.id) || ok.has(m.id));
+  }catch(e){ o.err = mpgErrText(e); }
+  if(dsvS === o) dsPaint();
+}
+function dsSetCat(c){
+  if(c === dsCat) return; dsCat = c; dsSv("expedition-ds-cat", c);
+  dsQ = ""; dsView = { t: "home" }; dsStack = []; dsAll = null; dsvS = null;
+  const a = $("app"); if(a) a.innerHTML = ""; renderTabBar(); renderDiscover(); window.scrollTo(0, 0);
+}
 
 /* ---- search ---- */
 function dsQin(v){ dsQ = String(v || "").trim(); const c = $("dsClr"); if(c) c.style.display = dsQ ? "" : "none"; clearTimeout(dsQT); dsQT = setTimeout(dsQRun, 380); }
-function dsQRun(){ clearTimeout(dsQT); if(dsQ.length < 2){ if(dsAll && dsAll.k === "search") dsAll = null; } else dsAllStart("search"); dsPaint(); }
+function dsQRun(){ clearTimeout(dsQT); if(dsCat === "shows"){ dsvSearch(); return; } if(dsQ.length < 2){ if(dsAll && dsAll.k === "search") dsAll = null; } else dsAllStart("search"); dsPaint(); }
 function dsQclr(){ const i = $("dsQ"); if(i) i.value = ""; dsQ = ""; dsQRun(); }
 
 /* ---- views, Back ---- */
@@ -9926,6 +10029,7 @@ async function ppShowSheet(tid){
   try{
     const d = await MediaDB.providers.tmdb.api("/tv/" + tid, { language: "en-US" }), y = (d.first_air_date || "").slice(0, 4), n = d.number_of_seasons || 0;
     b.innerHTML = `<div class="pp-sh"><div class="pp-shp"><div class="ds-pi">${d.poster_path ? `<img alt="" src="${esc(TMDB_IMG + "w185" + d.poster_path)}">` : ""}</div></div><div><h2 class="serif" style="margin:0 0 4px">${esc(d.name || "")}</h2><div class="gpg-dim" style="font-size:12.5px">${esc(y)}${n ? ` · ${n} season${n === 1 ? "" : "s"}` : ""}</div><div class="gpg-note mpg-dim" style="margin-top:8px;font-size:12px">Not in your books yet.</div></div></div>${d.overview ? `<div class="mpg-descw"><div class="mpg-desc"><p>${esc(d.overview)}</p></div></div>` : ""}
+      ${d.genres && d.genres.length ? `<div class="gpg-dim" style="margin-top:10px">${esc(d.genres.map(g => g.name).join(" · "))}${d.status ? " · " + esc(d.status) : ""}${d.number_of_episodes ? " · " + d.number_of_episodes + " episodes" : ""}${d.vote_average ? " · TMDB " + Math.round(d.vote_average * 10) : ""}</div>` : ""}<p style="line-height:1.5;max-height:30vh;overflow:auto">${esc(d.overview || "")}</p>
       <div class="mpg-act two"><button class="btn brass" onclick="ppShowAdd(${tid},'library')">＋ Library</button><button class="btn" onclick="ppShowAdd(${tid},'archive')">＋ Archive · watched</button></div>
       <div class="mpg-act two"><button class="btn" onclick="mpgOut('https://www.themoviedb.org/tv/${tid}')">Open on TMDB ↗</button><button class="btn" onclick="closeModal('ppShowModal')">Close</button></div>`;
   }catch(e){ b.innerHTML = `<div class="ds-msg">${esc(mpgErrText(e))}</div><div class="actions"><button class="btn" onclick="closeModal('ppShowModal')">Close</button></div>`; }
