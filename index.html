@@ -1385,6 +1385,8 @@ html.pv-lock,html.pv-lock body{overflow:hidden;overscroll-behavior:none}
 /* v3.8.0 — Discover Games */
 .ds-pm.dg-wide{width:236px}.dg-wide .ds-pi{aspect-ratio:16/9}
 .dg-h{font-size:17px;margin:0 0 9px}.dg-h small{font-size:12px;color:var(--muted)}
+.dg-serh{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;color:inherit;font:inherit}.dg-serh span{font-size:12px;color:var(--brass);white-space:nowrap}
+.dg-ser{padding:calc(env(safe-area-inset-top, 0px) + 12px) 12px 30px}
 .dg-tg{display:flex;gap:8px;margin:0 0 16px}
 .gpg-strip .ds-pm{width:104px}.gpg-strip .ds-pm.dg-wide{width:236px}
 </style>
@@ -1767,11 +1769,12 @@ V3.6.3: restoreToLib, yrAbOne, pvShow/pvHide + viewer lock/swipe (window capture
 V3.7.0: Discover Shows tab (dsv*, in §DISCOVER, dsCat); episode map = .epx scroll box.
 V3.6.4: episode map = .epm wrapped season blocks (spgMapHtml); unused code removed; icons are 64-colour PNGs (keep them small).
 v3.8.0: Discover Games = §DISCOVER dg* (IGDB, rows cached in dsKv by day); unowned games open the game page as virtual items dgVirt["igx"+id] (where "discover"); gpgStack = game → game Back; dgRelated = series / versions / similar; DLC section lists every IGDB DLC with ds-own marks, added from the DLC page (dlcAdd(gid,id,target)).
+v3.8.1: igdbWide = backdrop rule; series = dgSerLoad(collection) -> dgSlots (versions grouped by dgGroups, dgPickVer original/best via S.settings.seriesBest) -> dgNotable; full list = gpgSer.
 ===== END CODEMAP ===== */
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.8.0"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.8.1"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -4295,7 +4298,22 @@ const btnH = (cls, fn, id, label, style) => `<button class="btn small ${cls}"${s
 /* ============ GAMES — IGDB data, the cover wall and its backdrop (v1.15.1) ============ */
 const igdbBase = () => ((S.settings && S.settings.igdbProxy) || "").trim().replace(/\/+$/, "");
 let igdbLast = 0;
-async function igdbApi(endpoint, query){   // IGDB takes a POST with a query; your worker adds the Twitch token and the browser headers
+let igdbNoArtType = false;
+async function igdbApi(endpoint, query){
+  if(endpoint !== "games" || !query.includes("artworks.image_id")) return igdbRaw(endpoint, query);
+  const full = t => query.replace("artworks.image_id", "artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated" + (t ? ",artworks.artwork_type.name" : "")).replace("screenshots.image_id", "screenshots.image_id,screenshots.width,screenshots.height");
+  if(!igdbNoArtType){ try{ return await igdbRaw(endpoint, full(true)); }catch(e){ if(e.message !== "http 400") throw e; igdbNoArtType = true; } }
+  return igdbRaw(endpoint, full(false));
+}
+function igdbWide(g){   // a full, wide picture: never a logo, a transparent image or a portrait
+  if(!g) return null;
+  const wide = x => x && x.image_id && !x.alpha_channel && !x.animated && x.width / x.height >= 1.45 && x.width / x.height <= 2.6;
+  const kind = x => (x.artwork_type && x.artwork_type.name) || "";
+  const art = (g.artworks || []).filter(x => wide(x) && x.width >= 1200 && !(/logo|concept|infographic|sketch/i.test(kind(x)) && !/without/i.test(kind(x))));
+  const shots = (g.screenshots || []).filter(wide), big = shots.filter(x => x.width >= 1200);
+  return art.find(kind) || big[0] || shots[0] || art[0] || null;   // artwork with no known type may be a logo, so screenshots go first
+}
+async function igdbRaw(endpoint, query){   // IGDB takes a POST with a query; your worker adds the Twitch token and the browser headers
   const base = igdbBase(); if(!base) throw new Error("no-proxy");
   const wait = 270 - (Date.now() - igdbLast); if(wait > 0) await sleep(wait);   // IGDB allows about 4 requests a second
   igdbLast = Date.now();
@@ -4369,7 +4387,7 @@ async function igdbGameData(id){
   const ser = await igdbSeries(id);
   const co = g.involved_companies || [], names = f => co.filter(x => x[f] && x.company).map(x => x.company.name).join(", ");
   const sec = t && (t.normally || t.hastily || t.completely), score = g.aggregated_rating != null ? g.aggregated_rating : g.total_rating;
-  const art = (g.artworks && g.artworks[0]) || (g.screenshots && g.screenshots[0]);
+  const art = igdbWide(g);
   return {
     igdbId: g.id, igdbName: g.name, description: (g.summary || g.storyline || "").trim(),
     developer: names("developer"), publisher: names("publisher"), genres: (g.genres || []).map(x => x.name),
@@ -5381,6 +5399,9 @@ function settingsBodyHtml(){
   return `<div class="set-sec"><div class="set-head"><b>Region</b></div>
       <div class="hint" style="margin:4px 0 8px">The country used for where to watch, release dates and age ratings on every movie page.</div>
       <select class="mpg-sel" onchange="setRegion(this.value)" aria-label="Region">${mpgRegionOptions()}</select></div>
+    <div class="set-sec"><div class="set-head"><b>Game series</b></div>
+      <div class="hint" style="margin:4px 0 8px">Which release a series shows. The order always follows the original.</div>
+      <select class="mpg-sel" onchange="dgSetBest(+this.value)" aria-label="Game series releases"><option value="0">Original release</option><option value="1"${dgBest() ? " selected" : ""}>Best release</option></select></div>
     <div class="set-sec"><button class="data-row" onclick="dsClearCache()"><div><b>Discover cache</b><span>Lists, movie details and posters saved on this device · tap to clear</span></div><i>›</i></button></div>
     <div class="set-sec"><button class="data-row" onclick="openApiModal()"><div><b>API keys</b><span>${["tmdbKey","mdbKey","omdbKey","igdbProxy","ocProxy"].filter(k => S.settings[k]).length} of 5 saved · TMDB, MDBList, OMDb, IGDB, OpenCritic</span></div><i>›</i></button></div>`;
 }
@@ -6895,7 +6916,7 @@ function gpgHtml(it, where){
   const loading = !!(c && c.st === "loading");
   let bdId = it.backdropId, bdY = it.backdropY;
   if(isDlc && !bdId){   // v3.2.2 — a DLC uses its own artwork or screenshot; the game's backdrop only when IGDB has none for it
-    const a0 = core && ((core.artworks && core.artworks[0]) || (core.screenshots && core.screenshots[0]));
+    const a0 = igdbWide(core);
     if(a0) bdId = a0.image_id; else if(!(loading && !core)){ bdId = it._pbd; bdY = it._pbdY; }
   }
   const bd = igdbImg(bdId, "screenshot_huge"), cv = igdbImg(it.coverId || (core && core.cover && core.cover.image_id), "cover_big");
@@ -6996,7 +7017,7 @@ function gpgDescFlag(){
 function gpgPaint(force){
   const el = $("gpgPage"); if(!el || !gpgOpenId) return;
   const f = gpgFind(gpgOpenId); if(!f){ gpgClose(); return; }
-  const html = gpgDlc ? gpgHtml(dlcPageItem(f), "dlc") : gpgHtml(f.it, f.where);
+  const html = gpgSer ? gpgSerHtml() : gpgDlc ? gpgHtml(dlcPageItem(f), "dlc") : gpgHtml(f.it, f.where);
   if(!force && html === gpgLast) return;
   gpgLast = html;
   let y = el.scrollTop, sx = Array.from(el.querySelectorAll(".gpg-strip")).map(x => x.scrollLeft);
@@ -7009,8 +7030,8 @@ function gpgPaint(force){
 function gpgPaintSoon(){ if(gpgT || !gpgOpenId) return; gpgT = setTimeout(() => { gpgT = null; gpgPaint(); }, 60); }
 function gpgOpen(id, wid){
   const f = gpgFind(id); if(!f) return;
-  const was = $("gpgPage"); if(gpgOpenId && gpgOpenId !== id && !gpgNoOc) gpgStack.push({ id: gpgOpenId, y: was ? was.scrollTop : 0, dlc: gpgDlc, over: gpgDlcOver }); gpgDlc = null; gpgDlcOver = false;
-  gpgOpenId = id; gpgFin = wid && yrWrapMap[wid] ? { ts: yrWrapMap[wid]._ts, label: yrWrapMap[wid]._fin || "" } : null; gpgLast = "";
+  const was = $("gpgPage"); if(gpgOpenId && (gpgOpenId !== id || gpgSer) && !gpgNoOc) gpgStack.push({ ser: gpgSer, id: gpgOpenId, y: was ? was.scrollTop : 0, dlc: gpgDlc, over: gpgDlcOver }); gpgDlc = null; gpgDlcOver = false;
+  gpgOpenId = id; gpgSer = null; gpgFin = wid && yrWrapMap[wid] ? { ts: yrWrapMap[wid]._ts, label: yrWrapMap[wid]._fin || "" } : null; gpgLast = "";
   let el = $("gpgPage"); if(!el){ el = document.createElement("div"); el.id = "gpgPage"; el.className = "gpg"; document.body.appendChild(el); }
   el.classList.add("show"); el.scrollTop = 0; document.body.classList.add("gpg-lock");
   try{ history.pushState({ gpg: 1 }, ""); }catch(e){}
@@ -7021,7 +7042,7 @@ function gpgOpen(id, wid){
 }
 function gpgClose(){
   if(!gpgOpenId) return;
-  gpgStack = []; gpgOpenId = null; gpgFin = null; gpgLast = ""; gpgDlc = null; gpgDlcOver = false;
+  gpgStack = []; gpgSer = null; gpgOpenId = null; gpgFin = null; gpgLast = ""; gpgDlc = null; gpgDlcOver = false;
   const el = $("gpgPage"); if(el){ el.classList.remove("show"); el.innerHTML = ""; }
   document.body.classList.remove("gpg-lock");
   gpgLbHide();
@@ -7072,7 +7093,7 @@ function gpgLbClose(){ if(history.state && history.state.gpgLb){ try{ history.ba
 window.addEventListener("popstate", () => {
   const lb = $("gpgLb"); if(lb && lb.classList.contains("show")){ gpgLbHide(); gpgSkipUntil = Date.now() + 600; return; }
   if(gpgDlc && gpgDlcOver){ gpgDlcReturn(); gpgSkipUntil = Date.now() + 600; return; }   // v3.2.0 — back from a DLC page to its game
-  if(gpgStack.length){ const p = gpgStack.pop(); gpgOpenId = p.id; gpgDlc = p.dlc; gpgDlcOver = p.over; gpgLast = ""; gpgYTo = p.y; gpgPaint(true); gpgSkipUntil = Date.now() + 600; return; }
+  if(gpgStack.length){ const p = gpgStack.pop(); gpgOpenId = p.id; gpgSer = p.ser; gpgDlc = p.dlc; gpgDlcOver = p.over; gpgLast = ""; gpgYTo = p.y; gpgPaint(true); gpgSkipUntil = Date.now() + 600; return; }
   if(gpgOpenId){ gpgClose(); gpgSkipUntil = Date.now() + 600; }   // the Archive list / Years page behind stays open
 });
 
@@ -7181,7 +7202,7 @@ function dlcCoverOf(it, d){
 const dlcIgdbDate = x => { if(x && x.first_release_date) return x.first_release_date; return ((x && x.release_dates) || []).map(y => y && y.date).filter(Boolean).sort((a, b) => a - b)[0] || 0; };   // IGDB often leaves first_release_date empty on DLC but lists dates per platform
 function dlcStoreInfo(igdbId, x, mark){
   if(!x) return false; let ch = false;
-  const art = (x.artworks && x.artworks[0]) || (x.screenshots && x.screenshots[0]), sec = dlcIgdbDate(x);
+  const art = igdbWide(x), sec = dlcIgdbDate(x);
   gmAllGames().forEach(g => (g.dlcs || []).forEach(d => {
     if(String(d.igdbId) !== String(igdbId)) return;
     if(art && art.image_id && !d.backdropId && !d.backdropCustom){ d.backdropId = art.image_id; ch = true; }
@@ -9205,6 +9226,20 @@ async function relBackfill(){
 }
 setTimeout(() => { try{ relBackfill(); }catch(e){} }, 6000);
 setTimeout(() => { try{ dlcBackfill(); }catch(e){} }, 7500);   // v3.2.2
+async function bdWideFix(){
+  const KEY381 = "expedition-bd-wide"; if(localStorage.getItem(KEY381) || !igdbBase()) return;
+  const items = () => gmAllGames().flatMap(g => [g, ...(g.dlcs || [])]).filter(x => x.igdbId && !x.backdropCustom);
+  const ids = [...new Set(items().map(x => +x.igdbId))]; let ch = false;
+  try{
+    for(let i = 0; i < ids.length; i += 100){
+      const rows = await igdbApi("games", `fields artworks.image_id,screenshots.image_id; where id = (${ids.slice(i, i + 100).join(",")}); limit 100;`);
+      rows.forEach(r => { const w = igdbWide(r); if(w) items().forEach(x => { if(+x.igdbId === r.id && x.backdropId !== w.image_id){ x.backdropId = w.image_id; ch = true; } }); });
+    }
+    localStorage.setItem(KEY381, "1");
+    if(ch){ S.updatedAt = Date.now(); stateSave(); if(cloudUser) pushToCloud(); render(); }
+  }catch(e){ /* offline: next start */ }
+}
+setTimeout(bdWideFix, 12000);
 
 // v3.0.2 — after a title is marked finished, its score menu opens straight away
 function rateSoon(id, gid){ setTimeout(() => { try{ if(gid){ const o = showOwnerOf(gid); if(o) id = o.id; }
@@ -9810,7 +9845,7 @@ function dsSetCat(c){
 }
 
 /* ---- v3.8.0 — Discover: Games (dg*) ---- */
-var dgVirt = {}, gpgStack = [];
+var dgVirt = {}, gpgStack = [], dgSeen = {};
 const dgD = {}, DG_F0 = { g: 0, p: 0, y: "", s: 0, sort: "total_rating_count desc" };
 let dgRes = null, dgBusy = false, dgSig = "", dgSeq = 0, dgF = Object.assign({}, DG_F0), dgPc = dsLs("expedition-dg-pc", true) !== false, dgBec = "";
 const DG_GENRES = [[12, "RPG"], [31, "Adventure"], [5, "Shooter"], [-19, "Horror"], [-38, "Open world"], [8, "Platformer"], [25, "Hack and slash"], [4, "Fighting"], [10, "Racing"], [14, "Sport"], [15, "Strategy"], [24, "Tactical"], [9, "Puzzle"], [13, "Simulator"], [32, "Indie"]];
@@ -9825,56 +9860,118 @@ async function dgQ(where, sort, n){   // main games, remakes, remasters, expande
 }
 function dgOwnedG(id){ return gmAllGames().find(g => String(g.igdbId) === String(id)); }
 function dgCard(g, wide){
-  const o = dgOwnedG(g.id), w = o && dlcWhere(o), k = !o ? "" : o.abandoned ? "drop" : w === "library" ? "library" : w === "season" && !o.finished ? "play" : "done";
-  const art = wide && ((g.artworks && g.artworks[0]) || (g.screenshots && g.screenshots[0])), img = art ? igdbImg(art.image_id, "screenshot_med") : igdbImg(g.cover && g.cover.image_id, "cover_big");
+  dgSeen[g.id] = g;
+  const o = dgOwnedG(g._own || g.id), w = o && dlcWhere(o), k = !o ? "" : o.abandoned ? "drop" : w === "library" ? "library" : w === "season" && !o.finished ? "play" : "done";
+  const art = wide && igdbWide(g), img = art ? igdbImg(art.image_id, "screenshot_med") : igdbImg(g.cover && g.cover.image_id, "cover_big");
   const soon = g.first_release_date > dgNow(), y = g.first_release_date ? (soon ? gmFmtDate(igdbDateParts(g.first_release_date)) : igdbDateParts(g.first_release_date).y) : "TBA";
   const score = g.total_rating ? Math.round(g.total_rating) : null;
   return `<div class="ds-pm${wide ? " dg-wide" : ""}" onclick="dgOpen(${+g.id})"><div class="ds-pi">${img ? `<img alt="" loading="lazy" src="${esc(img)}" onerror="this.remove()">` : ""}${k ? `<u class="ds-own ${k}">${k === "library" ? "L" : DS_ICO[k]}</u>` : ""}</div><b>${esc(g.name || "")}</b><i>${esc(String(y))}${score != null ? ` · ★ ${score}` : ""}</i></div>`;
 }
 function dgOpen(igdbId){
   const owned = dgOwnedG(igdbId); if(owned) return gpgOpen(owned.id);
-  const id = "igx" + igdbId, all = Object.values(dgD).flat().concat(dgRes || []), c = gpgCache[String(igdbId)], m = c && c.d.more;
-  const rel = m ? [m.parent_game, ...(m.similar_games || []), ...(m.remakes || []), ...(m.remasters || []), ...(m.expanded_games || []), ...(m.ports || []), ...(m.collections || []).flatMap(x => x.games || [])] : [];
-  const near = Object.values(gpgCache).flatMap(x => { const r = x.d && x.d.more; return r ? [...(r.similar_games || []), ...(r.remakes || []), ...(r.remasters || []), ...(r.expanded_games || []), ...(r.ports || []), r.parent_game, ...(r.collections || []).flatMap(q => q.games || [])] : []; });
-  const g = all.concat(rel, near).find(x => x && x.id === igdbId) || { name: "Game" };
+  const id = "igx" + igdbId, g = dgSeen[igdbId] || { name: "Game" };
   dgVirt[id] = { id, igdbId, name: g.name, coverId: g.cover ? g.cover.image_id : "", releaseDate: igdbDateParts(g.first_release_date), dlcs: [], played: 0, goal: 0 };
   gpgOpen(id);
 }
 function dgAdd(to, igdbId){ gmAddTarget = to; gmPick(igdbId); }
 function gpgBack(){ if(gpgStack.length){ try{ history.back(); return; }catch(e){} } gpgClose(); }
+const DG_SF = "fields name,cover.image_id,first_release_date,total_rating_count,hypes,platforms,collections,version_parent,parent_game,remakes,remasters,expanded_games,ports,game_type.type";
+const dgType = g => ((g.game_type && g.game_type.type) || "Main Game").toLowerCase();
+const dgBest = () => !!(S.settings && S.settings.seriesBest);
+function dgSetBest(v){ S.settings.seriesBest = !!v; persist(); dgSig = ""; gpgPaintSoon(); if(mode === "discover" && dsCat === "games") dgLoad(); }
+function dgGroups(list){   // every version of one game = one group
+  const up = {}, find = x => { while(up[x] && up[x] !== x) x = up[x]; return x; }, join = (a, b) => { if(!a || !b) return; a = find(a); b = find(b); up[b] = a; up[a] = up[a] || a; };
+  const names = {}; list.forEach(g => names[gmNorm(g.name)] = g.id);
+  list.forEach(g => {
+    join(g.id, g.id); join(g.id, g.version_parent);
+    if(/remake|remaster|expanded|port/.test(dgType(g))) join(g.id, g.parent_game);
+    [...(g.remakes || []), ...(g.remasters || []), ...(g.expanded_games || []), ...(g.ports || [])].forEach(x => join(g.id, x));
+    const base = String(g.name || "").replace(/\s*[:\-–]?\s*(the )?((special|enhanced|definitive|complete|anniversary|legendary|ultimate|game of the year|goty|deluxe|royal)( edition)?|director'?s cut|(hd )?remaster(ed)?)\s*$/i, "");
+    if(base !== g.name) join(g.id, names[gmNorm(base)]);
+  });
+  const by = {}; list.forEach(g => (by[find(g.id)] = by[find(g.id)] || []).push(g));
+  return Object.values(by);
+}
+function dgPickVer(grp){   // one card per group: the original, or the best release; its place is always the original's
+  const t = g => g.first_release_date || 9e12, l = grp.slice().sort((a, b) => t(a) - t(b));
+  const orig = l.find(g => /main|standalone/.test(dgType(g)) && !g.version_parent) || l[0];
+  let show = orig;
+  if(dgBest()){ const out = l.filter(g => g.first_release_date && g.first_release_date <= dgNow() && g.cover), last = re => out.filter(g => re.test(dgType(g))).pop(); show = last(/remake|remaster/) || last(/expanded/) || orig; }
+  const own = l.find(g => dgOwnedG(g.id));
+  return { g: Object.assign({}, show, { _own: own && own.id }), at: t(l[0]), all: l };
+}
+function dgSlots(games){ return dgGroups(games.filter(g => /main|standalone|remake|remaster|expanded|port/.test(dgType(g)) && !(g.themes || []).includes(42))).map(dgPickVer).filter(x => x.g.cover).sort((a, b) => a.at - b.at); }
+function dgNotable(slots){
+  const max = Math.max(0, ...slots.flatMap(x => x.all.map(g => g.total_rating_count || 0))), cut = Math.max(15, max * .08);
+  return slots.filter(x => {
+    if(x.g._own) return true;
+    if(x.all.every(g => g.platforms && g.platforms.length && g.platforms.every(p => p === 34 || p === 39))) return false;   // mobile only
+    if(x.all.every(g => dgType(g) === "port")) return false;
+    if(x.at > dgNow()) return x.all.some(g => g.hypes > 5);
+    return slots.length <= 8 || x.all.some(g => (g.total_rating_count || 0) >= cut || /^[^:]*?\s([IVX]+|\d{1,2})(-\d)?(:|$)/.test(g.name || ""));
+  });
+}
+const dgSer = {};   // collection id → { list, err }
+function dgSerLoad(cid){
+  if(dgSer[cid]) return dgSer[cid];
+  const c = dgSer[cid] = { list: null };
+  igdbApi("games", `${DG_SF}; where collections = (${+cid}) & cover != null; limit 500;`).then(l => { c.list = l; gpgPaintSoon(); }).catch(() => { delete dgSer[cid]; });
+  return c;
+}
+let gpgSer = null;   // { id, name } while the full series list is open
+function gpgSerOpen(cid){ const el = $("gpgPage"), n = dgSer[cid]; if(!n) return; gpgStack.push({ id: gpgOpenId, y: el.scrollTop, dlc: gpgDlc, over: gpgDlcOver, ser: null }); gpgSer = { id: cid, name: n.name }; try{ history.pushState({ gpg: 1 }, ""); }catch(e){} gpgLast = ""; gpgYTo = 0; gpgPaint(true); }
+function gpgSerHtml(){
+  const c = dgSer[gpgSer.id], l = c && c.list ? dgSlots(c.list) : [];
+  return `<div class="gpg-in dg-ser"><div class="ds-bar"><button class="gpg-pill" onclick="gpgBack()">← Back</button><b class="serif">${esc(gpgSer.name || "Series")} · ${l.length}</b></div><div class="ds-grid">${l.map(x => dgCard(x.g)).join("")}</div></div>`;
+}
 function dgRelated(selfId, m){   // the game page: series, other versions, similar games
   if(!m) return "";
-  const seen = new Set([+selfId]);
   const sec = (title, list, byDate) => {
-    const l = list.filter(g => g && g.cover && !g.version_parent && !seen.has(g.id) && seen.add(g.id));
+    const seen = new Set([+selfId]), l = list.filter(g => g && g.cover && !g.version_parent && !seen.has(g.id) && seen.add(g.id));
     if(byDate) l.sort((a, b) => (a.first_release_date || 9e12) - (b.first_release_date || 9e12));
-    return l.length ? gpgSec(`${title} · ${l.length}`, gpgStripW(l.slice(0, 30).map(g => dgCard(g)).join(""))) : "";
+    return l.length ? gpgSec(`${title} · ${l.length}`, gpgStripW(l.map(g => dgCard(g)).join(""))) : "";
   };
-  const p = m.parent_game, t = m.game_type && m.game_type.type, ver = p && /remake|remaster|port|expanded/i.test(t || "");
+  const p = m.parent_game, ver = p && /remake|remaster|port|expanded/i.test((m.game_type && m.game_type.type) || "");
   const versions = sec("Versions", [ver ? p : null, ...(m.remakes || []), ...(m.remasters || []), ...(m.expanded_games || []), ...(m.ports || []), ...(ver ? [...(p.remakes || []), ...(p.remasters || [])] : [])], true);
   const col = (m.collections || []).slice().sort((a, b) => (b.games || []).length - (a.games || []).length)[0];
-  const series = col ? sec(esc(col.name || "Series"), (col.games || []).filter(g => !g.game_type || /main|remake|remaster|standalone|expanded/i.test(g.game_type.type || "")), true) : "";
+  let series = "";
+  if(col){
+    const c = dgSerLoad(col.id); c.name = col.name;
+    if(c.list){
+      const l = dgNotable(dgSlots(c.list)).filter(x => !x.all.some(g => g.id === +selfId));
+      series = `<section class="gpg-sec"><button class="dg-serh" onclick="gpgSerOpen(${+col.id})">${gpgLab(esc(col.name || "Series"))}<span>All games ›</span></button>${gpgStripW(l.map(x => dgCard(x.g)).join(""))}</section>`;
+    }
+  }
   return series + versions + sec("Similar games", m.similar_games || []);
 }
 
 async function dgLoad(force){
   if(!igdbBase()) return;
-  const own = gmAllGames(), sig = [todayStr(), dgPc, own.length].join("|");
+  const own = gmAllGames(), sig = [todayStr(), dgPc, dgBest(), own.length].join("|");
   if(sig === dgSig && !force) return; dgSig = sig;
   const series = [...new Set(own.map(g => g.igdbSeries).filter(Boolean))].slice(0, 60);
   const loved = arcView("games").filter(g => g.igdbId && myS100(g) != null).sort((a, b) => myS100(b) - myS100(a)).slice(0, 10);
   const pick = loved.length ? loved[Math.floor(dsRand("dg" + todayStr())() * loved.length)] : null;
   dgBec = pick ? pick.name : "";
   const rows = [
-    ["pop", async () => { const p = await igdbApi("popularity_primitives", "fields game_id; where popularity_type = 3; sort value desc; limit 100;"); const ids = p.map(x => x.game_id); if(!ids.length) return []; const l = await dgQ(`id = (${ids.join(",")})`, "", 100); return l.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)); }],
     ["new", () => dgQ(`first_release_date < ${dgNow()} & first_release_date > ${dgNow() - 90 * 86400} & total_rating_count > 2`, "total_rating_count desc")],
     ["soon", () => dgQ(`first_release_date > ${dgNow()} & hypes > 3`, "hypes desc")],
-    ["ser", () => series.length ? dgQ(`collections = (${series.join(",")}) & first_release_date < ${dgNow()}`, "total_rating_count desc", 80) : []],
+    ["ser", async () => {
+      const ids = [...new Set(own.map(g => g.igdbId).filter(Boolean))], mine = [];
+      for(let i = 0; i < ids.length; i += 500) mine.push(...await igdbApi("games", `${DG_SF}; where id = (${ids.slice(i, i + 500).join(",")}); limit 500;`));
+      const cols = [...new Set([...series, ...mine.flatMap(g => g.collections || [])])].slice(0, 100); if(!cols.length) return [];
+      const l = await igdbApi("games", `${DG_SF}; where collections = (${cols.join(",")}) & cover != null & first_release_date < ${dgNow()}; sort total_rating_count desc; limit 500;`);
+      const seen = new Set(l.map(g => g.id)), all = l.concat(mine.filter(g => !seen.has(g.id)));
+      const bySer = cols.flatMap(c => dgNotable(dgSlots(all.filter(g => (g.collections || []).includes(c)))));
+      const done = new Set();
+      return dgGroups(all).filter(grp => !grp.some(g => dgOwnedG(g.id))).map(grp => bySer.find(x => grp.some(g => g.id === x.g.id) && !done.has(x.g.id) && done.add(x.g.id))).filter(Boolean)
+        .map(x => x.g).sort((a, b) => (b.total_rating_count || 0) - (a.total_rating_count || 0)).slice(0, 60);
+    }],
     ["bec", async () => { if(!pick) return []; const [g] = await igdbApi("games", `fields similar_games; where id = ${+pick.igdbId};`); const ids = (g && g.similar_games) || []; return ids.length ? dgQ(`id = (${ids.join(",")})`) : []; }],
     ["top", () => dgQ("total_rating_count > 400 & total_rating > 85", "total_rating desc", 40)],
     ["gem", () => dgQ("total_rating > 82 & total_rating_count > 25 & total_rating_count < 150", "total_rating desc", 40)]];
   for(const [k, fn] of rows){
-    const key = `dg:${k}:${dgPc}:${todayStr()}${k === "ser" || k === "bec" ? ":" + own.length : ""}`;
+    const key = `dg381:${k}:${dgPc}:${todayStr()}${k === "ser" || k === "bec" ? ":" + own.length : ""}${k === "ser" && dgBest() ? ":best" : ""}`;
     try{
       let hit = await dsKvGet(key);
       if(!hit || force){ hit = { d: await fn() }; await dsKvPut(key, hit.d); }
@@ -9892,7 +9989,7 @@ function dgHtml(){
   if(dsQ.length >= 2 || dgRes || dgBusy) return `<div class="ds-bar"><button class="gpg-pill" onclick="dgClear()">← Back</button></div>` + (dgBusy ? `<div class="ds-msg">Searching…</div>` : dgRes && dgRes.length ? `<div class="ds-grid">${dgRes.map(g => dgCard(g)).join("")}</div>` : `<div class="ds-msg">Nothing found.</div>`);
   const hide = l => l && (dsOpt.hide ? l.filter(g => !dgOwnedG(g.id)) : l).slice(0, 30);
   return `<div class="dg-tg"><button class="btn small${dgPc ? " brass" : ""}" onclick="dgPcToggle()">${dgPc ? "✓ " : ""}PC only</button><button class="btn small${dsOpt.hide ? " brass" : ""}" onclick="dsOpt.hide=!dsOpt.hide;dsSv(DS_OPT_KEY,dsOpt);dsPaint()">${dsOpt.hide ? "✓ " : ""}Hide owned</button></div>`
-    + dgRow("Being played now", hide(dgD.pop), true) + dgRow("New releases", hide(dgD.new))
+    + dgRow("New releases", hide(dgD.new))
     + (dgD.ser ? dgRow("Missing from your series", dgD.ser.filter(g => !dgOwnedG(g.id)).slice(0, 30)) : "")
     + dgRow("Coming soon", hide(dgD.soon), true)
     + (dgBec ? dgRow("Because you liked", hide(dgD.bec), false, dgBec) : "")
