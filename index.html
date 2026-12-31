@@ -1775,7 +1775,7 @@ V3.8.2: finished hours = finEvents() (from yrData) everywhere; goals live only i
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.8.2"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.8.4"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -4301,23 +4301,22 @@ let igdbLast = 0;
 let igdbNoArtType = false;
 async function igdbApi(endpoint, query){
   if(endpoint !== "games" || !query.includes("artworks.image_id")) return igdbRaw(endpoint, query);
-  const full = t => query.replace("artworks.image_id", "artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated" + (t ? ",artworks.artwork_type.name" : "")).replace("screenshots.image_id", "screenshots.image_id,screenshots.width,screenshots.height");
-  if(!igdbNoArtType){ try{ return await igdbRaw(endpoint, full(true)); }catch(e){ if(e.message !== "http 400") throw e; igdbNoArtType = true; } }
-  return igdbRaw(endpoint, full(false));
+  const full = t => query.replace("artworks.image_id", "artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated" + (t ? ",artworks.artwork_type.name" : "") + (t === 2 ? ",artworks.image_type.name" : "")).replace("screenshots.image_id", "screenshots.image_id,screenshots.width,screenshots.height");
+  if(!igdbNoArtType){ for(const t of [2, 1]){ try{ return await igdbRaw(endpoint, full(t)); }catch(e){ if(e.message !== "http 400") throw e; } } igdbNoArtType = true; }
+  return igdbRaw(endpoint, full(0));
 }
 function igdbWide(g){   // a full, wide picture: never a logo, a transparent image or a portrait
   if(!g) return null;
   const wide = x => x && x.image_id && !x.alpha_channel && !x.animated && x.width / x.height >= 1.45 && x.width / x.height <= 2.6;
-  const kind = x => (x.artwork_type && x.artwork_type.name) || "";
+  const kind = x => [x.artwork_type, x.image_type].map(t => (t && t.name) || "").join(" ").trim();
   const art = (g.artworks || []).filter(x => wide(x) && x.width >= 1200 && !(/logo|concept|infographic|sketch/i.test(kind(x)) && !/without/i.test(kind(x))));
   const shots = (g.screenshots || []).filter(wide), big = shots.filter(x => x.width >= 1200);
-  const ultra = art.find(x => x.width >= 1920 && x.width / x.height >= 2) || (g.artworks || []).find(x => x.image_id && !x.alpha_channel && !x.animated && x.width >= 1920 && x.width / x.height >= 2 && x.width / x.height <= 3.6 && !(/logo|concept|infographic|sketch/i.test(kind(x)) && !/without/i.test(kind(x))));
-  return ultra || art.find(kind) || big[0] || shots[0] || art[0] || null;   // artwork with no known type may be a logo, so screenshots go first
+  const key = (g.artworks || []).find(x => wide(x) && /key.?art/i.test(kind(x)));   // v3.8.4 — the first wide key art always wins
+  return key || art.find(kind) || big[0] || shots[0] || art[0] || null;   // artwork with no known type may be a logo, so screenshots go first
 }
 async function igdbRaw(endpoint, query){   // IGDB takes a POST with a query; your worker adds the Twitch token and the browser headers
   const base = igdbBase(); if(!base) throw new Error("no-proxy");
-  const wait = 270 - (Date.now() - igdbLast); if(wait > 0) await sleep(wait);   // IGDB allows about 4 requests a second
-  igdbLast = Date.now();
+  const at = Math.max(Date.now(), igdbLast + 270); igdbLast = at; if(at > Date.now()) await sleep(at - Date.now());   // IGDB allows about 4 requests a second
   let r; try{ r = await fetch(`${base}/${endpoint}`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: query }); }catch(e){ throw new Error("net"); }
   if(r.status === 401 || r.status === 403) throw new Error("bad-auth");
   if(r.status === 429) throw new Error("limit");
@@ -4380,7 +4379,7 @@ async function igdbSeries(id){   // the IGDB collection ("series") a game belong
   return null;
 }
 async function igdbGameData(id){
-  const [g] = await igdbApi("games", `fields name,summary,storyline,first_release_date,cover.image_id,artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated,artworks.artwork_type.name,screenshots.image_id,screenshots.width,screenshots.height,involved_companies.developer,involved_companies.publisher,involved_companies.company.name,genres.name,aggregated_rating,total_rating; where id = ${+id};`);
+  const [g] = await igdbApi("games", `fields name,summary,storyline,first_release_date,cover.image_id,artworks.image_id,screenshots.image_id,involved_companies.developer,involved_companies.publisher,involved_companies.company.name,genres.name,aggregated_rating,total_rating; where id = ${+id};`);
   if(!g) throw new Error("http 404");
   let t = null;
   try{ [t] = await igdbApi("game_time_to_beats", `fields hastily,normally,completely; where game_id = ${+id};`); }
@@ -4886,7 +4885,7 @@ async function gmBackdrop(id, did){   // v3.2.2 — did = a DLC of that game: it
   if(!t.igdbId) return toast(d ? "This DLC isn't matched to IGDB." : "This game isn't matched to IGDB.");
   gmBdCtx = { id, did: did || null, list: null, sel: t.backdropId || "", fb: d && !d.backdropId ? (g.backdropId || "") : "", y: t.backdropY == null ? 50 : t.backdropY }; gmBdRender(); $("gmBdModal").classList.add("show");
   try{
-    const [x] = await igdbApi("games", `fields artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated,artworks.artwork_type.name,screenshots.image_id,screenshots.width,screenshots.height; where id = ${+t.igdbId};`);
+    const [x] = await igdbApi("games", `fields artworks.image_id,screenshots.image_id; where id = ${+t.igdbId};`);
     gmBdCtx.list = [t.backdropId, ...((x && x.artworks) || []).map(y => y.image_id), ...((x && x.screenshots) || []).map(y => y.image_id)].filter((u, i, a) => u && a.indexOf(u) === i);
   }catch(e){ gmBdCtx.list = []; toast(igdbErr(e)); }
   gmBdRender();
@@ -6813,9 +6812,9 @@ function gpgFetch(igdbId){
   const id = +igdbId, W = ` where id = ${id};`, one = async (qs, ep) => ((await gpgTry(ep || "games", qs))[0] || null);
   const steps = [
     ["core", () => one([
-      `fields name,slug,url,summary,storyline,first_release_date,cover.image_id,artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated,artworks.artwork_type.name,screenshots.image_id,screenshots.width,screenshots.height,videos.video_id,videos.name,aggregated_rating,aggregated_rating_count,rating,rating_count,total_rating,total_rating_count,hypes,follows,alternative_names.name;${W}`,
-      `fields name,slug,url,summary,storyline,first_release_date,cover.image_id,artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated,artworks.artwork_type.name,screenshots.image_id,screenshots.width,screenshots.height,videos.video_id,aggregated_rating,aggregated_rating_count,rating,rating_count,total_rating,total_rating_count;${W}`,
-      `fields name,slug,url,summary,storyline,first_release_date,cover.image_id,artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated,artworks.artwork_type.name,screenshots.image_id,screenshots.width,screenshots.height,aggregated_rating,total_rating;${W}`])],
+      `fields name,slug,url,summary,storyline,first_release_date,cover.image_id,artworks.image_id,screenshots.image_id,videos.video_id,videos.name,aggregated_rating,aggregated_rating_count,rating,rating_count,total_rating,total_rating_count,hypes,follows,alternative_names.name;${W}`,
+      `fields name,slug,url,summary,storyline,first_release_date,cover.image_id,artworks.image_id,screenshots.image_id,videos.video_id,aggregated_rating,aggregated_rating_count,rating,rating_count,total_rating,total_rating_count;${W}`,
+      `fields name,slug,url,summary,storyline,first_release_date,cover.image_id,artworks.image_id,screenshots.image_id,aggregated_rating,total_rating;${W}`])],
     ["tags", () => one([
       `fields genres.name,themes.name,keywords.name,player_perspectives.name,game_modes.name,platforms.name,platforms.abbreviation,game_engines.name,involved_companies.developer,involved_companies.publisher,involved_companies.porting,involved_companies.supporting,involved_companies.company.name;${W}`,
       `fields genres.name,themes.name,player_perspectives.name,game_modes.name,platforms.name,game_engines.name,involved_companies.developer,involved_companies.publisher,involved_companies.company.name;${W}`])],
@@ -6834,11 +6833,12 @@ function gpgFetch(igdbId){
     ["ext", () => one([`fields external_games.uid,external_games.url,external_games.external_game_source.name;${W}`, `fields external_games.uid,external_games.url,external_games.category;${W}`, `fields external_games.uid,external_games.category;${W}`])],
   ];
   (async () => {
-    for(const [k, fn] of steps){
+    const order = ["core", "ttb", "tags", "kind", "rel", "age", "multi", "lang", "web", "ext", "more"];
+    await Promise.all(steps.slice().sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0])).map(async ([k, fn]) => {
       try{ const v = await fn(); if(v || !quiet) nd[k] = v; if(k === "core" && v){ gpgStoreMix(id, v); if(dlcStoreInfo(id, v, true)) ocSaveLater(); } if(k === "rel" && v && dlcStoreInfo(id, { release_dates: v.release_dates })) ocSaveLater(); }
-      catch(e){ if(gpgTrouble(e)){ c.fatal = igdbErr(e); break; } c.errs.push(k); }
+      catch(e){ if(gpgTrouble(e)){ c.fatal = igdbErr(e); } else c.errs.push(k); if(!quiet) nd[k] = null; }
       if(!quiet) gpgPaintSoon();
-    }
+    }));
     c.d = nd; c.run = false; c.st = c.fatal && !quiet ? "failed" : "done"; if(quiet) c.fatal = ""; else c.stale = false; if(!nd.core) c.st = "failed"; else { c.stale = false; gcSave(key); } gpgPaintSoon();
   })();
   return c;
@@ -7016,7 +7016,9 @@ function gpgHtml(it, where){
   const more8 = dgRelated(it.igdbId, d.more);
   // v3.8.2 — nothing below your entry is drawn until all of it is here
   const dl = dlcListCache[String(it.igdbId)], cols = (d.more && d.more.collections) || [];
-  const wait = !!(it.igdbId && igdbBase()) && (!c || c.st === "loading" || (!isDlc && (!dl || dl.st === "loading")) || cols.slice().sort((x, y) => (y.games || []).length - (x.games || []).length).slice(0, 1).some(x => dgSer[x.id] && !dgSer[x.id].list));
+  const net = !!(it.igdbId && igdbBase()), got = (...k) => !net || (!!c && (c.st !== "loading" || k.every(x => x in c.d)));
+  const s1 = got("core", "ttb"), s2 = s1 && got("tags", "kind", "rel", "age", "multi", "lang");
+  const s3 = s2 && got("more", "web", "ext") && (!net || isDlc || (!!dl && dl.st !== "loading")) && !cols.slice().sort((x, y) => (y.games || []).length - (x.games || []).length).slice(0, 1).some(x => dgSer[x.id] && !dgSer[x.id].list);
   // status line under the page
   const note = !it.igdbId ? `Not matched to IGDB yet, so only what is saved on the game is shown. Match it from the Games Data menu to load the full page.`
     : !igdbBase() ? "Add your IGDB worker address in Settings → API keys to load the full page."
@@ -7034,11 +7036,9 @@ function gpgHtml(it, where){
     <div class="gpg-scores">${tiles}</div>
     ${descBox}
     ${gpgSec(isDlc ? "This DLC" : disc ? "Add this game" : arch ? "Your Archive entry" : where === "library" ? "In your Library" : "In your Season", own)}
-    ${wait ? `<div class="gpg-foot">Loading…</div>` : `${gpgSec("Time to beat", ttb)}
-    ${gpgSec("Media", media)}
-    ${det ? `<section class="mpg-sec spg-fold"><details${gpgDetOpen ? " open" : ""} ontoggle="gpgDetOpen=this.open"><summary class="mpg-h">Details</summary>${det}</details></section>` : ""}
-    ${isDlc ? dlcParentSec(it) : dlcSecHtml(it) + more8}
-    ${gpgSec("Links", linkHtml)}`}
+    ${s1 ? gpgSec("Time to beat", ttb) + gpgSec("Media", media) : ""}
+    ${s2 && det ? `<section class="mpg-sec spg-fold"><details${gpgDetOpen ? " open" : ""} ontoggle="gpgDetOpen=this.open"><summary class="mpg-h">Details</summary>${det}</details></section>` : ""}
+    ${s3 ? `${isDlc ? dlcParentSec(it) : dlcSecHtml(it) + more8}${gpgSec("Links", linkHtml)}` : `<div class="gpg-foot">Loading…</div>`}
     ${note ? `<div class="gpg-foot">${note}</div>` : ""}
     <div class="gpg-foot gpg-dim">Game data from IGDB · critic scores from OpenCritic.</div>
   </div>`;
@@ -7256,8 +7256,8 @@ async function dlcBackfill(){   // every DLC without its own backdrop / release 
     for(let i = 0; i < Math.min(ids.length, 200); i += 40){
       const part = ids.slice(i, i + 40);
       const rows = await gpgTry("games", [
-        `fields first_release_date,release_dates.date,artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated,artworks.artwork_type.name,screenshots.image_id,screenshots.width,screenshots.height; where id = (${part.join(",")}); limit 40;`,
-        `fields first_release_date,artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated,artworks.artwork_type.name,screenshots.image_id,screenshots.width,screenshots.height; where id = (${part.join(",")}); limit 40;`]);
+        `fields first_release_date,release_dates.date,artworks.image_id,screenshots.image_id; where id = (${part.join(",")}); limit 40;`,
+        `fields first_release_date,artworks.image_id,screenshots.image_id; where id = (${part.join(",")}); limit 40;`]);
       const got = new Set();
       (rows || []).forEach(r => { got.add(r.id); if(dlcStoreInfo(r.id, r, true)) ch = true; });
       part.forEach(id => { if(!got.has(id) && dlcStoreInfo(id, {}, true)) ch = true; });
@@ -8596,7 +8596,7 @@ function renderLibraryStats(){
   const cy = new Date().getFullYear(), now = Date.now();
   const rows = ["games","movies","shows"].map(k => { const l = k === "shows" ? S.library.tv.concat(S.library.anime) : k === "games" ? (S.library.games || []).concat(dlcLibraryItems()) : (S.library[k] || []); return { k, l, n: l.length, h: l.reduce((a, x) => a + libRemainingMin(k, x), 0) / 60 }; });
   const totN = rows.reduce((a, r) => a + r.n, 0), totH = rows.reduce((a, r) => a + r.h, 0);
-  const rec = (S.archive || []).slice(0, 4).filter(a => +a.finishedHours > 0 && +a.days > 0), pace = rec.length ? rec.reduce((a, r) => a + (+r.finishedHours), 0) / rec.reduce((a, r) => a + (+r.days), 0) * 365 : 0;   // v3.0.0 — hours per year, from the last records
+  const pace = finEvents().reduce((a, e) => a + (e.ts > now - 365 * 864e5 && e.ts <= now + 864e5 ? e.h : 0), 0);   // v3.8.3
   const by = {}; let older = 0, up = 0, unk = 0, recent = 0;
   for(let y = cy - 11; y <= cy; y++) by[y] = 0;
   rows.forEach(r => r.l.forEach(x => { const h = libRemainingMin(r.k, x) / 60, y = +(x.releaseDate && x.releaseDate.y), ts = arcRelTs(x);
@@ -8609,7 +8609,7 @@ function renderLibraryStats(){
   finEvents().forEach(e => { const i = Q.findIndex(q => e.ts >= q.s && e.ts <= q.e + 864e5); if(i >= 0) qv[i].v += e.h; });
   const all = []; rows.forEach(r => r.l.forEach(x => { const m = libRemainingMin(r.k, x) / 60; if(m > 0) all.push({ n: x.name, k: r.k, h: m }); }));
   const short = ["games", "movies", "shows"].map(k => all.filter(x => x.k === k).sort((a, b) => a.h - b.h)[0]).filter(Boolean), big = all.slice().sort((a, b) => b.h - a.h).slice(0, 3), li = x => `<div class="an-li"><span>${esc(x.n)}</span><em>${CAT[x.k].label} · ${fmtH(x.h)}</em></div>`;
-  let h = `<section class="ov-hero lib"><div class="ov-side" style="flex:1"><div class="eyebrow">Backlog stock</div><div class="ov-big serif">${fmtH(totH)}</div><div class="ov-sub">across <b>${totN}</b> titles in your Library</div>${pace > 0 ? `<div class="ov-sub">≈ <b>${(totH / pace).toFixed(1)}</b> years at your recent pace of ${fmtH(pace)} per year</div>` : `<div class="ov-sub">Finish a few titles to see how long this would take.</div>`}</div></section>
+  let h = `<section class="ov-hero lib"><div class="ov-side" style="flex:1"><div class="eyebrow">Backlog stock</div><div class="ov-big serif">${fmtH(totH)}</div><div class="ov-sub">across <b>${totN}</b> titles in your Library</div>${pace > 0 ? `<div class="ov-sub">≈ <b>${(totH / pace).toFixed(1)}</b> years at your last 12 months’ pace of ${fmtH(pace)} per year</div>` : `<div class="ov-sub">Finish a few titles to see how long this would take.</div>`}</div></section>
   ${anSec("Where the hours are", rows.map(r => `<div class="ov-row"><span>${CAT[r.k].label} · ${r.n}</span><b>${fmtH(r.h)}</b></div>${anBar(totH ? r.h / totH * 100 : 0, CAT[r.k].color)}`).join(""))}
   ${anSec("Backlog by release year (hours left)", anCols(yc), totH ? `${Math.round(recent / totH * 100)}% of it came out in the last 3 years · "soon" = unreleased or no date yet.` : "")}
   ${anSec("Added to the Library (hours, last 6 months)", anCols(mo), tracked ? "Counts titles still in your Library." : "Tracking started with this version. This chart fills in as you add titles.")}
@@ -9263,12 +9263,12 @@ async function relBackfill(){
 setTimeout(() => { try{ relBackfill(); }catch(e){} }, 6000);
 setTimeout(() => { try{ dlcBackfill(); }catch(e){} }, 7500);   // v3.2.2
 async function bdWideFix(){
-  const KEY381 = "expedition-bd-ultra"; if(localStorage.getItem(KEY381) || !igdbBase()) return;
+  const KEY381 = "expedition-bd-keyart"; if(localStorage.getItem(KEY381) || !igdbBase()) return;
   const items = () => gmAllGames().flatMap(g => [g, ...(g.dlcs || [])]).filter(x => x.igdbId && !x.backdropCustom);
   const ids = [...new Set(items().map(x => +x.igdbId))]; let ch = false;
   try{
     for(let i = 0; i < ids.length; i += 100){
-      const rows = await igdbApi("games", `fields artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated,artworks.artwork_type.name,screenshots.image_id,screenshots.width,screenshots.height; where id = (${ids.slice(i, i + 100).join(",")}); limit 100;`);
+      const rows = await igdbApi("games", `fields artworks.image_id,screenshots.image_id; where id = (${ids.slice(i, i + 100).join(",")}); limit 100;`);
       rows.forEach(r => { const w = igdbWide(r); if(w) items().forEach(x => { if(+x.igdbId === r.id && x.backdropId !== w.image_id){ x.backdropId = w.image_id; ch = true; } }); });
     }
     localStorage.setItem(KEY381, "1");
@@ -9887,7 +9887,7 @@ let dgRes = null, dgBusy = false, dgSig = "", dgSeq = 0, dgF = Object.assign({},
 const DG_GENRES = [[12, "RPG"], [31, "Adventure"], [5, "Shooter"], [-19, "Horror"], [-38, "Open world"], [8, "Platformer"], [25, "Hack and slash"], [4, "Fighting"], [10, "Racing"], [14, "Sport"], [15, "Strategy"], [24, "Tactical"], [9, "Puzzle"], [13, "Simulator"], [32, "Indie"]];
 const DG_PLATS = [[6, "PC"], [167, "PS5"], [48, "PS4"], [169, "Xbox Series"], [130, "Switch"], [508, "Switch 2"]];
 const DG_SORTS = [["total_rating_count desc", "Most rated"], ["total_rating desc", "Highest score"], ["first_release_date desc", "Newest"], ["first_release_date asc", "Oldest"]];
-const DG_F = "fields name,cover.image_id,artworks.image_id,artworks.width,artworks.height,artworks.alpha_channel,artworks.animated,artworks.artwork_type.name,screenshots.image_id,screenshots.width,screenshots.height,first_release_date,total_rating,themes,version_parent,game_type.type";
+const DG_F = "fields name,cover.image_id,artworks.image_id,screenshots.image_id,first_release_date,total_rating,themes,version_parent,game_type.type";
 const dgNow = () => Math.floor(Date.now() / 1000);
 const dgClean = l => (l || []).filter(g => g && g.cover && !g.version_parent && !(g.themes || []).includes(42));
 async function dgQ(where, sort, n){   // main games, remakes, remasters, expanded and standalone only
