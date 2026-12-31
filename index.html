@@ -1775,7 +1775,7 @@ V3.8.2: finished hours = finEvents() (from yrData) everywhere; goals live only i
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.8.5"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.9.0"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -1786,7 +1786,7 @@ const CAT = {
   shows:   {color:"#6f8fc1", text:"#0b1220", label:"Shows"},
   stats:   {color:"#d9a256", text:"#1a1006", label:"Stats"},
   years:   {color:"#d9a256", text:"#1a1006", label:"Years"},
-  goals:   {color:"#e0b867", text:"#1a1006", label:"Goals"},
+  goals:   {color:"#e0b867", text:"#1a1006", label:"Following"},
 };
 const ALL_CATS = ["games","movies","tv","anime"]; // single source of truth for "every media category"
 const ICON_SVG = {
@@ -1881,6 +1881,7 @@ function normGoals(raw){
     (Array.isArray(l.items) ? l.items : []).forEach(i => { if(!i || (i.cat !== "games" && i.cat !== "movies" && i.cat !== "shows") || !i.id) return; const k = i.cat + ":" + i.id; if(keys.has(k)) return; keys.add(k); its.push({ cat: i.cat, id: i.id }); });
     let id = l.id || uid(); while(seen.has(id)) id = uid(); seen.add(id);
     const o = { id, name: String(l.name || "Untitled list"), kind: (l.kind === "games" || l.kind === "movies" || l.kind === "shows") ? l.kind : "mixed", book: l.book === "library" ? "library" : "season", items: its, createdAt: +l.createdAt || 0 };
+    if(l.follow) o.follow = l.follow;
     if(l.fresh) o.fresh = true;
     return o;
   });
@@ -9020,7 +9021,20 @@ function goalNormOrder(l){   // finished first, then the rest, each group keepin
 }
 
 /* ---- the page ---- */
+let fwTab = "p";
 function renderGoals(){
+  const all = S.goals || [], of = t => all.filter(l => t === "old" ? !l.follow : l.follow && (l.follow.t === "p" ? "p" : "c") === t);
+  const tabs = [["p","People"],["c","Companies"]].concat(of("old").length ? [["old","Old lists"]] : []);
+  if(!tabs.some(x => x[0] === fwTab)) fwTab = "p";
+  const L = of(fwTab);
+  let h = `<div class="btn-row" style="margin-bottom:12px">${tabs.map(x => `<button class="btn small${fwTab === x[0] ? " brass" : ""}" onclick="fwTab='${x[0]}';renderGoals()">${x[1]} ${of(x[0]).length}</button>`).join("")}</div>`;
+  if(!L.length) h += `<div class="empty"><span class="serif">Nothing followed yet</span>Open a person or company page and tap Follow.</div>`;
+  else if(fwTab === "old") h += L.map(goalCard).join("");
+  else h += `<div style="display:grid;grid-template-columns:repeat(${fwTab === "p" ? 4 : 3},1fr);gap:12px 8px;text-align:center">${L.map(l => { const st = goalStats(l);
+    return `<div onclick="goalOpen('${l.id}')" style="min-width:0"><div style="aspect-ratio:1;border-radius:${fwTab === "p" ? "50%" : "12px"};background:${fwTab === "p" ? "#26312b" : "#e9ede9"} center/${fwTab === "p" ? "cover" : "75% auto"} no-repeat${l.follow.img ? ` url('${esc(l.follow.img)}')` : ""}"></div><div style="font-size:12px;margin-top:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(l.name)}</div><div style="font-size:11px;opacity:.6">${st.done.length}/${st.rows.length} · ${Math.round(st.pct)}%</div></div>`; }).join("")}</div>`;
+  $("app").innerHTML = h;
+}
+function renderGoalsOld(){
   const lists = S.goals || [], k = CAT.goals;
   const pace = goalPace();
   let h = `<div class="lib-head"><b>${lists.length}</b> list${lists.length === 1 ? "" : "s"} ${pace > 0 ? ` · pace <b>${fmtHM(Math.round(pace))}</b>/day` : ""}</div>
@@ -9908,6 +9922,7 @@ function dgOpen(igdbId){
   dgVirt[id] = { id, igdbId, name: g.name, coverId: g.cover ? g.cover.image_id : "", releaseDate: igdbDateParts(g.first_release_date), dlcs: [], played: 0, goal: 0 };
   gpgOpen(id);
 }
+const DG_MAIN = new Set([6,3,14,13, 7,8,9,48,167, 11,12,49,169, 18,19,4,21,5,41,130,508, 29,32,23]);   // IGDB platform ids
 function dgAdd(to, igdbId){ gmAddTarget = to; gmPick(igdbId); }
 function gpgBack(){ if(gpgStack.length){ try{ history.back(); return; }catch(e){} } gpgClose(); }
 const DG_SF = "fields name,cover.image_id,first_release_date,total_rating_count,hypes,platforms,collections,version_parent,parent_game,remakes,remasters,expanded_games,ports,game_type.type";
@@ -9940,7 +9955,7 @@ function dgNotable(slots){
   const max = Math.max(0, ...slots.flatMap(x => x.all.map(g => g.total_rating_count || 0))), cut = Math.max(15, max * .08);
   return slots.filter(x => {
     if(x.g._own) return true;
-    if(x.all.every(g => g.platforms && g.platforms.length && g.platforms.every(p => p === 34 || p === 39))) return false;   // mobile only
+    if(x.all.every(g => g.platforms && g.platforms.length && !g.platforms.some(p => DG_MAIN.has(p)))) return false;   // v3.9.0 — no PC or home console (web, mobile, handhelds); Switch 1 and 2 count
     if(x.all.every(g => dgType(g) === "port")) return false;
     if(x.at > dgNow()) return x.all.some(g => g.hypes > 5);
     return slots.length <= 8 || x.all.some(g => (g.total_rating_count || 0) >= cut || /^[^:]*?\s([IVX]+|\d{1,2})(-\d)?(:|$)/.test(g.name || ""));
@@ -10354,7 +10369,7 @@ function ppgHtml(){
   const linkHtml = `<div class="gpg-links pp-lk">${links.filter(x => x[1]).map(x => `<a class="gpg-link" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} <i>↗</i></a>`).join("")}</div>`;
   const checking = S0.pend > 0 || S0.run;
   const comp = `<div class="pp-comp"><div class="pp-ring">${glRing(M.pct, 76, "#58b774", 8)}</div><div class="pp-ct"><b>${M.seen} of ${M.total}</b><span>${M.total ? "titles seen" : checking ? "checking the titles…" : "nothing worth listing"}</span>${checking && M.total ? `<em>Checking ${S0.pend} more…</em>` : ""}</div></div>`;
-  const btn = M.total ? `<button class="btn brass pp-goal"${checking || ppBusy ? " disabled" : ""} onclick="ppGoals()">${ppBusy ? esc(ppBusy) : checking ? "Checking titles…" : "＋ Add all to Goals · release order"}</button>` : "";
+  const btn = M.total ? `<button class="btn brass pp-goal"${checking || ppBusy ? " disabled" : ""} onclick="ppGoals()">${ppBusy ? esc(ppBusy) : checking ? "Checking titles…" : "＋ Follow"}</button>` : "";
   const grp = M.groups.map(g => `<section class="pp-g"><div class="pp-gh"><b>${esc(g.t)}</b><em>${g.items.length}</em></div><div class="ds-grid">${g.items.map(c => ppCard(c)).join("")}</div></section>`).join("");
   const soon = M.soon.length ? `<section class="pp-g"><div class="pp-gh soon"><b>Upcoming</b><em>${M.soon.length}</em></div><div class="ds-grid">${M.soon.map(c => ppCard(c, true)).join("")}</div><div class="gpg-note mpg-dim" style="font-size:11px">Not counted in the percentage and not added to Goals.</div></section>` : "";
   const empty = !M.groups.length && !M.soon.length ? `<div class="ds-msg" style="padding:22px 16px">${checking ? "Checking vote counts…" : "No titles here pass the list rules."}</div>` : "";
@@ -10402,8 +10417,14 @@ function ppGoals(){
   if(S0.pend > 0 || S0.run) return toast("Still checking titles. Try again in a moment.");
   const M = ppModel(S0), list = M.all.slice().sort((a, b) => String(a.release_date).localeCompare(String(b.release_date)) || String(a.title).localeCompare(String(b.title)));
   if(!list.length) return toast("Nothing to add.");
+  if(v.t !== "p" && list.length > 100) return toast(`${list.length} titles: companies over 100 can't be followed yet.`);
   const fresh = list.filter(c => c.mt === "tv" ? !showPieces({ tmdbId: c.id, name: "" }).length : !mpgOwn(c.id)).length, name = S0.raw.name;
-  appConfirm({ title: `Add “${name}” to Goals?`, text: `${list.length} title${list.length === 1 ? "" : "s"} in release order go to a list in your Discover goals. ${fresh ? fresh + " not in your books yet will be added to your Library. " : ""}Titles you already finished count as finished. Upcoming titles are left out.`, ok: "Add", danger: false }, () => ppGoalsRun(name, list));
+  appConfirm({ title: `Follow “${name}”?`, text: `${list.length} title${list.length === 1 ? "" : "s"} in release order go to its list in Following. ${fresh ? fresh + " not in your books yet will be added to your Library. " : ""}Titles you already finished count as finished. Upcoming titles are left out.`, ok: "Follow", danger: false }, async () => {
+    const im = document.querySelector(`img[src*="${S0.raw.profile_path || S0.raw.logo_path || "none"}"]`), key = { t: v.t, id: v.id, img: im ? im.src : "" };
+    await ppGoalsRun(name, list);
+    const l = (S.goals || []).find(x => x.book === "library" && String(x.name).trim().toLowerCase() === String(name).trim().toLowerCase());
+    if(l){ l.follow = key; goalSave(); toast(`Following ${name}`); }
+  });
 }
 async function ppGoalsRun(name, list){
   const refs = []; let added = 0, skipped = 0, i = 0; const _t = window.toast; window.toast = () => {};
