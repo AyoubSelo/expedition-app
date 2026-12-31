@@ -1775,7 +1775,7 @@ V3.8.2: finished hours = finEvents() (from yrData) everywhere; goals live only i
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.8.4"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.8.5"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -2130,8 +2130,7 @@ function load(){
   return normalizeState(raw);
 }
 let S = load();
-ensureSeason();
-stateSave();
+// v3.8.5 — the new-year rollover runs in the startup line at the bottom: up here MIN_FN and other constants do not exist yet
 // v3.1.0 — manga is gone: forget any leftover manga setting on this device (remembered tab, sort, MangaDex address…)
 try{ Object.keys(localStorage).filter(k => /manga|mangadex|anilist/i.test(k)).forEach(k => localStorage.removeItem(k)); }catch(e){}
 let activeTab = (t => (t === "tv" || t === "anime") ? "shows" : t === "manga" || t === "goals" ? "overview" : t)(localStorage.getItem("expedition-tab") || "overview");
@@ -10518,7 +10517,7 @@ const ppChips = (list, kind) => (list || []).length ? `<div class="gm-chips">${l
 function ppCrewP(tm, jobs){ const out = [], ids = new Set(); ((tm && tm.credits && tm.credits.crew) || []).forEach(x => { if(jobs.includes(x.job) && x.id && !ids.has(x.id)){ ids.add(x.id); out.push({ id: x.id, name: x.name }); } }); return out; }
 
 { const _rlt = renderLibraryTab; renderLibraryTab = function(c){ _rlt(c); updateAddFab(); }; }   // typing in the search box redraws the page without render()
-seedLastActive(); arcStampLast(); libStampAdded(); lpApplyAll(); stateSave(); fltLoad(); libTabsSync();
+ensureSeason(); seedLastActive(); arcStampLast(); libStampAdded(); lpApplyAll(); stateSave(); fltLoad(); libTabsSync();
 if(showsFixMsg){ S.updatedAt = Date.now(); stateSave(); setTimeout(() => { toast(showsFixMsg); showsFixMsg = ""; }, 1800); }   // v3.0.5 — the first start after the shows were tidied
 render();
 setTimeout(purgeUnlinked, 400);
