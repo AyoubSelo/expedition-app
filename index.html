@@ -1775,7 +1775,7 @@ V3.8.2: finished hours = finEvents() (from yrData) everywhere; goals live only i
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.9.0"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.9.1"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -9021,19 +9021,68 @@ function goalNormOrder(l){   // finished first, then the rest, each group keepin
 }
 
 /* ---- the page ---- */
-let fwTab = "p";
+let fwTab = "p", fwOpen = null, fwSort = "prog", fwTs = "new", fwRole = "all", fwAsked = new Set();
+// v3.9.1 — a followed person or company is a shortcut: its list is whatever you own of their work. Following adds nothing to any book.
+const fwKey = c => (c.mt === "tv" ? "t" : "m") + c.id;
+function fwRefs(ids){ return (ids || []).map(k => { const n = k.slice(1); if(k[0] === "t") return goalFind("shows", "t" + n) ? { cat: "shows", id: "t" + n } : null; const o = mpgOwn(+n); return o ? { cat: "movies", id: o.it.id } : null; }).filter(Boolean); }
+async function fwFill(l){   // credits and photo of a person, fetched once per app start so new work shows up
+  const raw = await ppFetchPerson(l.follow.id).catch(() => null); if(!raw) return;
+  const L = ppPersonLists(raw), f = l.follow;
+  f.dir = L.dir.concat(L.tv.filter(c => !(raw.cast || []).some(x => x.id === c.id))).map(fwKey); f.act = L.act.concat(L.tv.filter(c => (raw.cast || []).some(x => x.id === c.id))).map(fwKey);
+  f.img = raw.photo ? TMDB_IMG + "w342" + raw.photo : ""; f.dept = raw.dept || ""; goalSave(); if(dsCat === "goals") renderGoals();
+}
+function fwSync(l){
+  const f = l.follow;
+  if(!f.added){ f.added = l.items.filter(r => { const w = goalFind(r.cat, r.id); return r.cat === "movies" && w && w.where === "library" && !(w.it.watched > 0) && w.it.addedAt > l.createdAt - 12e5 && w.it.addedAt <= l.createdAt + 6e4; }).map(r => r.id); }   // what the v3.9.0 Follow put in the Library
+  if(f.t === "p" && !fwAsked.has(l.id) && MediaDB.providers.tmdb.key()){ fwAsked.add(l.id); fwFill(l); }
+  if(f.dir) l.items = fwRefs([...new Set((fwRole === "act" && fwOpen === l.id ? [] : f.dir).concat(fwRole === "dir" && fwOpen === l.id ? [] : f.act))]);
+  else if(f.c) l.items = fwRefs(f.c);
+  return goalStats(l);
+}
+const fwPhoto = (f, css) => `<div style="${css};background:#26312b center/cover${f.img ? ` url('${esc(f.img)}')` : ""}"></div>`;
+const fwBar = (p, h) => `<div style="height:${h}px;border-radius:9px;background:#ffffff26;overflow:hidden"><div style="height:100%;width:${p}%;background:linear-gradient(90deg,#b8863b,#ffd98a)"></div></div>`;
+const fwRank = p => p >= 100 ? "Completed" : p >= 75 ? "Almost there" : p >= 40 ? "Well on the way" : p > 0 ? "Started" : "Not started";
+const fwChips = (list, cur, v) => `<div style="display:flex;gap:6px;overflow-x:auto;margin:12px 0">${list.map(x => `<button class="btn small${cur === x[0] ? " brass" : ""}" style="flex:1;white-space:nowrap" onclick="${v}='${x[0]}';renderGoals()">${x[1]}</button>`).join("")}</div>`;
 function renderGoals(){
   const all = S.goals || [], of = t => all.filter(l => t === "old" ? !l.follow : l.follow && (l.follow.t === "p" ? "p" : "c") === t);
+  const open = fwOpen && goalList(fwOpen); if(open && open.follow){ $("app").innerHTML = fwPage(open); return; }
   const tabs = [["p","People"],["c","Companies"]].concat(of("old").length ? [["old","Old lists"]] : []);
   if(!tabs.some(x => x[0] === fwTab)) fwTab = "p";
+  let h = fwChips(tabs.map(x => [x[0], `${x[1]} ${of(x[0]).length}`]), fwTab, "fwTab");
   const L = of(fwTab);
-  let h = `<div class="btn-row" style="margin-bottom:12px">${tabs.map(x => `<button class="btn small${fwTab === x[0] ? " brass" : ""}" onclick="fwTab='${x[0]}';renderGoals()">${x[1]} ${of(x[0]).length}</button>`).join("")}</div>`;
   if(!L.length) h += `<div class="empty"><span class="serif">Nothing followed yet</span>Open a person or company page and tap Follow.</div>`;
   else if(fwTab === "old") h += L.map(goalCard).join("");
-  else h += `<div style="display:grid;grid-template-columns:repeat(${fwTab === "p" ? 4 : 3},1fr);gap:12px 8px;text-align:center">${L.map(l => { const st = goalStats(l);
-    return `<div onclick="goalOpen('${l.id}')" style="min-width:0"><div style="aspect-ratio:1;border-radius:${fwTab === "p" ? "50%" : "12px"};background:${fwTab === "p" ? "#26312b" : "#e9ede9"} center/${fwTab === "p" ? "cover" : "75% auto"} no-repeat${l.follow.img ? ` url('${esc(l.follow.img)}')` : ""}"></div><div style="font-size:12px;margin-top:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(l.name)}</div><div style="font-size:11px;opacity:.6">${st.done.length}/${st.rows.length} · ${Math.round(st.pct)}%</div></div>`; }).join("")}</div>`;
+  else{
+    const R = L.map(l => ({ l, st: fwSync(l) })), key = { prog: x => -x.st.pct, close: x => x.st.todo.length || 1e9, name: () => 0, new: x => -x.l.createdAt }[fwSort];
+    R.sort((a, b) => key(a) - key(b) || a.l.name.localeCompare(b.l.name));
+    h += fwChips([["prog","Progress"],["close","Closest"],["name","Name"],["new","Newest"]], fwSort, "fwSort") + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${R.map(({ l, st }) => { const full = st.rows.length && !st.todo.length;
+      return `<div onclick="fwOpen='${l.id}';fwRole='all';renderGoals();scrollTo(0,0)" style="position:relative;border-radius:16px;overflow:hidden;border:2px solid ${full ? "#ffd98a" : "#ffffff1f"}">${fwPhoto(l.follow, "aspect-ratio:3/4")}
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;background:linear-gradient(transparent,#000000f0 55%);color:#fff"><b class="serif" style="display:block;font-size:16px;line-height:1.15">${esc(l.name)}</b>
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin:4px 0 6px"><span>${full ? "★ Completed" : st.todo.length + " to watch"}</span><b style="color:#ffd98a">${Math.round(st.pct)}%</b></div>${fwBar(st.pct, 5)}</div></div>`; }).join("")}</div>`;
+  }
   $("app").innerHTML = h;
 }
+function fwPage(l){
+  const f = l.follow, st = fwSync(l), n = st.rows.length, p = Math.round(st.pct);
+  const yr = r => +((r.it.releaseDate && r.it.releaseDate.y) || 0), my = r => (r.done ? myS100(r.cat === "shows" ? r.it._my : r.it) : null);
+  const rows = st.rows.slice().sort((a, b) => fwTs === "old" ? yr(a) - yr(b) : fwTs === "score" ? (my(b) || 0) - (my(a) || 0) : fwTs === "todo" ? a.done - b.done || yr(b) - yr(a) : yr(b) - yr(a));
+  const both = f.dir && f.dir.length && f.act && f.act.length;
+  return `<button class="btn small" onclick="fwOpen=null;renderGoals()">‹ Following</button>
+  <div style="position:relative;border-radius:20px;overflow:hidden;margin-top:10px">${fwPhoto(f, "position:absolute;inset:-20px;filter:blur(18px) brightness(.35)")}
+    <div style="position:relative;padding:16px;color:#fff"><div style="display:flex;gap:14px;align-items:center">${fwPhoto(f, "width:96px;height:128px;border-radius:14px;flex:none;border:2px solid #ffd98a")}
+      <div style="min-width:0"><div class="serif" style="font-size:24px;line-height:1.1">${esc(l.name)}</div><div style="font-size:12px;opacity:.7">${esc(f.dept || "")}</div><div class="serif" style="font-size:40px;color:#ffd98a">${p}%</div><div style="font-size:13px">${fwRank(n ? st.pct : 0)}</div></div></div>
+      <div style="margin:14px 0 8px">${fwBar(st.pct, 10)}</div><div style="display:flex;justify-content:space-between;font-size:12px"><span><b>${st.done.length}</b> of ${n} finished</span><span>${st.left > 0 ? `<b>${fmtH(st.left / 60)}</b> left${st.days ? ` · ~${st.days} days` : ""}` : ""}</span></div></div></div>
+  ${both ? fwChips([["all","All work"],["dir","Behind camera"],["act","Acting"]], fwRole, "fwRole") : ""}${fwChips([["new","Newest"],["old","Oldest"],["todo","To watch"],["score","My score"]], fwTs, "fwTs")}
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px">${rows.map(r => { const s = my(r); return `<div onclick="ppTap('${r.cat === "shows" ? "tv" : "movie"}',${+r.it.tmdbId})" style="min-width:0">
+    <div style="position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#26312b;border:2px solid ${r.done ? "#ffd98a" : "transparent"}"><div style="width:100%;height:100%;${r.done ? "" : "filter:grayscale(.8) brightness(.65)"}">${glPoster(r.cat, r.it).replace("<img ", '<img style="width:100%;height:100%;object-fit:cover" ')}</div>
+    ${r.done ? `<b style="position:absolute;top:4px;right:4px;background:#ffd98a;color:#1a1006;border-radius:9px;padding:1px 7px;font-size:11px">${s != null ? s : "✓"}</b>` : ""}</div>
+    <div style="font-size:12px;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(r.it.name)}</div><div style="font-size:11px;opacity:.55">${yr(r) || ""}</div></div>`; }).join("")}</div>
+  ${n ? "" : `<div class="empty">You don't own any of their titles yet.</div>`}
+  <div class="btn-row" style="margin-top:18px">${f.added.length ? `<button class="btn small" onclick="fwClean('${l.id}')">Remove ${f.added.length} added by Follow</button>` : ""}<button class="btn small" onclick="ppgOpen('${f.t}',${+f.id})">Full page</button><button class="btn small danger" onclick="fwUnfollow('${l.id}')">Unfollow</button></div>`;
+}
+function fwClean(id){ const l = goalList(id), ids = new Set(l.follow.added);
+  appConfirm({ title: "Remove from Library?", text: `${ids.size} unwatched movies that were added when you followed ${l.name}.` }, () => { S.library.movies = S.library.movies.filter(x => !(ids.has(x.id) && !(x.watched > 0))); l.follow.added = []; persist(); }); }
+function fwUnfollow(id){ appConfirm({ title: "Unfollow?", text: "Your books are not touched.", ok: "Unfollow" }, () => { S.goals = S.goals.filter(x => x.id !== id); fwOpen = null; goalSave(); renderGoals(); }); }
 function renderGoalsOld(){
   const lists = S.goals || [], k = CAT.goals;
   const pace = goalPace();
@@ -10418,13 +10467,12 @@ function ppGoals(){
   const M = ppModel(S0), list = M.all.slice().sort((a, b) => String(a.release_date).localeCompare(String(b.release_date)) || String(a.title).localeCompare(String(b.title)));
   if(!list.length) return toast("Nothing to add.");
   if(v.t !== "p" && list.length > 100) return toast(`${list.length} titles: companies over 100 can't be followed yet.`);
-  const fresh = list.filter(c => c.mt === "tv" ? !showPieces({ tmdbId: c.id, name: "" }).length : !mpgOwn(c.id)).length, name = S0.raw.name;
-  appConfirm({ title: `Follow “${name}”?`, text: `${list.length} title${list.length === 1 ? "" : "s"} in release order go to its list in Following. ${fresh ? fresh + " not in your books yet will be added to your Library. " : ""}Titles you already finished count as finished. Upcoming titles are left out.`, ok: "Follow", danger: false }, async () => {
-    const im = document.querySelector(`img[src*="${S0.raw.profile_path || S0.raw.logo_path || "none"}"]`), key = { t: v.t, id: v.id, img: im ? im.src : "" };
-    await ppGoalsRun(name, list);
-    const l = (S.goals || []).find(x => x.book === "library" && String(x.name).trim().toLowerCase() === String(name).trim().toLowerCase());
-    if(l){ l.follow = key; goalSave(); toast(`Following ${name}`); }
-  });
+  const name = S0.raw.name; S.goals = S.goals || [];
+  let l = S.goals.find(x => x.follow && x.follow.t === v.t && x.follow.id === v.id);
+  if(l) return toast(`You already follow ${name}.`);
+  l = { id: uid(), name, kind: "mixed", book: "library", items: [], createdAt: Date.now(), follow: { t: v.t, id: v.id, img: "", added: [] } };
+  if(v.t !== "p") l.follow.c = list.map(fwKey);
+  S.goals.push(l); goalSave(); toast(`Following ${name}`);
 }
 async function ppGoalsRun(name, list){
   const refs = []; let added = 0, skipped = 0, i = 0; const _t = window.toast; window.toast = () => {};
