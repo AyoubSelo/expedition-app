@@ -1775,7 +1775,7 @@ V3.8.2: finished hours = finEvents() (from yrData) everywhere; goals live only i
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.9.1"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.9.2"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -7610,7 +7610,7 @@ function mpgHtml(it){
   /* hero (16:9) and, right under it, the title card */
   const eyebrow = [cert ? `<span class="mpg-cert" title="Age rating in ${esc(mpgRegName(cert.cc))}">${esc(cert.c)}</span>` : "", year ? esc(year) : "", runtime ? esc(fmtHrMin(runtime)) : "", status ? esc(status) : ""].filter(Boolean).join(`<i>·</i>`);
   const hero = `<div class="mpg-hero" onclick="mpgBackdrop()">${(bd || pst) ? `<img class="${bd ? "" : "ph"}" alt="" src="${esc(bd || pst)}"${bd && it.backdropY != null ? ` style="object-position:50% ${it.backdropY}%"` : ""} onerror="this.remove()">` : ""}
-    <div class="mpg-bar"><button class="gpg-pill" onclick="event.stopPropagation();mpgBackBtn()">← Back</button></div>
+    <div class="mpg-bar"><button class="gpg-pill" onclick="event.stopPropagation();pgExit()">✕ Exit</button></div>
 </div>
     <div class="mpg-card">${eyebrow ? `<div class="mpg-eyebrow">${eyebrow}</div>` : ""}<h1>${esc(name)}</h1>${tag ? `<div class="mpg-tag">${esc(tag)}</div>` : ""}</div>`;
   /* poster + genres, director, starring (the rest of the credits live in Crew) */
@@ -8093,7 +8093,7 @@ function spgHtml(it){
   const eyebrow = [cert ? `<span class="mpg-cert" title="Age rating in ${esc(mpgRegName(cert.cc))}">${esc(cert.c)}</span>` : "", span ? esc(span) : "", status ? esc(status) : ""].filter(Boolean).join(`<i>·</i>`);
   /* hero, with the poster overlapping it */
   const hero = `<div class="mpg-hero spg-hero" onclick="spgBackdrop()">${(bd || pst) ? `<img class="${bd ? "" : "ph"}" alt="" src="${esc(bd || pst)}"${bd && it.backdropY != null ? ` style="object-position:50% ${it.backdropY}%"` : ""} onerror="this.remove()">` : ""}
-    <div class="mpg-bar"><button class="gpg-pill" onclick="event.stopPropagation();spgBackBtn()">← Back</button></div></div>
+    <div class="mpg-bar"><button class="gpg-pill" onclick="event.stopPropagation();pgExit()">✕ Exit</button></div></div>
     <div class="spg-id"><div class="mpg-poster" onclick="spgShot('p',0)">${pst ? `<img alt="" src="${esc(pst)}" onerror="this.remove()">` : ""}<span>${esc(name)}</span></div><div class="spg-it">${eyebrow ? `<div class="mpg-eyebrow">${eyebrow}</div>` : ""}<h1>${esc(name)}</h1>${tag ? `<div class="spg-tag">${esc(tag)}</div>` : ""}</div></div>`;
   const genres = ((tm && tm.genres) || []).map(g => g.name), creators = ((tm && tm.created_by) || []).map(x => x.name).length ? ((tm && tm.created_by) || []).map(x => x.name) : ((ex && ex.creators) || []);
   const nets = ((tm && tm.networks) || []).map(x => x.name), cast = (tm && tm.aggregate_credits && tm.aggregate_credits.cast) || [], star = cast.slice(0, 4).map(x => x.name);
@@ -8691,7 +8691,7 @@ function arcListsPage(cat){
 }
 function arcListHead(cat, key, items){
   const st = arcListStats(cat, items);
-  return `<div class="ls-top"><button class="btn small" onclick="arcListClose()">← Lists</button><div class="ls-name serif${key === "top" ? " gold" : ""}">${arcListName(cat, key)}</div></div>${key === "top" ? `<div class="top-sub">★ Ranked by your own score</div>` : ""}<div class="ls-stats"><div><b>${st.n}</b><span>titles</span></div><div><b>${fmtH(st.h)}</b><span>of content</span></div><div><b>${st.avg != null ? st.avg : "—"}</b><span>avg score</span></div></div>`;
+  return `<div class="ls-top"><button class="btn small" onclick="arcListClose()">✕ Exit</button><div class="ls-name serif${key === "top" ? " gold" : ""}">${arcListName(cat, key)}</div></div>${key === "top" ? `<div class="top-sub">★ Ranked by your own score</div>` : ""}<div class="ls-stats"><div><b>${st.n}</b><span>titles</span></div><div><b>${fmtH(st.h)}</b><span>of content</span></div><div><b>${st.avg != null ? st.avg : "—"}</b><span>avg score</span></div></div>`;
 }
 function arcTopPage(cat, items){
   arcRank = {}; items.forEach((x, i) => { arcRank[x.id] = i + 1; });
@@ -8822,7 +8822,7 @@ function renderYears(){
   const list = D[yrCat].map(e => ({ ...e, w: yrWrap(e, rc) })).sort(yrCmp), items = list.map(e => e.w);
   const abl = yrAbOne(yrCat, D.ab[yrCat]).map(e => ({ ...e, w: yrWrap(e, rc) })).sort(yrCmp), abItems = abl.map(e => e.w);
   const dl = yrCat === "games" ? D.dlc.slice().sort((a, b) => yrSort === "finish" && yrDir === "desc" ? b.ts - a.ts : a.ts - b.ts).map(e => dlcArcObj(e.it, e.d)) : [];   // v3.2.2 — the DLC finished this year, between the finished games and the abandoned ones
-  $("app").innerHTML = `<div class="ls-top"><button class="btn small" onclick="yrClose()">${mode === "season" ? "← Stats" : "← Years"}</button><div class="ls-name serif">${yrOpen}</div></div>
+  $("app").innerHTML = `<div class="ls-top"><button class="btn small" onclick="yrClose()">✕ Exit</button><div class="ls-name serif">${yrOpen}</div></div>
     <div class="spg-info yr-info"><div class="e"><b>${n + D.dlc.length}</b><span>Titles</span></div><div class="t"><b>${fmtH(D.h)}</b><span>Hours</span></div><div class="a"><b>${YR_TABS.reduce((a, t) => a + yrAbOne(t[0], D.ab[t[0]]).length, 0)}</b><span>Abandoned</span></div></div>
     <div class="yr-book" style="--tc:${CAT[yrCat].color}"><div class="yr-tabs" role="tablist">${YR_TABS.map(t => `<button role="tab" aria-selected="${t[0] === yrCat}" class="${t[0] === yrCat ? "on" : ""}" style="--tc:${CAT[t[0]].color}" onclick="yrTab('${t[0]}')">${iconBadge(t[0])}<span>${t[1]}</span><b>${D[t[0]].length}</b></button>`).join("")}</div><div class="yr-page">
     <div class="list-head"><b>${list.length} title${list.length === 1 ? "" : "s"}</b>${sortBtnHtml("year")}</div>
@@ -9026,6 +9026,7 @@ let fwTab = "p", fwOpen = null, fwSort = "prog", fwTs = "new", fwRole = "all", f
 const fwKey = c => (c.mt === "tv" ? "t" : "m") + c.id;
 function fwRefs(ids){ return (ids || []).map(k => { const n = k.slice(1); if(k[0] === "t") return goalFind("shows", "t" + n) ? { cat: "shows", id: "t" + n } : null; const o = mpgOwn(+n); return o ? { cat: "movies", id: o.it.id } : null; }).filter(Boolean); }
 async function fwFill(l){   // credits and photo of a person, fetched once per app start so new work shows up
+  if(l.follow.t !== "p"){ const c = await MediaDB.providers.tmdb.api((l.follow.t === "n" ? "/network/" : "/company/") + l.follow.id).catch(() => null); if(c && c.logo_path){ l.follow.img = TMDB_IMG + "w300" + c.logo_path; goalSave(); if(dsCat === "goals") renderGoals(); } return; }
   const raw = await ppFetchPerson(l.follow.id).catch(() => null); if(!raw) return;
   const L = ppPersonLists(raw), f = l.follow;
   f.dir = L.dir.concat(L.tv.filter(c => !(raw.cast || []).some(x => x.id === c.id))).map(fwKey); f.act = L.act.concat(L.tv.filter(c => (raw.cast || []).some(x => x.id === c.id))).map(fwKey);
@@ -9034,12 +9035,12 @@ async function fwFill(l){   // credits and photo of a person, fetched once per a
 function fwSync(l){
   const f = l.follow;
   if(!f.added){ f.added = l.items.filter(r => { const w = goalFind(r.cat, r.id); return r.cat === "movies" && w && w.where === "library" && !(w.it.watched > 0) && w.it.addedAt > l.createdAt - 12e5 && w.it.addedAt <= l.createdAt + 6e4; }).map(r => r.id); }   // what the v3.9.0 Follow put in the Library
-  if(f.t === "p" && !fwAsked.has(l.id) && MediaDB.providers.tmdb.key()){ fwAsked.add(l.id); fwFill(l); }
-  if(f.dir) l.items = fwRefs([...new Set((fwRole === "act" && fwOpen === l.id ? [] : f.dir).concat(fwRole === "dir" && fwOpen === l.id ? [] : f.act))]);
+  if((f.t === "p" || !f.img) && !fwAsked.has(l.id) && MediaDB.providers.tmdb.key()){ fwAsked.add(l.id); fwFill(l); }
+  if(f.dir) l.items = fwRefs([...new Set(f.dir.concat(f.act))]);
   else if(f.c) l.items = fwRefs(f.c);
   return goalStats(l);
 }
-const fwPhoto = (f, css) => `<div style="${css};background:#26312b center/cover${f.img ? ` url('${esc(f.img)}')` : ""}"></div>`;
+const fwPhoto = (f, css) => `<div style="${css};background:${f.t === "p" ? "#26312b" : "#dfe5df"} center/${f.t === "p" ? "cover" : "80% auto"} no-repeat;background-image:${f.img ? `url('${esc(f.img)}')` : "none"}"></div>`;
 const fwBar = (p, h) => `<div style="height:${h}px;border-radius:9px;background:#ffffff26;overflow:hidden"><div style="height:100%;width:${p}%;background:linear-gradient(90deg,#b8863b,#ffd98a)"></div></div>`;
 const fwRank = p => p >= 100 ? "Completed" : p >= 75 ? "Almost there" : p >= 40 ? "Well on the way" : p > 0 ? "Started" : "Not started";
 const fwChips = (list, cur, v) => `<div style="display:flex;gap:6px;overflow-x:auto;margin:12px 0">${list.map(x => `<button class="btn small${cur === x[0] ? " brass" : ""}" style="flex:1;white-space:nowrap" onclick="${v}='${x[0]}';renderGoals()">${x[1]}</button>`).join("")}</div>`;
@@ -9055,30 +9056,41 @@ function renderGoals(){
   else{
     const R = L.map(l => ({ l, st: fwSync(l) })), key = { prog: x => -x.st.pct, close: x => x.st.todo.length || 1e9, name: () => 0, new: x => -x.l.createdAt }[fwSort];
     R.sort((a, b) => key(a) - key(b) || a.l.name.localeCompare(b.l.name));
-    h += fwChips([["prog","Progress"],["close","Closest"],["name","Name"],["new","Newest"]], fwSort, "fwSort") + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${R.map(({ l, st }) => { const full = st.rows.length && !st.todo.length;
-      return `<div onclick="fwOpen='${l.id}';fwRole='all';renderGoals();scrollTo(0,0)" style="position:relative;border-radius:16px;overflow:hidden;border:2px solid ${full ? "#ffd98a" : "#ffffff1f"}">${fwPhoto(l.follow, "aspect-ratio:3/4")}
-        <div style="position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;background:linear-gradient(transparent,#000000f0 55%);color:#fff"><b class="serif" style="display:block;font-size:16px;line-height:1.15">${esc(l.name)}</b>
-        <div style="display:flex;justify-content:space-between;font-size:11px;margin:4px 0 6px"><span>${full ? "★ Completed" : st.todo.length + " to watch"}</span><b style="color:#ffd98a">${Math.round(st.pct)}%</b></div>${fwBar(st.pct, 5)}</div></div>`; }).join("")}</div>`;
+    h += fwChips([["prog","Progress"],["close","Closest"],["name","Name"],["new","Newest"]], fwSort, "fwSort") + `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${R.map(({ l, st }) => { const full = st.rows.length && !st.todo.length;
+      return `<div onclick="fwShow('${l.id}')" style="position:relative;border-radius:16px;overflow:hidden;border:2px solid ${full ? "#ffd98a" : "#ffffff1f"}">${fwPhoto(l.follow, "aspect-ratio:10/17")}
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:20px 7px 8px;background:linear-gradient(transparent,#000000f2 40%);color:#fff"><b class="serif" style="display:block;font-size:13px;line-height:1.15">${esc(l.name)}</b>
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin:3px 0 5px"><span>${full ? "★ Done" : st.todo.length + " left"}</span><b style="color:#ffd98a">${Math.round(st.pct)}%</b></div>${fwBar(st.pct, 5)}</div></div>`; }).join("")}</div>`;
   }
   $("app").innerHTML = h;
 }
+function fwGroups(f, rows){   // biggest group first, empty ones left out
+  const dir = new Set(f.dir || []), G = { Acted: [], Directed: [], Movies: [], Shows: [] };
+  rows.forEach(r => G[r.cat === "shows" ? "Shows" : f.t !== "p" ? "Movies" : dir.has("m" + r.it.tmdbId) ? "Directed" : "Acted"].push(r));
+  return Object.entries(G).filter(g => g[1].length).sort((a, b) => b[1].length - a[1].length);
+}
+function fwShow(id){ fwOpen = id; try{ history.pushState({ fw: 1 }, ""); }catch(e){} renderGoals(); scrollTo(0, 0); }
+window.addEventListener("popstate", e => { const h = e.state || {}; if(fwOpen && !(h.fw || h.mpg || h.spg || h.ppg || h.gpg || h.mpgLb)){ fwOpen = null; if(mode === "discover" && dsCat === "goals") renderGoals(); } });
+function pgExit(){   // every stacked title, person and Discover page closes in one tap
+  let k = 0; const step = () => { if(k++ < 40 && (mpgOpenId || spgOpenId || ppgOpenId || gpgOpenId || (mode === "discover" && dsStack.length))){ history.back(); setTimeout(step, 90); } }; step();
+}
+function fwFollowed(){ const v = ppgCur; return v && (S.goals || []).find(x => x.follow && x.follow.t === v.t && x.follow.id === v.id); }
+function fwDrop(){ const l = fwFollowed(); if(!l) return; S.goals = S.goals.filter(x => x !== l); if(fwOpen === l.id) fwOpen = null; goalSave(); toast(`Unfollowed ${l.name}`); ppgPaint(); }
 function fwPage(l){
   const f = l.follow, st = fwSync(l), n = st.rows.length, p = Math.round(st.pct);
   const yr = r => +((r.it.releaseDate && r.it.releaseDate.y) || 0), my = r => (r.done ? myS100(r.cat === "shows" ? r.it._my : r.it) : null);
   const rows = st.rows.slice().sort((a, b) => fwTs === "old" ? yr(a) - yr(b) : fwTs === "score" ? (my(b) || 0) - (my(a) || 0) : fwTs === "todo" ? a.done - b.done || yr(b) - yr(a) : yr(b) - yr(a));
-  const both = f.dir && f.dir.length && f.act && f.act.length;
-  return `<button class="btn small" onclick="fwOpen=null;renderGoals()">‹ Following</button>
+  return `<button class="btn small" onclick="history.back()">✕ Exit</button>
   <div style="position:relative;border-radius:20px;overflow:hidden;margin-top:10px">${fwPhoto(f, "position:absolute;inset:-20px;filter:blur(18px) brightness(.35)")}
-    <div style="position:relative;padding:16px;color:#fff"><div style="display:flex;gap:14px;align-items:center">${fwPhoto(f, "width:96px;height:128px;border-radius:14px;flex:none;border:2px solid #ffd98a")}
+    <div style="position:relative;padding:16px;color:#fff"><div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px">${[["Full page", `ppgOpen('${f.t}',${+f.id})`, "#ffffff26"], ["Unfollow", `fwUnfollow('${l.id}')`, "#a8403acc"]].map(b => `<button onclick="${b[1]}" style="border:0;border-radius:20px;padding:6px 14px;font-size:12px;color:#fff;background:${b[2]}">${b[0]}</button>`).join("")}</div><div style="display:flex;gap:14px;align-items:center">${fwPhoto(f, "width:96px;height:128px;border-radius:14px;flex:none;border:2px solid #ffd98a")}
       <div style="min-width:0"><div class="serif" style="font-size:24px;line-height:1.1">${esc(l.name)}</div><div style="font-size:12px;opacity:.7">${esc(f.dept || "")}</div><div class="serif" style="font-size:40px;color:#ffd98a">${p}%</div><div style="font-size:13px">${fwRank(n ? st.pct : 0)}</div></div></div>
       <div style="margin:14px 0 8px">${fwBar(st.pct, 10)}</div><div style="display:flex;justify-content:space-between;font-size:12px"><span><b>${st.done.length}</b> of ${n} finished</span><span>${st.left > 0 ? `<b>${fmtH(st.left / 60)}</b> left${st.days ? ` · ~${st.days} days` : ""}` : ""}</span></div></div></div>
-  ${both ? fwChips([["all","All work"],["dir","Behind camera"],["act","Acting"]], fwRole, "fwRole") : ""}${fwChips([["new","Newest"],["old","Oldest"],["todo","To watch"],["score","My score"]], fwTs, "fwTs")}
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px">${rows.map(r => { const s = my(r); return `<div onclick="ppTap('${r.cat === "shows" ? "tv" : "movie"}',${+r.it.tmdbId})" style="min-width:0">
+  ${fwChips([["new","Newest"],["old","Oldest"],["todo","To watch"],["score","My score"]], fwTs, "fwTs")}
+  ${fwGroups(f, rows).map(g => `<div style="display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:12px;opacity:.75"><b>${g[0]} · ${g[1].length}</b><i style="flex:1;height:1px;background:currentColor;opacity:.3"></i></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px">${g[1].map(r => { const s = my(r); return `<div onclick="ppTap('${r.cat === "shows" ? "tv" : "movie"}',${+r.it.tmdbId})" style="min-width:0">
     <div style="position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#26312b;border:2px solid ${r.done ? "#ffd98a" : "transparent"}"><div style="width:100%;height:100%;${r.done ? "" : "filter:grayscale(.8) brightness(.65)"}">${glPoster(r.cat, r.it).replace("<img ", '<img style="width:100%;height:100%;object-fit:cover" ')}</div>
     ${r.done ? `<b style="position:absolute;top:4px;right:4px;background:#ffd98a;color:#1a1006;border-radius:9px;padding:1px 7px;font-size:11px">${s != null ? s : "✓"}</b>` : ""}</div>
-    <div style="font-size:12px;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(r.it.name)}</div><div style="font-size:11px;opacity:.55">${yr(r) || ""}</div></div>`; }).join("")}</div>
+    <div style="font-size:12px;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(r.it.name)}</div><div style="font-size:11px;opacity:.55">${yr(r) || ""}</div></div>`; }).join("")}</div>`).join("")}
   ${n ? "" : `<div class="empty">You don't own any of their titles yet.</div>`}
-  <div class="btn-row" style="margin-top:18px">${f.added.length ? `<button class="btn small" onclick="fwClean('${l.id}')">Remove ${f.added.length} added by Follow</button>` : ""}<button class="btn small" onclick="ppgOpen('${f.t}',${+f.id})">Full page</button><button class="btn small danger" onclick="fwUnfollow('${l.id}')">Unfollow</button></div>`;
+  <div class="btn-row" style="margin-top:18px">${f.added.length ? `<button class="btn small" onclick="fwClean('${l.id}')">Remove ${f.added.length} added by Follow</button>` : ""}</div>`;
 }
 function fwClean(id){ const l = goalList(id), ids = new Set(l.follow.added);
   appConfirm({ title: "Remove from Library?", text: `${ids.size} unwatched movies that were added when you followed ${l.name}.` }, () => { S.library.movies = S.library.movies.filter(x => !(ids.has(x.id) && !(x.watched > 0))); l.follow.added = []; persist(); }); }
@@ -9723,7 +9735,7 @@ async function dsRuntime(id){
 async function dsRuntimes(list){ let i = 0; const w = async () => { while(i < list.length) await dsRuntime(list[i++].id); }; await Promise.all(Array.from({ length: 8 }, w)); }
 const dsIsX = m => (m.genre_ids || []).includes(99) || (dsRt[m.id] > 0 && dsRt[m.id] <= 40);   // documentary, or a short (40 minutes or less)
 function dsToggleX(){ dsShowX = !dsShowX; dsPaint(); }
-const dsBackBar = t => `<div class="ds-bar"><button class="gpg-pill" onclick="dsBack()">← Back</button><b class="serif">${esc(t)}</b></div>`;
+const dsBackBar = t => `<div class="ds-bar"><button class="gpg-pill" onclick="pgExit()">✕ Exit</button><b class="serif">${esc(t)}</b></div>`;
 function dsGridHtml(items, o){ return `<div class="ds-grid">${items.map(m => dsCard(m, Object.assign({ grid: true }, o || {}))).join("")}</div>`; }
 function dsAllHtml(bar){
   const a = dsAll; if(!a) return bar ? dsBackBar("Discover") : "";
@@ -10021,7 +10033,7 @@ function dgSerLoad(cid){
 function gpgSerOpen(cid){ const el = $("gpgPage"), n = dgSer[cid]; if(!n) return; gpgStack.push({ id: gpgOpenId, y: el.scrollTop, dlc: gpgDlc, over: gpgDlcOver, ser: null }); gpgSer = { id: cid, name: n.name }; try{ history.pushState({ gpg: 1 }, ""); }catch(e){} gpgLast = ""; gpgYTo = 0; gpgPaint(true); }
 function gpgSerHtml(){
   const c = dgSer[gpgSer.id], l = c && c.list ? dgSlots(c.list) : [];
-  return `<div class="gpg-in dg-ser"><div class="ds-bar"><button class="gpg-pill" onclick="gpgBack()">← Back</button><b class="serif">${esc(gpgSer.name || "Series")} · ${l.length}</b></div><div class="ds-grid">${l.map(x => dgCard(x.g)).join("")}</div></div>`;
+  return `<div class="gpg-in dg-ser"><div class="ds-bar"><button class="gpg-pill" onclick="pgExit()">✕ Exit</button><b class="serif">${esc(gpgSer.name || "Series")} · ${l.length}</b></div><div class="ds-grid">${l.map(x => dgCard(x.g)).join("")}</div></div>`;
 }
 function dgRelated(selfId, m){   // the game page: series, other versions, similar games
   if(!m) return "";
@@ -10399,7 +10411,7 @@ function ppCard(c, soon){
   return `<div class="ds-pm" onclick="ppTap('${c.mt}',${c.id})"><div class="ds-pi">${dsImgTag(TMDB_IMG + "w342" + c.poster_path)}<span class="ds-t">${esc(c.title)}</span>${mk}</div><b>${esc(c.title)}</b><i>${soon ? esc(dsDay(c.release_date)) : esc((c.release_date || "").slice(0, 4))}</i></div>`;
 }
 function ppgHtml(){
-  const v = ppgCur, S0 = v && ppMem[v.t + ":" + v.id], top = `<div class="pp-top"><button class="gpg-pill" onclick="ppgBackBtn()">← Back</button></div>`;
+  const v = ppgCur, S0 = v && ppMem[v.t + ":" + v.id], top = `<div class="pp-top"><button class="gpg-pill" onclick="pgExit()">✕ Exit</button></div>`;
   if(!S0 || S0.load) return `<div class="mpg-in pp-in">${top}<div class="pp-head"><div class="pp-ph sk"></div><div class="pp-hm"><div class="pp-skl"></div><div class="pp-skl s"></div></div></div></div>`;
   if(!S0.raw) return `<div class="mpg-in pp-in">${top}<div class="ds-msg" style="padding:24px 16px">${esc(S0.err || "Couldn't load this page.")} <button class="gpg-pill" onclick="ppRetry()">Retry</button></div></div>`;
   const r = S0.raw, M = ppModel(S0), per = v.t === "p";
@@ -10418,7 +10430,7 @@ function ppgHtml(){
   const linkHtml = `<div class="gpg-links pp-lk">${links.filter(x => x[1]).map(x => `<a class="gpg-link" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} <i>↗</i></a>`).join("")}</div>`;
   const checking = S0.pend > 0 || S0.run;
   const comp = `<div class="pp-comp"><div class="pp-ring">${glRing(M.pct, 76, "#58b774", 8)}</div><div class="pp-ct"><b>${M.seen} of ${M.total}</b><span>${M.total ? "titles seen" : checking ? "checking the titles…" : "nothing worth listing"}</span>${checking && M.total ? `<em>Checking ${S0.pend} more…</em>` : ""}</div></div>`;
-  const btn = M.total ? `<button class="btn brass pp-goal"${checking || ppBusy ? " disabled" : ""} onclick="ppGoals()">${ppBusy ? esc(ppBusy) : checking ? "Checking titles…" : "＋ Follow"}</button>` : "";
+  const btn = fwFollowed() ? `<button class="btn pp-goal" style="background:#a8403a;border-color:#a8403a;color:#fff" onclick="fwDrop()">Unfollow</button>` : M.total ? `<button class="btn brass pp-goal"${checking || ppBusy ? " disabled" : ""} onclick="ppGoals()">${ppBusy ? esc(ppBusy) : checking ? "Checking titles…" : "＋ Follow"}</button>` : "";
   const grp = M.groups.map(g => `<section class="pp-g"><div class="pp-gh"><b>${esc(g.t)}</b><em>${g.items.length}</em></div><div class="ds-grid">${g.items.map(c => ppCard(c)).join("")}</div></section>`).join("");
   const soon = M.soon.length ? `<section class="pp-g"><div class="pp-gh soon"><b>Upcoming</b><em>${M.soon.length}</em></div><div class="ds-grid">${M.soon.map(c => ppCard(c, true)).join("")}</div><div class="gpg-note mpg-dim" style="font-size:11px">Not counted in the percentage and not added to Goals.</div></section>` : "";
   const empty = !M.groups.length && !M.soon.length ? `<div class="ds-msg" style="padding:22px 16px">${checking ? "Checking vote counts…" : "No titles here pass the list rules."}</div>` : "";
@@ -10472,7 +10484,8 @@ function ppGoals(){
   if(l) return toast(`You already follow ${name}.`);
   l = { id: uid(), name, kind: "mixed", book: "library", items: [], createdAt: Date.now(), follow: { t: v.t, id: v.id, img: "", added: [] } };
   if(v.t !== "p") l.follow.c = list.map(fwKey);
-  S.goals.push(l); goalSave(); toast(`Following ${name}`);
+  const lg = S0.raw.logo_path || S0.raw.logo; if(v.t !== "p" && lg) l.follow.img = String(lg).startsWith("http") ? lg : TMDB_IMG + "w300" + lg;
+  S.goals.push(l); goalSave(); toast(`Following ${name}`); ppgPaint();
 }
 async function ppGoalsRun(name, list){
   const refs = []; let added = 0, skipped = 0, i = 0; const _t = window.toast; window.toast = () => {};
