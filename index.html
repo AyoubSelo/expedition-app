@@ -1775,7 +1775,7 @@ V3.8.2: finished hours = finEvents() (from yrData) everywhere; goals live only i
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.9.3"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.9.4"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -7000,7 +7000,7 @@ function gpgHtml(it, where){
     + (alts.length ? `<details class="gpg-det"><summary>Also known as · ${alts.length}</summary><div class="gpg-note">${alts.slice(0, 12).map(esc).join("<br>")}</div></details>` : "");
   const kvl = (k, a) => gpgKv(k, (a || []).map(esc).join(", "));
   const det = [["Developer", who("developer").length ? who("developer") : [it.developer].filter(Boolean)], ["Publisher", who("publisher").length ? who("publisher") : [it.publisher].filter(Boolean)], ["Porting", who("porting")], ["Supporting", who("supporting")]].map(r => kvl(r[0], r[1])).join("")
-    + gpgKv("First release", esc(rel)) + gpgKv("Type", esc(kind))
+    + `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${[...new Set(["developer", "publisher"].flatMap(k => who(k).length ? who(k) : String(it[k] || "").split(", ")).filter(Boolean))].map(n => `<button class="gpg-pill" data-n="${esc(n)}" onclick="gcByName(this.dataset.n)">${esc(n)} ›</button>`).join("")}</div>` + gpgKv("First release", esc(rel)) + gpgKv("Type", esc(kind))
     + [["Genres", genres.length ? genres : it.genres], ["Themes", nm(tags && tags.themes)], ["Game modes", nm(tags && tags.game_modes)], ["Perspective", nm(tags && tags.player_perspectives)], ["Platforms", nm(tags && tags.platforms)], ["Engine", nm(tags && tags.game_engines)], ["Multiplayer", multi], ["Age ratings", ages]].map(r => kvl(r[0], r[1])).join("") + more;
   // links
   const links = [];
@@ -9024,9 +9024,8 @@ function goalNormOrder(l){   // finished first, then the rest, each group keepin
 let fwTab = "p", fwOpen = null, fwSort = "prog", fwTs = "new", fwRole = "all", fwAsked = new Set();
 // v3.9.1 — a followed person or company is a shortcut: its list is whatever you own of their work. Following adds nothing to any book.
 const fwKey = c => (c.mt === "tv" ? "t" : "m") + c.id;
-function fwRefs(ids){ return (ids || []).map(k => { const n = k.slice(1); if(k[0] === "t") return goalFind("shows", "t" + n) ? { cat: "shows", id: "t" + n } : null; const o = mpgOwn(+n); return o ? { cat: "movies", id: o.it.id } : null; }).filter(Boolean); }
+function fwRefs(ids){ return (ids || []).map(k => { const n = k.slice(1); if(k[0] === "g"){ const g = fwGames().find(x => String(x.igdbId) === n); return g ? { cat: "games", id: g.id } : null; } if(k[0] === "t") return goalFind("shows", "t" + n) ? { cat: "shows", id: "t" + n } : null; const o = mpgOwn(+n); return o ? { cat: "movies", id: o.it.id } : null; }).filter(Boolean); }
 async function fwFill(l){   // credits and photo of a person, fetched once per app start so new work shows up
-  if(l.follow.t === "m" || l.follow.t === "g") return fwFillSeries(l);
   if(l.follow.t !== "p"){ const c = await MediaDB.providers.tmdb.api((l.follow.t === "n" ? "/network/" : "/company/") + l.follow.id).catch(() => null); if(c && c.logo_path){ l.follow.img = TMDB_IMG + "w300" + c.logo_path; goalSave(); if(dsCat === "goals") renderGoals(); } return; }
   const raw = await ppFetchPerson(l.follow.id).catch(() => null); if(!raw) return;
   const L = ppPersonLists(raw), f = l.follow;
@@ -9036,61 +9035,29 @@ async function fwFill(l){   // credits and photo of a person, fetched once per a
 function fwSync(l){
   const f = l.follow;
   if(!f.added){ f.added = l.items.filter(r => { const w = goalFind(r.cat, r.id); return r.cat === "movies" && w && w.where === "library" && !(w.it.watched > 0) && w.it.addedAt > l.createdAt - 12e5 && w.it.addedAt <= l.createdAt + 6e4; }).map(r => r.id); }   // what the v3.9.0 Follow put in the Library
-  if((f.t === "p" || f.t === "m" || f.t === "g" || !f.img) && !fwAsked.has(l.id) && (f.t === "g" || MediaDB.providers.tmdb.key())){ fwAsked.add(l.id); fwFill(l); }
+  if((f.t === "p" || (!f.img && f.t !== "k")) && !fwAsked.has(l.id) && (MediaDB.providers.tmdb.key())){ fwAsked.add(l.id); fwFill(l); }
   if(f.dir) l.items = fwRefs([...new Set(f.dir.concat(f.act))]);
   else if(f.c) l.items = fwRefs(f.c);
-  return f.t === "m" || f.t === "g" ? fwSeries(l) : goalStats(l);
+  return goalStats(l);
 }
 const fwCover = r => r.it ? glPoster(r.cat, r.it).replace("<img ", '<img style="width:100%;height:100%;object-fit:cover" ') : r.p ? `<img alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover" src="${esc(r.p)}">` : "";
 const fwGames = () => [].concat(S.games || [], S.library.games || [], (S.vault && S.vault.games) || []);
-function fwSeries(l){   // every released title of the series; the ones you own carry your copy
-  const f = l.follow, game = f.t === "g";
-  const rows = (f.all || []).map(a => { let ref = null;
-    if(game){ const g = fwGames().find(x => +x.igdbId === a.id); if(g) ref = { cat: "games", id: g.id }; } else ref = fwRefs(["m" + a.id])[0];
-    const own = ref && goalStats({ ...l, items: [ref] }).rows[0];
-    return own || { cat: game ? "games" : "movies", it: null, done: false, tid: a.id, n: a.n, p: a.p, y: a.y }; });
-  const done = rows.filter(r => r.done), todo = rows.filter(r => !r.done);
-  return { rows, done, todo, pct: rows.length ? done.length / rows.length * 100 : 0, left: 0, days: 0 };
-}
-async function fwFillSeries(l){
-  const f = l.follow, today = new Date().toISOString().slice(0, 10);
-  if(f.t === "m"){ const c = await MediaDB.providers.tmdb.api("/collection/" + f.id).catch(() => null); if(!c) return;
-    f.all = (c.parts || []).filter(x => x.release_date && x.release_date <= today).sort((a, b) => a.release_date.localeCompare(b.release_date)).map(x => ({ id: x.id, n: x.title, y: +x.release_date.slice(0, 4), p: x.poster_path ? TMDB_IMG + "w342" + x.poster_path : "" })); }
-  else{ const G = await igdbApi("games", `fields name,first_release_date,cover.image_id,platforms,game_type; where collections = (${+f.id}) & game_type = (0,4,8,9,10) & version_parent = null; limit 200;`).catch(() => null); if(!G) return;
-    f.all = G.filter(g => g.first_release_date && g.first_release_date * 1000 <= Date.now() && (!g.platforms || g.platforms.some(x => DG_MAIN.has(x)))).sort((a, b) => a.first_release_date - b.first_release_date).map(g => ({ id: g.id, n: g.name, y: new Date(g.first_release_date * 1000).getFullYear(), p: g.cover ? igdbImg(g.cover.image_id, "cover_big") : "" })); }
-  goalSave(); if(dsCat === "goals") renderGoals();
-}
-async function fwScan(){   // v3.9.3 — once: follow every series you already own a title of (nothing is added to your books)
-  const DONE = "expedition-fwseries"; if(localStorage.getItem(DONE)) return;
-  let failed = false;
-  const add = (t, id, name) => { S.goals = S.goals || []; if(!id || !name || S.goals.some(x => x.follow && x.follow.t === t && x.follow.id === id)) return; S.goals.push({ id: uid(), name, kind: "mixed", book: "library", items: [], createdAt: Date.now(), follow: { t, id, img: "", added: [] } }); };
-  const G = fwGames(); G.forEach(g => { if(g.series) add("g", g.series.id, g.series.name); });
-  const ids = G.filter(g => !g.series && +g.igdbId).map(g => +g.igdbId);
-  for(let i = 0; i < ids.length; i += 200){ try{ (await igdbApi("games", `fields collections.name; where id = (${ids.slice(i, i + 200)}); limit 200;`)).forEach(g => { const c = g.collections && g.collections[0]; if(c) add("g", c.id, c.name); }); }catch(e){ failed = true; } }
-  if(MediaDB.providers.tmdb.key()){
-    const M = [...new Set([].concat(S.movies || [], S.library.movies || [], (S.vault && S.vault.movies) || []).map(m => +m.tmdbId).filter(Boolean))];
-    for(let i = 0; i < M.length; i += 4) await Promise.all(M.slice(i, i + 4).map(async id => { try{ const c = (await MediaDB.providers.tmdb.api("/movie/" + id)).belongs_to_collection; if(c) add("m", c.id, c.name.replace(/ Collection$/, "")); }catch(e){ failed = true; } }));
-  } else failed = true;
-  goalSave(); if(!failed) localStorage.setItem(DONE, "1"); if(mode === "discover" && dsCat === "goals") renderGoals();
-}
-setTimeout(() => fwScan().catch(() => {}), 6000);
 const fwPhoto = (f, css) => `<div style="${css};background:${f.t === "p" ? "#26312b" : "#fff"} center/${f.t === "p" ? "cover" : "80% auto"} no-repeat;background-image:${f.img ? `url('${esc(f.img)}')` : "none"}"></div>`;
 const fwBar = (p, h) => `<div style="height:${h}px;border-radius:9px;background:#ffffff26;overflow:hidden"><div style="height:100%;width:${p}%;background:linear-gradient(90deg,#b8863b,#ffd98a)"></div></div>`;
 const fwRank = p => p >= 100 ? "Completed" : p >= 75 ? "Almost there" : p >= 40 ? "Well on the way" : p > 0 ? "Started" : "Not started";
 const fwChips = (list, cur, v) => `<div style="display:flex;gap:6px;overflow-x:auto;margin:12px 0">${list.map(x => `<button class="btn small${cur === x[0] ? " brass" : ""}" style="flex:1;white-space:nowrap" onclick="${v}='${x[0]}';renderGoals()">${x[1]}</button>`).join("")}</div>`;
 function renderGoals(){
-  const all = S.goals || [], of = t => all.filter(l => t === "old" ? !l.follow : l.follow && ({ p: "p", m: "s", g: "s" }[l.follow.t] || "c") === t);
+  localStorage.removeItem("expedition-fwseries");
+  if((S.goals || []).some(fwIsSeries)){ S.goals = S.goals.filter(l => !fwIsSeries(l)); goalSave(); }   // v3.9.4 — the v3.9.3 series are removed
+  const all = S.goals || [], of = t => all.filter(l => t === "old" ? !l.follow : l.follow && (l.follow.t === "p" ? "p" : "c") === t);
   const open = fwOpen && goalList(fwOpen); if(open && open.follow){ $("app").innerHTML = fwPage(open); return; }
-  const tabs = [["p","People"],["c","Companies"],["s","Series"]].concat(of("old").length ? [["old","Old lists"]] : []);
+  const tabs = [["p","People"],["c","Companies"]].concat(of("old").length ? [["old","Old lists"]] : []);
   if(!tabs.some(x => x[0] === fwTab)) fwTab = "p";
   let h = fwChips(tabs.map(x => [x[0], `${x[1]} ${of(x[0]).length}`]), fwTab, "fwTab");
   const L = of(fwTab);
   if(!L.length) h += `<div class="empty"><span class="serif">Nothing followed yet</span>Open a person or company page and tap Follow.</div>`;
   else if(fwTab === "old") h += L.map(goalCard).join("");
-  else if(fwTab === "s") h += L.map(l => ({ l, st: fwSync(l) })).sort((a, b) => (fwSort === "name" ? 0 : b.st.pct - a.st.pct) || a.l.name.localeCompare(b.l.name)).map(({ l, st }) => `<div onclick="fwShow('${l.id}')" style="border:2px solid ${st.rows.length && !st.todo.length ? "#ffd98a" : "#ffffff1f"};border-radius:14px;padding:10px;margin-bottom:10px">
-    <div style="display:flex;justify-content:space-between;gap:8px"><b class="serif">${esc(l.name)}</b><span style="font-size:12px;white-space:nowrap">${l.follow.t === "g" ? "Games" : "Movies"} · ${st.done.length}/${st.rows.length}</span></div>
-    <div style="display:flex;gap:4px;margin:8px 0">${st.rows.slice(0, 7).map(r => `<div style="width:13%;aspect-ratio:2/3;border-radius:5px;overflow:hidden;background:#26312b;${r.done ? "" : "filter:grayscale(1) brightness(.5)"}">${fwCover(r)}</div>`).join("")}</div>${fwBar(st.pct, 4)}</div>`).join("");
-  else{
+    else{
     const R = L.map(l => ({ l, st: fwSync(l) })), key = { prog: x => -x.st.pct, close: x => x.st.todo.length || 1e9, name: () => 0, new: x => -x.l.createdAt }[fwSort];
     R.sort((a, b) => key(a) - key(b) || a.l.name.localeCompare(b.l.name));
     h += fwChips([["prog","Progress"],["close","Closest"],["name","Name"],["new","Newest"]], fwSort, "fwSort") + `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${R.map(({ l, st }) => { const full = st.rows.length && !st.todo.length;
@@ -9101,10 +9068,11 @@ function renderGoals(){
   $("app").innerHTML = h;
 }
 function fwGroups(f, rows){   // biggest group first, empty ones left out
-  const dir = new Set(f.dir || []), G = { Acted: [], Directed: [], Movies: [], Shows: [] };
-  rows.forEach(r => G[f.t === "g" ? "Movies" : r.cat === "shows" ? "Shows" : f.t !== "p" ? "Movies" : dir.has("m" + r.it.tmdbId) ? "Directed" : "Acted"].push(r));
+  const dir = new Set(f.dir || []), G = { Acted: [], Directed: [], Games: [], Movies: [], Shows: [] };
+  rows.forEach(r => G[r.cat === "games" ? "Games" : r.cat === "shows" ? "Shows" : f.t !== "p" ? "Movies" : dir.has("m" + r.it.tmdbId) ? "Directed" : "Acted"].push(r));
   return Object.entries(G).filter(g => g[1].length).sort((a, b) => b[1].length - a[1].length);
 }
+const fwIsSeries = l => l.follow && (l.follow.t === "m" || l.follow.t === "g");
 function fwShow(id){ fwOpen = id; try{ history.pushState({ fw: 1 }, ""); }catch(e){} renderGoals(); scrollTo(0, 0); }
 window.addEventListener("popstate", e => { const h = e.state || {}; if(fwOpen && !(h.fw || h.mpg || h.spg || h.ppg || h.gpg || h.mpgLb)){ fwOpen = null; if(mode === "discover" && dsCat === "goals") renderGoals(); } });
 function pgExit(){   // every stacked title, person and Discover page closes in one tap
@@ -9121,7 +9089,7 @@ function fwPage(l){
       <div style="min-width:0"><div class="serif" style="font-size:24px;line-height:1.1">${esc(l.name)}</div><div style="font-size:12px;opacity:.7">${esc(f.dept || "")}</div><div class="serif" style="font-size:40px;color:#ffd98a">${p}%</div><div style="font-size:13px">${fwRank(n ? st.pct : 0)}</div></div></div>
       <div style="margin:14px 0 8px">${fwBar(st.pct, 10)}</div><div style="display:flex;justify-content:space-between;font-size:12px"><span><b>${st.done.length}</b> of ${n} finished</span><span>${st.left > 0 ? `<b>${fmtH(st.left / 60)}</b> left${st.days ? ` · ~${st.days} days` : ""}` : ""}</span></div></div></div>
   ${fwChips([["new","Newest"],["old","Oldest"],["todo","To watch"],["score","My score"]], fwTs, "fwTs")}
-  ${fwGroups(f, rows).map(g => `<div style="display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:12px;opacity:.75"><b>${f.t === "g" ? "Games" : g[0]} · ${g[1].length}</b><i style="flex:1;height:1px;background:currentColor;opacity:.3"></i></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px">${g[1].map(r => { const s = my(r); return `<div onclick="${!r.it && r.cat === "games" ? `dgOpen(${r.tid})` : `ppTap('${r.cat === "shows" ? "tv" : "movie"}',${r.it ? +r.it.tmdbId : r.tid})`}" style="min-width:0">
+  ${fwGroups(f, rows).map(g => `<div style="display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:12px;opacity:.75"><b>${g[0]} · ${g[1].length}</b><i style="flex:1;height:1px;background:currentColor;opacity:.3"></i></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px">${g[1].map(r => { const s = my(r); return `<div onclick="${r.cat === "games" ? `gpgOpen('${r.it.id}')` : `ppTap('${r.cat === "shows" ? "tv" : "movie"}',${r.it ? +r.it.tmdbId : r.tid})`}" style="min-width:0">
     <div style="position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#26312b;border:2px solid ${r.done ? "#ffd98a" : "transparent"}"><div style="width:100%;height:100%;${r.done ? "" : "filter:grayscale(.8) brightness(.65)"}">${fwCover(r)}</div>
     ${r.done ? `<b style="position:absolute;top:4px;right:4px;background:#ffd98a;color:#1a1006;border-radius:9px;padding:1px 7px;font-size:11px">${s != null ? s : "✓"}</b>` : ""}</div>
     <div style="font-size:12px;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(r.it ? r.it.name : r.n)}</div><div style="font-size:11px;opacity:.55">${yr(r) || ""}${r.it ? "" : " · not added"}</div></div>`; }).join("")}</div>`).join("")}
@@ -10081,10 +10049,20 @@ function gpgSerHtml(){
   const c = dgSer[gpgSer.id], l = c && c.list ? dgSlots(c.list) : [];
   return `<div class="gpg-in dg-ser"><div class="ds-bar"><button class="gpg-pill" onclick="pgExit()">✕ Exit</button><b class="serif">${esc(gpgSer.name || "Series")} · ${l.length}</b></div><div class="ds-grid">${l.map(x => dgCard(x.g)).join("")}</div></div>`;
 }
+const gmOld = new Set(); let gmOldKey = "";
+async function gmOldLoad(){   // v3.9.4 — older versions of games you played
+  const ids = fwGames().filter(g => +g.igdbId && (g.finished || g.played > 0)).map(g => +g.igdbId), key = ids.join(); if(!ids.length || key === gmOldKey) return;
+  const F = ["remakes", "remasters", "ports", "expanded_games"], found = new Set();
+  try{ for(let i = 0; i < ids.length; i += 200){
+    const G = await igdbApi("games", `fields first_release_date,version_parent,game_type.type,parent_game,${F.map(f => "parent_game." + f + ".first_release_date").join()}; where id = (${ids.slice(i, i + 200)}); limit 200;`);
+    G.forEach(g => { if(g.version_parent) found.add(g.version_parent); const p = g.parent_game; if(!p || !/remake|remaster|port|expanded/i.test((g.game_type && g.game_type.type) || "")) return; found.add(p.id); F.forEach(f => (p[f] || []).forEach(x => { if(x.id !== g.id && x.first_release_date < g.first_release_date) found.add(x.id); })); });
+  } gmOld.clear(); found.forEach(x => gmOld.add(x)); gmOldKey = key; }catch(e){}
+}
+setTimeout(gmOldLoad, 5000);
 function dgRelated(selfId, m){   // the game page: series, other versions, similar games
   if(!m) return "";
   const sec = (title, list, byDate) => {
-    const seen = new Set([+selfId]), l = list.filter(g => g && g.cover && !g.version_parent && !seen.has(g.id) && seen.add(g.id));
+    const seen = new Set([+selfId]), l = list.filter(g => g && (title === "Versions" || !gmOld.has(g.id)) && g.cover && !g.version_parent && !seen.has(g.id) && seen.add(g.id));
     if(byDate) l.sort((a, b) => (a.first_release_date || 9e12) - (b.first_release_date || 9e12));
     return l.length ? gpgSec(`${title} · ${l.length}`, gpgStripW(l.map(g => dgCard(g)).join(""))) : "";
   };
@@ -10095,7 +10073,7 @@ function dgRelated(selfId, m){   // the game page: series, other versions, simil
   if(col){
     const c = dgSerLoad(col.id); c.name = col.name;
     if(c.list){
-      const l = dgNotable(dgSlots(c.list)).filter(x => !x.all.some(g => g.id === +selfId));
+      const l = dgNotable(dgSlots(c.list)).filter(x => !x.all.some(g => g.id === +selfId) && !gmOld.has(x.g.id));
       series = `<section class="gpg-sec"><button class="dg-serh" onclick="gpgSerOpen(${+col.id})">${gpgLab(esc(col.name || "Series"))}<span>All games ›</span></button>${gpgStripW(l.map(x => dgCard(x.g)).join(""))}</section>`;
     }
   }
@@ -10144,13 +10122,13 @@ function dgRow(title, list, wide, sub){
 function dgHtml(){
   if(!igdbBase()) return `<div class="ds-msg">Add your IGDB worker address in Settings → API keys.</div>`;
   if(dsQ.length >= 2 || dgRes || dgBusy) return `<div class="ds-bar"><button class="gpg-pill" onclick="dgClear()">← Back</button></div>` + (dgBusy ? `<div class="ds-msg">Searching…</div>` : dgRes && dgRes.length ? `<div class="ds-grid">${dgRes.map(g => dgCard(g)).join("")}</div>` : `<div class="ds-msg">Nothing found.</div>`);
-  const hide = l => l && (dsOpt.hide ? l.filter(g => !dgOwnedG(g.id)) : l).slice(0, 30);
+  const hide = l => l && (dsOpt.hide ? l.filter(g => !dgOwnedG(g.id)) : l).filter(g => !gmOld.has(g.id)).slice(0, 30);
   return `<div class="dg-tg"><button class="btn small${dgPc ? " brass" : ""}" onclick="dgPcToggle()">${dgPc ? "✓ " : ""}PC only</button><button class="btn small${dsOpt.hide ? " brass" : ""}" onclick="dsOpt.hide=!dsOpt.hide;dsSv(DS_OPT_KEY,dsOpt);dsPaint()">${dsOpt.hide ? "✓ " : ""}Hide owned</button></div>`
     + dgRow("New releases", hide(dgD.new))
-    + (dgD.ser ? dgRow("Missing from your series", dgD.ser.filter(g => !dgOwnedG(g.id)).slice(0, 30)) : "")
+    + (dgD.ser ? dgRow("Missing from your series", dgD.ser.filter(g => !dgOwnedG(g.id) && !gmOld.has(g.id)).slice(0, 30)) : "")
     + dgRow("Coming soon", hide(dgD.soon), true)
     + (dgBec ? dgRow("Because you liked", hide(dgD.bec), false, dgBec) : "")
-    + dgRow("All-time greats", hide(dgD.top)) + dgRow("Hidden gems", hide(dgD.gem));
+    + dgRow("All-time greats", hide(dgD.top));
 }
 function dgPcToggle(){ dgPc = !dgPc; dsSv("expedition-dg-pc", dgPc); Object.keys(dgD).forEach(k => delete dgD[k]); dsPaint(); dgLoad(); }
 function dgClear(){ dgSeq++; dgRes = null; dgBusy = false; dgF = Object.assign({}, DG_F0); dsQ = ""; const i = $("dsQ"); if(i) i.value = ""; dsPaint(); }
@@ -10306,14 +10284,14 @@ const PP_ROLE = { Acting: "Actor", Directing: "Director", Writing: "Writer", Pro
 
 /* ---- opening, closing ---- */
 function ppgOpen(t, id){
-  id = +id; if(!id || !(t === "p" || t === "c" || t === "n")) return;
-  if(!MediaDB.providers.tmdb.key()) return toast("Add your TMDB key in Settings first.");
+  id = +id; if(!id || !(t === "p" || t === "c" || t === "n" || t === "k")) return;
+  if(t !== "k" && !MediaDB.providers.tmdb.key()) return toast("Add your TMDB key in Settings first.");
   let el = $("ppgPage"); if(!el){ el = document.createElement("div"); el.id = "ppgPage"; el.className = "mpg ppg"; document.body.appendChild(el); }
   if(!ppgCur) ppgStack = []; else ppgStack.push({ cur: ppgCur, y: el.scrollTop });
   ppgCur = { t, id }; ppgOpenId = t + ":" + id; ppgLast = ""; ppgYTo = 0;
   el.classList.add("show"); el.scrollTop = 0; document.body.classList.add("gpg-lock");
   try{ history.pushState({ ppg: 1 }, ""); pgPush("p"); }catch(e){}
-  ppgPaint(true); ppLoad(ppgCur);
+  ppgPaint(true); if(t === "k") gcLoad(id); else ppLoad(ppgCur);
 }
 function ppgPop(){ const p = ppgStack.pop(); if(!p) return ppgCloseNow(); ppgCur = p.cur; ppgOpenId = p.cur.t + ":" + p.cur.id; ppgLast = ""; ppgYTo = p.y; ppgPaint(true); ppLoad(ppgCur); }
 function ppgStepBack(){ if(ppgStack.length) ppgPop(); else ppgCloseNow(); }
@@ -10456,8 +10434,37 @@ function ppCard(c, soon){
   const mk = c.mt === "tv" ? ppShowMarkHtml(c.id) : dsMarkHtml(c.id);
   return `<div class="ds-pm" onclick="ppTap('${c.mt}',${c.id})"><div class="ds-pi">${dsImgTag(TMDB_IMG + "w342" + c.poster_path)}<span class="ds-t">${esc(c.title)}</span>${mk}</div><b>${esc(c.title)}</b><i>${soon ? esc(dsDay(c.release_date)) : esc((c.release_date || "").slice(0, 4))}</i></div>`;
 }
+async function gcByName(name){
+  try{ const [c] = await igdbApi("companies", `fields name; where name = "${String(name).replace(/["\\]/g, "")}"; limit 1;`); if(c) ppgOpen("k", c.id); else toast("Company not found."); }catch(e){ toast("Couldn't reach IGDB."); }
+}
+async function gcLoad(id){
+  const key = "k:" + id; if(ppMem[key] && ppMem[key].games) return ppgPaint();
+  try{
+    const [c] = await igdbApi("companies", `fields name,description,logo.image_id; where id = ${id};`);
+    const G = await igdbApi("games", `fields name,first_release_date,cover.image_id,platforms,game_type.type,version_parent,parent_game,total_rating_count,involved_companies.company,involved_companies.developer,involved_companies.publisher; where involved_companies.company = ${id} & game_type = (0,4,8,9,10) & version_parent = null & first_release_date != null; limit 500;`);
+    await gmOldLoad();
+    const mine = G.filter(g => g.first_release_date * 1000 <= Date.now() && (g.involved_companies || []).some(x => x.company === id && (x.developer || x.publisher)) && (!g.platforms || g.platforms.some(x => DG_MAIN.has(x))) && (dgOwnedG(g.id) || !gmOld.has(g.id)));
+    ppMem[key] = { raw: c, games: dgGroups(mine).map(x => dgPickVer(x).g).sort((a, b) => b.first_release_date - a.first_release_date) };
+  }catch(e){ ppMem[key] = { err: "Couldn't load this company." }; }
+  ppgPaint();
+}
+function gcHtml(S0, top){
+  if(!S0 || !S0.raw) return `<div class="mpg-in pp-in">${top}<div class="ds-msg" style="padding:24px 16px">${esc((S0 && S0.err) || "Loading…")}</div></div>`;
+  const r = S0.raw, G = S0.games, seen = G.filter(g => { const o = dgOwnedG(g._own || g.id); return o && o.finished; }).length;
+  return `<div class="mpg-in pp-in">${top}<div class="pp-head"><div class="pp-logo">${r.logo ? `<img alt="" src="${esc(igdbImg(r.logo.image_id, "logo_med"))}">` : `<span>${esc(ppInit(r.name))}</span>`}</div><div class="pp-hm"><h1>${esc(r.name)}</h1><div class="pp-role">Game company</div></div></div>
+    ${r.description ? `<div class="pp-bio"><div class="mpg-descw" id="ppDescW"><div class="mpg-desc" id="ppDesc" onscroll="ppDescFlag()"><p>${esc(r.description)}</p></div></div></div>` : ""}
+    <div class="pp-comp"><div class="pp-ring">${glRing(G.length ? seen / G.length * 100 : 0, 76, "#58b774", 8)}</div><div class="pp-ct"><b>${seen} of ${G.length}</b><span>games finished</span></div></div>
+    ${fwFollowed() ? `<button class="btn pp-goal" style="background:#a8403a;border-color:#a8403a;color:#fff" onclick="fwDrop()">Unfollow</button>` : `<button class="btn brass pp-goal" onclick="gcFollow()">＋ Follow</button>`}
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px">${G.map(g => dgCard(g)).join("")}</div></div>`;
+}
+function gcFollow(){
+  const v = ppgCur, S0 = ppMem["k:" + v.id], r = S0.raw; if(S0.games.length > 100) return toast(`${S0.games.length} games: companies over 100 can't be followed yet.`);
+  S.goals = S.goals || []; S.goals.push({ id: uid(), name: r.name, kind: "mixed", book: "library", items: [], createdAt: Date.now(), follow: { t: "k", id: v.id, added: [], img: r.logo ? igdbImg(r.logo.image_id, "logo_med") : "", c: S0.games.flatMap(g => [...new Set([g.id, g._own].filter(Boolean))]).map(i => "g" + i) } });
+  goalSave(); toast(`Following ${r.name}`); ppgPaint();
+}
 function ppgHtml(){
   const v = ppgCur, S0 = v && ppMem[v.t + ":" + v.id], top = `<div class="pp-top"><button class="gpg-pill" onclick="pgExit()">✕ Exit</button></div>`;
+  if(v && v.t === "k") return gcHtml(S0, top);
   if(!S0 || S0.load) return `<div class="mpg-in pp-in">${top}<div class="pp-head"><div class="pp-ph sk"></div><div class="pp-hm"><div class="pp-skl"></div><div class="pp-skl s"></div></div></div></div>`;
   if(!S0.raw) return `<div class="mpg-in pp-in">${top}<div class="ds-msg" style="padding:24px 16px">${esc(S0.err || "Couldn't load this page.")} <button class="gpg-pill" onclick="ppRetry()">Retry</button></div></div>`;
   const r = S0.raw, M = ppModel(S0), per = v.t === "p";
