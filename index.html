@@ -1775,7 +1775,7 @@ V3.8.2: finished hours = finEvents() (from yrData) everywhere; goals live only i
 // §CORE — constants, categories, icons, tiny helpers (uid, esc, fmt)
 const KEY = "expedition-log-v1";
 const VER_KEY = "expedition-written-by"; // v2.4.3 — which app version last saved the data on this device
-const APP_VERSION = "3.9.2"; // single source of truth for the version tag in the header
+const APP_VERSION = "3.9.3"; // single source of truth for the version tag in the header
 // line-icons for Series (replacing the emoji so they match the rest)
 const CAT = {
   overview:{color:"#d9a256", text:"#1a1006", label:"Stats"},
@@ -9026,6 +9026,7 @@ let fwTab = "p", fwOpen = null, fwSort = "prog", fwTs = "new", fwRole = "all", f
 const fwKey = c => (c.mt === "tv" ? "t" : "m") + c.id;
 function fwRefs(ids){ return (ids || []).map(k => { const n = k.slice(1); if(k[0] === "t") return goalFind("shows", "t" + n) ? { cat: "shows", id: "t" + n } : null; const o = mpgOwn(+n); return o ? { cat: "movies", id: o.it.id } : null; }).filter(Boolean); }
 async function fwFill(l){   // credits and photo of a person, fetched once per app start so new work shows up
+  if(l.follow.t === "m" || l.follow.t === "g") return fwFillSeries(l);
   if(l.follow.t !== "p"){ const c = await MediaDB.providers.tmdb.api((l.follow.t === "n" ? "/network/" : "/company/") + l.follow.id).catch(() => null); if(c && c.logo_path){ l.follow.img = TMDB_IMG + "w300" + c.logo_path; goalSave(); if(dsCat === "goals") renderGoals(); } return; }
   const raw = await ppFetchPerson(l.follow.id).catch(() => null); if(!raw) return;
   const L = ppPersonLists(raw), f = l.follow;
@@ -9035,37 +9036,73 @@ async function fwFill(l){   // credits and photo of a person, fetched once per a
 function fwSync(l){
   const f = l.follow;
   if(!f.added){ f.added = l.items.filter(r => { const w = goalFind(r.cat, r.id); return r.cat === "movies" && w && w.where === "library" && !(w.it.watched > 0) && w.it.addedAt > l.createdAt - 12e5 && w.it.addedAt <= l.createdAt + 6e4; }).map(r => r.id); }   // what the v3.9.0 Follow put in the Library
-  if((f.t === "p" || !f.img) && !fwAsked.has(l.id) && MediaDB.providers.tmdb.key()){ fwAsked.add(l.id); fwFill(l); }
+  if((f.t === "p" || f.t === "m" || f.t === "g" || !f.img) && !fwAsked.has(l.id) && (f.t === "g" || MediaDB.providers.tmdb.key())){ fwAsked.add(l.id); fwFill(l); }
   if(f.dir) l.items = fwRefs([...new Set(f.dir.concat(f.act))]);
   else if(f.c) l.items = fwRefs(f.c);
-  return goalStats(l);
+  return f.t === "m" || f.t === "g" ? fwSeries(l) : goalStats(l);
 }
-const fwPhoto = (f, css) => `<div style="${css};background:${f.t === "p" ? "#26312b" : "#dfe5df"} center/${f.t === "p" ? "cover" : "80% auto"} no-repeat;background-image:${f.img ? `url('${esc(f.img)}')` : "none"}"></div>`;
+const fwCover = r => r.it ? glPoster(r.cat, r.it).replace("<img ", '<img style="width:100%;height:100%;object-fit:cover" ') : r.p ? `<img alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover" src="${esc(r.p)}">` : "";
+const fwGames = () => [].concat(S.games || [], S.library.games || [], (S.vault && S.vault.games) || []);
+function fwSeries(l){   // every released title of the series; the ones you own carry your copy
+  const f = l.follow, game = f.t === "g";
+  const rows = (f.all || []).map(a => { let ref = null;
+    if(game){ const g = fwGames().find(x => +x.igdbId === a.id); if(g) ref = { cat: "games", id: g.id }; } else ref = fwRefs(["m" + a.id])[0];
+    const own = ref && goalStats({ ...l, items: [ref] }).rows[0];
+    return own || { cat: game ? "games" : "movies", it: null, done: false, tid: a.id, n: a.n, p: a.p, y: a.y }; });
+  const done = rows.filter(r => r.done), todo = rows.filter(r => !r.done);
+  return { rows, done, todo, pct: rows.length ? done.length / rows.length * 100 : 0, left: 0, days: 0 };
+}
+async function fwFillSeries(l){
+  const f = l.follow, today = new Date().toISOString().slice(0, 10);
+  if(f.t === "m"){ const c = await MediaDB.providers.tmdb.api("/collection/" + f.id).catch(() => null); if(!c) return;
+    f.all = (c.parts || []).filter(x => x.release_date && x.release_date <= today).sort((a, b) => a.release_date.localeCompare(b.release_date)).map(x => ({ id: x.id, n: x.title, y: +x.release_date.slice(0, 4), p: x.poster_path ? TMDB_IMG + "w342" + x.poster_path : "" })); }
+  else{ const G = await igdbApi("games", `fields name,first_release_date,cover.image_id,platforms,game_type; where collections = (${+f.id}) & game_type = (0,4,8,9,10) & version_parent = null; limit 200;`).catch(() => null); if(!G) return;
+    f.all = G.filter(g => g.first_release_date && g.first_release_date * 1000 <= Date.now() && (!g.platforms || g.platforms.some(x => DG_MAIN.has(x)))).sort((a, b) => a.first_release_date - b.first_release_date).map(g => ({ id: g.id, n: g.name, y: new Date(g.first_release_date * 1000).getFullYear(), p: g.cover ? igdbImg(g.cover.image_id, "cover_big") : "" })); }
+  goalSave(); if(dsCat === "goals") renderGoals();
+}
+async function fwScan(){   // v3.9.3 — once: follow every series you already own a title of (nothing is added to your books)
+  const DONE = "expedition-fwseries"; if(localStorage.getItem(DONE)) return;
+  let failed = false;
+  const add = (t, id, name) => { S.goals = S.goals || []; if(!id || !name || S.goals.some(x => x.follow && x.follow.t === t && x.follow.id === id)) return; S.goals.push({ id: uid(), name, kind: "mixed", book: "library", items: [], createdAt: Date.now(), follow: { t, id, img: "", added: [] } }); };
+  const G = fwGames(); G.forEach(g => { if(g.series) add("g", g.series.id, g.series.name); });
+  const ids = G.filter(g => !g.series && +g.igdbId).map(g => +g.igdbId);
+  for(let i = 0; i < ids.length; i += 200){ try{ (await igdbApi("games", `fields collections.name; where id = (${ids.slice(i, i + 200)}); limit 200;`)).forEach(g => { const c = g.collections && g.collections[0]; if(c) add("g", c.id, c.name); }); }catch(e){ failed = true; } }
+  if(MediaDB.providers.tmdb.key()){
+    const M = [...new Set([].concat(S.movies || [], S.library.movies || [], (S.vault && S.vault.movies) || []).map(m => +m.tmdbId).filter(Boolean))];
+    for(let i = 0; i < M.length; i += 4) await Promise.all(M.slice(i, i + 4).map(async id => { try{ const c = (await MediaDB.providers.tmdb.api("/movie/" + id)).belongs_to_collection; if(c) add("m", c.id, c.name.replace(/ Collection$/, "")); }catch(e){ failed = true; } }));
+  } else failed = true;
+  goalSave(); if(!failed) localStorage.setItem(DONE, "1"); if(mode === "discover" && dsCat === "goals") renderGoals();
+}
+setTimeout(() => fwScan().catch(() => {}), 6000);
+const fwPhoto = (f, css) => `<div style="${css};background:${f.t === "p" ? "#26312b" : "#fff"} center/${f.t === "p" ? "cover" : "80% auto"} no-repeat;background-image:${f.img ? `url('${esc(f.img)}')` : "none"}"></div>`;
 const fwBar = (p, h) => `<div style="height:${h}px;border-radius:9px;background:#ffffff26;overflow:hidden"><div style="height:100%;width:${p}%;background:linear-gradient(90deg,#b8863b,#ffd98a)"></div></div>`;
 const fwRank = p => p >= 100 ? "Completed" : p >= 75 ? "Almost there" : p >= 40 ? "Well on the way" : p > 0 ? "Started" : "Not started";
 const fwChips = (list, cur, v) => `<div style="display:flex;gap:6px;overflow-x:auto;margin:12px 0">${list.map(x => `<button class="btn small${cur === x[0] ? " brass" : ""}" style="flex:1;white-space:nowrap" onclick="${v}='${x[0]}';renderGoals()">${x[1]}</button>`).join("")}</div>`;
 function renderGoals(){
-  const all = S.goals || [], of = t => all.filter(l => t === "old" ? !l.follow : l.follow && (l.follow.t === "p" ? "p" : "c") === t);
+  const all = S.goals || [], of = t => all.filter(l => t === "old" ? !l.follow : l.follow && ({ p: "p", m: "s", g: "s" }[l.follow.t] || "c") === t);
   const open = fwOpen && goalList(fwOpen); if(open && open.follow){ $("app").innerHTML = fwPage(open); return; }
-  const tabs = [["p","People"],["c","Companies"]].concat(of("old").length ? [["old","Old lists"]] : []);
+  const tabs = [["p","People"],["c","Companies"],["s","Series"]].concat(of("old").length ? [["old","Old lists"]] : []);
   if(!tabs.some(x => x[0] === fwTab)) fwTab = "p";
   let h = fwChips(tabs.map(x => [x[0], `${x[1]} ${of(x[0]).length}`]), fwTab, "fwTab");
   const L = of(fwTab);
   if(!L.length) h += `<div class="empty"><span class="serif">Nothing followed yet</span>Open a person or company page and tap Follow.</div>`;
   else if(fwTab === "old") h += L.map(goalCard).join("");
+  else if(fwTab === "s") h += L.map(l => ({ l, st: fwSync(l) })).sort((a, b) => (fwSort === "name" ? 0 : b.st.pct - a.st.pct) || a.l.name.localeCompare(b.l.name)).map(({ l, st }) => `<div onclick="fwShow('${l.id}')" style="border:2px solid ${st.rows.length && !st.todo.length ? "#ffd98a" : "#ffffff1f"};border-radius:14px;padding:10px;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;gap:8px"><b class="serif">${esc(l.name)}</b><span style="font-size:12px;white-space:nowrap">${l.follow.t === "g" ? "Games" : "Movies"} · ${st.done.length}/${st.rows.length}</span></div>
+    <div style="display:flex;gap:4px;margin:8px 0">${st.rows.slice(0, 7).map(r => `<div style="width:13%;aspect-ratio:2/3;border-radius:5px;overflow:hidden;background:#26312b;${r.done ? "" : "filter:grayscale(1) brightness(.5)"}">${fwCover(r)}</div>`).join("")}</div>${fwBar(st.pct, 4)}</div>`).join("");
   else{
     const R = L.map(l => ({ l, st: fwSync(l) })), key = { prog: x => -x.st.pct, close: x => x.st.todo.length || 1e9, name: () => 0, new: x => -x.l.createdAt }[fwSort];
     R.sort((a, b) => key(a) - key(b) || a.l.name.localeCompare(b.l.name));
     h += fwChips([["prog","Progress"],["close","Closest"],["name","Name"],["new","Newest"]], fwSort, "fwSort") + `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${R.map(({ l, st }) => { const full = st.rows.length && !st.todo.length;
-      return `<div onclick="fwShow('${l.id}')" style="position:relative;border-radius:16px;overflow:hidden;border:2px solid ${full ? "#ffd98a" : "#ffffff1f"}">${fwPhoto(l.follow, "aspect-ratio:10/17")}
-        <div style="position:absolute;left:0;right:0;bottom:0;padding:20px 7px 8px;background:linear-gradient(transparent,#000000f2 40%);color:#fff"><b class="serif" style="display:block;font-size:13px;line-height:1.15">${esc(l.name)}</b>
-        <div style="display:flex;justify-content:space-between;font-size:11px;margin:3px 0 5px"><span>${full ? "★ Done" : st.todo.length + " left"}</span><b style="color:#ffd98a">${Math.round(st.pct)}%</b></div>${fwBar(st.pct, 5)}</div></div>`; }).join("")}</div>`;
+      return `<div onclick="fwShow('${l.id}')" style="border-radius:14px;overflow:hidden;background:#0d0d0d;color:#fff;border:2px solid ${full ? "#ffd98a" : "#ffffff1f"}">${fwPhoto(l.follow, "aspect-ratio:" + (l.follow.t === "p" ? "2/3" : "1/1"))}
+        <div style="position:relative;margin-top:-10px;padding:10px 7px 8px;min-height:64px;background:linear-gradient(transparent,#0d0d0d 10px)"><b class="serif" style="display:block;font-size:10px;line-height:1.2;min-height:24px">${esc(l.name)}</b>
+        <div style="display:flex;justify-content:space-between;font-size:10px;margin:3px 0 5px"><span>${full ? "★ Done" : st.todo.length + " left"}</span><b style="color:#ffd98a">${Math.round(st.pct)}%</b></div>${fwBar(st.pct, 4)}</div></div>`; }).join("")}</div>`;
   }
   $("app").innerHTML = h;
 }
 function fwGroups(f, rows){   // biggest group first, empty ones left out
   const dir = new Set(f.dir || []), G = { Acted: [], Directed: [], Movies: [], Shows: [] };
-  rows.forEach(r => G[r.cat === "shows" ? "Shows" : f.t !== "p" ? "Movies" : dir.has("m" + r.it.tmdbId) ? "Directed" : "Acted"].push(r));
+  rows.forEach(r => G[f.t === "g" ? "Movies" : r.cat === "shows" ? "Shows" : f.t !== "p" ? "Movies" : dir.has("m" + r.it.tmdbId) ? "Directed" : "Acted"].push(r));
   return Object.entries(G).filter(g => g[1].length).sort((a, b) => b[1].length - a[1].length);
 }
 function fwShow(id){ fwOpen = id; try{ history.pushState({ fw: 1 }, ""); }catch(e){} renderGoals(); scrollTo(0, 0); }
@@ -9077,20 +9114,29 @@ function fwFollowed(){ const v = ppgCur; return v && (S.goals || []).find(x => x
 function fwDrop(){ const l = fwFollowed(); if(!l) return; S.goals = S.goals.filter(x => x !== l); if(fwOpen === l.id) fwOpen = null; goalSave(); toast(`Unfollowed ${l.name}`); ppgPaint(); }
 function fwPage(l){
   const f = l.follow, st = fwSync(l), n = st.rows.length, p = Math.round(st.pct);
-  const yr = r => +((r.it.releaseDate && r.it.releaseDate.y) || 0), my = r => (r.done ? myS100(r.cat === "shows" ? r.it._my : r.it) : null);
+  const yr = r => !r.it ? r.y : +((r.it.releaseDate && r.it.releaseDate.y) || 0), my = r => (r.done ? myS100(r.cat === "shows" ? r.it._my : r.it) : null);
   const rows = st.rows.slice().sort((a, b) => fwTs === "old" ? yr(a) - yr(b) : fwTs === "score" ? (my(b) || 0) - (my(a) || 0) : fwTs === "todo" ? a.done - b.done || yr(b) - yr(a) : yr(b) - yr(a));
-  return `<button class="btn small" onclick="history.back()">✕ Exit</button>
-  <div style="position:relative;border-radius:20px;overflow:hidden;margin-top:10px">${fwPhoto(f, "position:absolute;inset:-20px;filter:blur(18px) brightness(.35)")}
-    <div style="position:relative;padding:16px;color:#fff"><div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px">${[["Full page", `ppgOpen('${f.t}',${+f.id})`, "#ffffff26"], ["Unfollow", `fwUnfollow('${l.id}')`, "#a8403acc"]].map(b => `<button onclick="${b[1]}" style="border:0;border-radius:20px;padding:6px 14px;font-size:12px;color:#fff;background:${b[2]}">${b[0]}</button>`).join("")}</div><div style="display:flex;gap:14px;align-items:center">${fwPhoto(f, "width:96px;height:128px;border-radius:14px;flex:none;border:2px solid #ffd98a")}
+  return `<div style="position:relative;border-radius:20px;overflow:hidden;margin-top:10px">${fwPhoto(f, "position:absolute;inset:-20px;filter:blur(18px) brightness(.35)")}
+    <div style="position:relative;padding:16px;color:#fff"><div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px">${[["✕ Exit", "history.back()", "#ffffff26"], [st.todo.some(r => fwWhere(r) === "library") ? "To Season" : "To Library", `fwMove('${l.id}')`, "#b8863bcc"], ...(f.t === "m" || f.t === "g" ? [] : [["Full page", `ppgOpen('${f.t}',${+f.id})`, "#ffffff26"]]), ["Unfollow", `fwUnfollow('${l.id}')`, "#a8403acc"]].map(b => `<button onclick="${b[1]}" style="border:0;border-radius:20px;padding:6px 14px;font-size:12px;color:#fff;background:${b[2]}">${b[0]}</button>`).join("")}</div><div style="display:flex;gap:14px;align-items:center">${fwPhoto(f, "width:96px;height:128px;border-radius:14px;flex:none;border:2px solid #ffd98a")}
       <div style="min-width:0"><div class="serif" style="font-size:24px;line-height:1.1">${esc(l.name)}</div><div style="font-size:12px;opacity:.7">${esc(f.dept || "")}</div><div class="serif" style="font-size:40px;color:#ffd98a">${p}%</div><div style="font-size:13px">${fwRank(n ? st.pct : 0)}</div></div></div>
       <div style="margin:14px 0 8px">${fwBar(st.pct, 10)}</div><div style="display:flex;justify-content:space-between;font-size:12px"><span><b>${st.done.length}</b> of ${n} finished</span><span>${st.left > 0 ? `<b>${fmtH(st.left / 60)}</b> left${st.days ? ` · ~${st.days} days` : ""}` : ""}</span></div></div></div>
   ${fwChips([["new","Newest"],["old","Oldest"],["todo","To watch"],["score","My score"]], fwTs, "fwTs")}
-  ${fwGroups(f, rows).map(g => `<div style="display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:12px;opacity:.75"><b>${g[0]} · ${g[1].length}</b><i style="flex:1;height:1px;background:currentColor;opacity:.3"></i></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px">${g[1].map(r => { const s = my(r); return `<div onclick="ppTap('${r.cat === "shows" ? "tv" : "movie"}',${+r.it.tmdbId})" style="min-width:0">
-    <div style="position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#26312b;border:2px solid ${r.done ? "#ffd98a" : "transparent"}"><div style="width:100%;height:100%;${r.done ? "" : "filter:grayscale(.8) brightness(.65)"}">${glPoster(r.cat, r.it).replace("<img ", '<img style="width:100%;height:100%;object-fit:cover" ')}</div>
+  ${fwGroups(f, rows).map(g => `<div style="display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:12px;opacity:.75"><b>${f.t === "g" ? "Games" : g[0]} · ${g[1].length}</b><i style="flex:1;height:1px;background:currentColor;opacity:.3"></i></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px">${g[1].map(r => { const s = my(r); return `<div onclick="${!r.it && r.cat === "games" ? `dgOpen(${r.tid})` : `ppTap('${r.cat === "shows" ? "tv" : "movie"}',${r.it ? +r.it.tmdbId : r.tid})`}" style="min-width:0">
+    <div style="position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#26312b;border:2px solid ${r.done ? "#ffd98a" : "transparent"}"><div style="width:100%;height:100%;${r.done ? "" : "filter:grayscale(.8) brightness(.65)"}">${fwCover(r)}</div>
     ${r.done ? `<b style="position:absolute;top:4px;right:4px;background:#ffd98a;color:#1a1006;border-radius:9px;padding:1px 7px;font-size:11px">${s != null ? s : "✓"}</b>` : ""}</div>
-    <div style="font-size:12px;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(r.it.name)}</div><div style="font-size:11px;opacity:.55">${yr(r) || ""}</div></div>`; }).join("")}</div>`).join("")}
+    <div style="font-size:12px;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(r.it ? r.it.name : r.n)}</div><div style="font-size:11px;opacity:.55">${yr(r) || ""}${r.it ? "" : " · not added"}</div></div>`; }).join("")}</div>`).join("")}
   ${n ? "" : `<div class="empty">You don't own any of their titles yet.</div>`}
   <div class="btn-row" style="margin-top:18px">${f.added.length ? `<button class="btn small" onclick="fwClean('${l.id}')">Remove ${f.added.length} added by Follow</button>` : ""}</div>`;
+}
+const fwWhere = r => { const w = r.it && goalFind(r.cat, r.id || r.it.id); return w ? w.where : ""; };
+function fwMove(id){
+  const l = goalList(id), todo = fwSync(l).todo.filter(r => r.it), lib = todo.filter(r => fwWhere(r) === "library");
+  const from = lib.length ? "library" : "season", to = lib.length ? "season" : "library", R = lib.length ? lib : todo.filter(r => fwWhere(r) === "season");
+  if(!R.length) return toast("Nothing to move.");
+  appConfirm({ title: `Move ${R.length} to ${to === "season" ? "Season" : "Library"}?`, text: `Unfinished titles from ${l.name}.`, ok: "Move", danger: false }, () => {
+    R.forEach(r => { if(r.cat !== "shows") return moveItem(r.cat, r.it.id, from, to);
+      SHOW_CATS.forEach(c => ((from === "library" ? S.library[c] : S[c]) || []).filter(x => +x.tmdbId === +r.it.tmdbId).forEach(x => splitAndMoveEpisodic(c, x.id, from, to, x.groups.map(g => g.id)))); });
+    renderGoals(); });
 }
 function fwClean(id){ const l = goalList(id), ids = new Set(l.follow.added);
   appConfirm({ title: "Remove from Library?", text: `${ids.size} unwatched movies that were added when you followed ${l.name}.` }, () => { S.library.movies = S.library.movies.filter(x => !(ids.has(x.id) && !(x.watched > 0))); l.follow.added = []; persist(); }); }
